@@ -1,0 +1,34 @@
+# Release: build the image and deploy to lily via the shared reusable workflow (TheDevs-cz/ci).
+# _ship.yml builds + pushes ghcr.io/thedevs-cz/hrajemezafm and HMAC-POSTs
+# https://deploy.lily.srv.thedevs.cz/hooks/hrajemezafm; the box runs /srv/hrajemezafm/deploy.sh <sha>.
+# Runs only after CI succeeded for a push to main in THIS repo.
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ship:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'push'
+          && github.event.workflow_run.head_branch == 'main'
+          && github.event.workflow_run.head_repository.full_name == github.repository }}
+    uses: TheDevs-cz/ci/.github/workflows/_ship.yml@v1
+    secrets:
+      DEPLOY_WEBHOOK_SECRET: ${{ secrets.DEPLOY_WEBHOOK_SECRET }}
+    with:
+      app: hrajemezafm
+      image: ghcr.io/thedevs-cz/hrajemezafm
+      deploy_host: lily.srv.thedevs.cz
+      ref: ${{ github.event.workflow_run.head_sha }}
+      build_args: APP_VERSION=${{ github.event.workflow_run.head_sha }}
+      await_deploy: false
+      deploy_sha: true

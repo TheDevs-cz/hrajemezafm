@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+          POSTGRES_DB: app
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://app:app@127.0.0.1:5432/app?serverVersion=17&charset=utf8
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql, intl, gd
+          coverage: none
+
+      - run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Assets
+        run: bin/console importmap:install
+
+      - name: Test database
+        run: |
+          bin/console doctrine:database:create --env=test --if-not-exists
+          bin/console doctrine:migrations:migrate -n --env=test --allow-no-migration
+
+      - name: Schema is in sync with migrations
+        run: bin/console doctrine:schema:validate --env=test
+
+      - run: vendor/bin/phpunit
+
+      - name: PHPStan
+        run: |
+          bin/console cache:warmup --env=dev
+          vendor/bin/phpstan analyse --no-progress
+
+      - name: Coding standard
+        run: vendor/bin/php-cs-fixer check --diff
+
+      - name: Lint container and templates
+        run: |
+          bin/console lint:container
+          bin/console lint:twig templates
+          bin/console lint:yaml config
+
+      - name: Composer audit
+        run: composer audit --no-dev
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  image:
+    name: Production image builds and boots
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and boot the production image against Postgres
+        run: docker compose -f compose.ci.yaml up -d --build --wait web
+      - name: Liveness
+        run: curl -fsS http://localhost:8080/-/health-check/liveness
+      - name: Homepage
+        run: curl -fsS -o /dev/null -w '%{http_code}\n' http://localhost:8080/
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -f compose.ci.yaml logs --no-color | tail -200
