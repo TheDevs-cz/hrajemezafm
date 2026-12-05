@@ -1,8 +1,10 @@
 {#
-    Brackets (#pavouk). Both brackets are rendered inside the auto-refreshed frame „bracket“; the selected bracket
-    and the mobile slider round live on the wrapper outside the frame (data-active, data-round, --ri), so a reload keeps them.
+    Brackets (#pavouk). Both brackets are rendered inside the auto-refreshed frame public/frames/_bracket.html.twig;
+    the selected bracket and the mobile slider round live on the wrapper outside the frame (data-active, data-round,
+    --ri), so a reload keeps them.
 
-    brackets: {main: bracket, losers: bracket}   bracket: see components/_bracket.html.twig
+    game:      'fifa'|'nhl'
+    overview:  App\Query\View\PublicOverview
 #}
 <section id="pavouk" class="section container section--bracket" aria-labelledby="pavouk-nadpis"
          data-controller="bracket-slider" data-active="main" data-round="0" style="--ri: 0">
@@ -26,11 +28,6 @@
         <button type="button" class="bnav__btn" aria-label="Další kolo" aria-controls="pavouk-frame" data-bracket-slider-target="next" data-action="bracket-slider#next">→</button>
     </div>
     <div class="bwrap" data-action="touchstart->bracket-slider#touchStart:passive touchend->bracket-slider#touchEnd">
-        <turbo-frame id="bracket" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ refresh_url }}">
-            <div id="pavouk-frame">
-                {{ include('components/_bracket.html.twig', {bracket: brackets.main, type: 'main'}) }}
-                {{ include('components/_bracket.html.twig', {bracket: brackets.losers, type: 'losers'}) }}
-            </div>
-        </turbo-frame>
+        {{ include('public/frames/_bracket.html.twig') }}
     </div>
 </section>

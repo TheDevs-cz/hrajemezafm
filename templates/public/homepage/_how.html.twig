@@ -1,7 +1,7 @@
-{# „Jak se zapojit“ (#hry). Static. #}
+{# „Jak se zapojit“ (#hry). event_date: „sobota 16. 1. 2027“ (set by homepage.html.twig). #}
 <section id="hry" class="section container section--how" aria-labelledby="hry-nadpis">
     <h2 id="hry-nadpis" class="section__title">Jak se zapojit</h2>
-    <p class="section__lead">Zimní edice · sobota 16. 1. 2027 · tři kroky a hraješ</p>
+    <p class="section__lead">Zimní edice · {{ event_date }} · tři kroky a hraješ</p>
     <ol class="steps" role="list">
         {%- for step in [
             {n: '01', title: 'Vyplň registrační formulář', text: 'Jméno, kontakt a přezdívku na PSN. Hráči do 18 let se souhlasem rodiče.'},

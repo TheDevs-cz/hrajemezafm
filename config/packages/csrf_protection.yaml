@@ -6,3 +6,5 @@ framework:
             - authenticate
             - logout
             - switch_user
+            # Public registration form: anonymous visitors never get a session.
+            - registration

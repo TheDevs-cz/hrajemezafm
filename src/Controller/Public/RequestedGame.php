@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controller\Public;
 
+use App\Tournament\Game;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Reads the selected competition from the `?hra=` query parameter. Unknown or missing values fall back to FIFA.
  *
- * Returns the plain string so the public templates do not depend on the domain enum. Swap the return type for
- * App\Tournament\Game once it exists (Game::from() accepts the same values).
+ * Templates get the plain string ('fifa'|'nhl'), queries the Game enum.
  */
 final class RequestedGame
 {
@@ -26,5 +26,10 @@ final class RequestedGame
         $value = $request?->query->get(self::QUERY_PARAMETER);
 
         return self::NHL === $value ? self::NHL : self::FIFA;
+    }
+
+    public static function game(?Request $request): Game
+    {
+        return Game::from(self::fromRequest($request));
     }
 }

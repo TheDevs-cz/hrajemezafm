@@ -1,0 +1,22 @@
+{#
+    Group tables of the landing page: the auto-refreshed frame „groups“. Rendered by the landing page and, on its own,
+    by the route fragment_groups.
+
+    game:      'fifa'|'nhl'
+    overview:  App\Query\View\PublicOverview, uses groups: list<GroupTable {letter: GroupLetter, drawn, rows}> (A–D)
+               Before the draw: the seeded player at position 1, the other rows „Volné místo“.
+#}
+<turbo-frame id="groups" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ path('fragment_groups', {hra: game}) }}">
+    <div class="groups">
+        {%- for group in overview.groups %}
+            {%- set letter = group.letter.value %}
+            <div class="groups__item">
+                <h3 class="groups__name">Skupina {{ letter }}</h3>
+                <div class="table-scroll">
+                    {{ include('components/_group_table.html.twig', {rows: group.rows, caption: 'Skupina ' ~ letter}) }}
+                </div>
+                {{ include('components/_cta.html.twig', {href: path('group_detail', {letter: letter|lower, hra: game}), label: 'Rozlosování skupiny ' ~ letter, arrow: '→', size: 'sm'}) }}
+            </div>
+        {%- endfor %}
+    </div>
+</turbo-frame>

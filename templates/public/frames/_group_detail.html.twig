@@ -1,0 +1,39 @@
+{#
+    Table and schedule of one group: the auto-refreshed frame „group-detail“. Rendered by the group page and, on its
+    own, by the route fragment_group_detail.
+
+    game:   'fifa'|'nhl'
+    group:  App\Query\View\GroupDetail {letter: GroupLetter, drawn, table: GroupTable, station („Stanice FIFA 1“),
+            matchMinutes, rounds: list<GroupRound {number, matches: list<GroupMatchView>}>}
+            GroupMatchView {number 1..15, home/away: MatchSide {label: nickname or „Hráč A3“}, score: ?Score {home, away}}
+#}
+{%- set letter = group.letter.value -%}
+<turbo-frame id="group-detail" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ path('fragment_group_detail', {letter: letter|lower, hra: game}) }}">
+    <h2 class="subpage__h2">Tabulka</h2>
+    <div class="table-scroll">
+        {{ include('components/_group_table.html.twig', {rows: group.table.rows, variant: 'detail', caption: 'Tabulka skupiny ' ~ letter}) }}
+    </div>
+    <p class="subpage__note">První dva postupují do hlavního pavouka, třetí a čtvrtý do pavouka poražených. Rozhodují body (3 za výhru, 1 za remízu), pak rozdíl skóre a vzájemný zápas.</p>
+
+    <h2 class="subpage__h2 subpage__h2--schedule">Program zápasů</h2>
+    <p class="subpage__note subpage__note--schedule">{{ group.station }} · 15 zápasů po {{ group.matchMinutes }} minutách · {{ group.drawn ? 'každý s každým · výsledky se doplňují průběžně' : 'každý s každým · jména doplníme po losování' }}</p>
+    <div class="rounds">
+        {%- for round in group.rounds %}
+            <section class="round" aria-labelledby="kolo-{{ round.number }}">
+                <h3 class="round__name" id="kolo-{{ round.number }}">{{ round.number }}. kolo</h3>
+                <ul class="round__list" role="list">
+                    {%- for match in round.matches %}
+                        <li class="mg">
+                            <span class="mg__no">Zápas {{ match.number }}</span>
+                            <span class="mg__home">{{ match.home.label }}</span>
+                            <span class="mg__score{{ match.score ? '' : ' mg__score--empty' }}">
+                                {%- if match.score %}{{ match.score.home }} : {{ match.score.away }}{% else %}<span class="visually-hidden">zatím bez výsledku</span><span aria-hidden="true">– : –</span>{% endif -%}
+                            </span>
+                            <span class="mg__away">{{ match.away.label }}</span>
+                        </li>
+                    {%- endfor %}
+                </ul>
+            </section>
+        {%- endfor %}
+    </div>
+</turbo-frame>

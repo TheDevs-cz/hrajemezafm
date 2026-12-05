@@ -1,0 +1,73 @@
+{#
+    Tab „Hráči“ (brief §6.2). Variables: players (list<AdminPlayerRow>), editing / deleting (AdminPlayerRow|null),
+    team_options (list<TeamOption>), drawn (bool), custom_team (select value of „Jiný tým“).
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block content %}
+    <div class="a-head">
+        <h1 class="a-h1">Přihlášení hráči</h1>
+        <span class="a-head__note">Nová přihláška se automaticky uloží jako rezervace. Po zaplacení ji označ jako zaplacenou.</span>
+    </div>
+    <p class="a-exports">
+        <a class="a-btn a-btn--ghost" href="{{ path('admin_export_players') }}" download data-turbo="false">Export hráčů (CSV)</a>
+        <a class="a-btn a-btn--ghost" href="{{ path('admin_export_results') }}" download data-turbo="false">Export výsledků (CSV)</a>
+    </p>
+
+    {% if players is empty %}
+        <p class="a-empty">Zatím se nikdo nepřihlásil.</p>
+    {% else %}
+        <ol class="a-players" role="list">
+            {% for p in players %}
+                {% set is_editing = editing and editing.id == p.id %}
+                <li class="a-player{{ is_editing ? ' is-editing' }}" id="hrac-{{ p.id }}">
+                    <div class="a-player__row">
+                        <span class="a-player__n">#{{ p.number }}</span>
+                        <span class="a-player__logo">{{ ui.emblem(p.team, 'lg') }}</span>
+                        <div class="a-player__who">
+                            <div class="a-player__nick">{{ p.nickname }}{% if p.seeded %} <span class="a-seed" title="Nasazený hráč">★<span class="visually-hidden"> nasazený hráč</span></span>{% endif %}</div>
+                            <div class="a-player__team">{{ p.team.name }}{% if p.note %} · {{ p.note }}{% endif %}</div>
+                        </div>
+                        <div class="a-player__person">
+                            {% if p.anonymized %}
+                                <div class="a-muted">Osobní údaje smazané</div>
+                            {% else %}
+                                <div class="a-player__name">{{ p.fullName }}</div>
+                                <div class="a-muted a-ellipsis">{% if p.email %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% else %}—{% endif %}</div>
+                            {% endif %}
+                        </div>
+                        <div class="a-player__contact">
+                            <div>{% if p.phone %}<a href="tel:{{ p.phone|replace({' ': ''}) }}">{{ p.phone }}</a>{% elseif not p.anonymized %}—{% endif %}</div>
+                            {% if p.age is not null %}
+                                <div class="{{ p.minor ? 'a-warn' }}">{{ p.age }} let{% if p.minor %} · {{ p.parentalConsent ? 'souhlas rodiče' : 'chybí souhlas rodiče' }}{% endif %}</div>
+                            {% endif %}
+                        </div>
+                        <div class="a-player__status a-status a-status--{{ p.status.value }}">
+                            <span class="a-status__label"><span class="a-dot" aria-hidden="true"></span>{{ p.status.label }}</span>
+                            <span class="a-player__vs" title="Variabilní symbol">VS {{ p.registrationNumber }}</span>
+                        </div>
+                        <div class="a-player__actions">
+                            {% if deleting and deleting.id == p.id %}
+                                <span class="a-confirm">Opravdu smazat?</span>
+                                {{ ui.post_button(path('admin_player_delete', {id: p.id, hra: game}), 'Ano, smazat', 'a-btn a-btn--danger') }}
+                                <a class="a-btn a-btn--ghost" href="{{ path('admin_players', {hra: game}) }}#hrac-{{ p.id }}">Ne</a>
+                            {% else %}
+                                {% if p.status.value == 'paid' %}
+                                    {{ ui.post_button(path('admin_player_payment', {id: p.id, hra: game}), 'Zrušit platbu', 'a-btn a-btn--ghost', {zaplaceno: 0}) }}
+                                {% else %}
+                                    {{ ui.post_button(path('admin_player_payment', {id: p.id, hra: game}), 'Zaplaceno ✓', 'a-btn a-btn--ghost a-btn--pay', {zaplaceno: 1}) }}
+                                {% endif %}
+                                <a class="a-btn a-btn--ghost" href="{{ path('admin_player_edit', {id: p.id, hra: game}) }}#hrac-{{ p.id }}"{% if is_editing %} aria-current="true"{% endif %}>Upravit</a>
+                                <a class="a-btn a-btn--danger" href="{{ path('admin_player_delete', {id: p.id, hra: game}) }}#hrac-{{ p.id }}">Smazat</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if is_editing %}
+                        {{ include('admin/_player_edit.html.twig', {p: p}) }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+{% endblock %}

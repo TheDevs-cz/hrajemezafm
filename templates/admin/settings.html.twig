@@ -1,0 +1,55 @@
+{#
+    Tab „Nastavení“ (ROLE_ADMIN): registration open/closed and the GDPR tools of the active edition.
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block content %}
+    <h1 class="a-h1">Nastavení</h1>
+    <p class="a-lead">Platí pro celou edici {{ edition.name }}, tedy pro FIFA Cup i NHL Cup.</p>
+
+    <section class="a-panel" aria-labelledby="registrace">
+        <h2 class="a-panel__title" id="registrace">Registrace</h2>
+        <p class="a-setting-state">
+            {% if edition.registrationOpen %}
+                <span class="a-ok a-strong"><span class="a-dot" aria-hidden="true"></span> Registrace je otevřená.</span>
+            {% else %}
+                <span class="a-warn a-strong"><span class="a-dot" aria-hidden="true"></span> Registrace je uzavřená.</span>
+            {% endif %}
+        </p>
+        <p class="a-note">Při uzavřené registraci web místo formuláře ukáže, že přihlašování je uzavřené. Už přihlášení hráči zůstávají.</p>
+        <div class="a-actions">
+            {% if edition.registrationOpen %}
+                {{ ui.post_button(path('admin_registration', {hra: game}), 'Uzavřít registraci', 'a-btn a-btn--ghost', {otevrit: 0}) }}
+            {% else %}
+                {{ ui.post_button(path('admin_registration', {hra: game}), 'Otevřít registraci', 'a-btn', {otevrit: 1}) }}
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="a-panel a-panel--danger" id="gdpr" aria-labelledby="gdpr-title">
+        <h2 class="a-panel__title" id="gdpr-title">Osobní údaje (GDPR)</h2>
+        <p class="a-note">Po skončení edice si nejdřív stáhni export hráčů, pak osobní údaje smaž. Smaže se jméno, e-mail, telefon a věk všech hráčů edice. Přezdívky, týmy a výsledky zůstanou, aby historie turnaje seděla. Smazání nejde vrátit.</p>
+        <div class="a-actions">
+            <a class="a-btn a-btn--ghost" href="{{ path('admin_export_players') }}" download data-turbo="false">Export hráčů (CSV)</a>
+        </div>
+        <form method="post" action="{{ path('admin_anonymize', {hra: game}) }}" class="a-anonymize" novalidate>
+            {{ ui.csrf() }}
+            <label class="a-label">Pro potvrzení přepiš název edice: {{ edition.name }}
+                <input class="a-input" type="text" name="potvrzeni" autocomplete="off" spellcheck="false">
+            </label>
+            <button type="submit" class="a-btn a-btn--danger">Smazat osobní údaje hráčů</button>
+        </form>
+    </section>
+
+    <section class="a-help" aria-labelledby="napoveda">
+        <h2 class="a-panel__title" id="napoveda">Nápověda</h2>
+        <ol class="a-help__steps">
+            <li><strong>Hráči:</strong> po přijetí platby označ hráče „Zaplaceno ✓“, přijde mu potvrzovací e-mail.</li>
+            <li><strong>Losování:</strong> až je přihlášeno 24 hráčů, rozlosuj skupiny. Nasazení (★) jdou do různých skupin.</li>
+            <li><strong>Výsledky:</strong> v den turnaje zapisuj výsledky z telefonu. Po posledním zápase skupiny uzavři.</li>
+            <li><strong>Pavouk:</strong> zapisuj vyřazovací zápasy. Při remíze vyber vítěze prodloužení nebo penalt.</li>
+        </ol>
+        <p class="a-note">Zapisovatel (role pro výsledky) vidí jen záložky Výsledky a Pavouk. Účty zakládá správce příkazem <code>app:admin:create</code>.</p>
+    </section>
+{% endblock %}

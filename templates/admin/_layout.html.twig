@@ -1,0 +1,72 @@
+{#
+    Admin layout: header (back link, title, competition toggle, logout), the four stats, tabs and the flash bar.
+    Variables from AdminController::renderTab(): game ('fifa'|'nhl'), game_label, tab, stats (AdminStats), edition,
+    is_admin, test_tools, flash ({type, message}|null), old (previous form input after an error).
+    Blocks: content; flash (override to place the flash bar elsewhere, e.g. next to a result form).
+#}
+{% extends 'base.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% set tabs = [
+    {id: 'players', route: 'admin_players', label: 'Hráči (' ~ stats.registered ~ ')', admin: true},
+    {id: 'draw', route: 'admin_draw', label: 'Losování', admin: true},
+    {id: 'results', route: 'admin_results', label: 'Výsledky', admin: false},
+    {id: 'bracket', route: 'admin_bracket', label: 'Pavouk', admin: false},
+    {id: 'partners', route: 'admin_partners', label: 'Partneři', admin: true},
+    {id: 'settings', route: 'admin_settings', label: 'Nastavení', admin: true},
+]|merge(test_tools ? [{id: 'testing', route: 'admin_testing', label: 'Testování', admin: true}] : []) %}
+{% set tab_route = (tabs|filter(t => t.id == tab)|first).route %}
+
+{% block title %}Administrace turnaje{% endblock %}
+
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{# Plain page loads: a redirect after a form keeps its #fragment (the next match on a phone) and no stale snapshot shows. #}
+{% block body_attributes %}data-turbo="false"{% endblock %}
+
+{% block body %}
+    <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+    <div class="admin">
+        <header class="a-header">
+            <div class="a-header__inner">
+                <div class="a-header__start">
+                    <a class="a-btn a-btn--ghost" href="{{ path('homepage', {hra: game}) }}"><span aria-hidden="true">←</span> Zpět na web</a>
+                    <span class="a-header__title">Administrace <span class="a-header__sub">· Stovky × Polárka eCup</span></span>
+                </div>
+                <div class="a-header__end">
+                    <div class="a-toggle" role="group" aria-label="Soutěž">
+                        {% for value, label in {fifa: 'FIFA Cup', nhl: 'NHL Cup'} %}
+                            <a class="a-toggle__item a-toggle__item--{{ value }}" href="{{ path(tab_route, {hra: value}) }}"{% if value == game %} aria-current="true"{% endif %}>{{ label }}</a>
+                        {% endfor %}
+                    </div>
+                    <a class="a-btn a-btn--ghost a-header__logout" href="{{ path('logout') }}" title="Odhlásit {{ app.user ? app.user.userIdentifier }}">Odhlásit</a>
+                </div>
+            </div>
+        </header>
+
+        <main id="obsah" class="a-main" tabindex="-1">
+            <dl class="a-stats">
+                <div class="a-stat"><dt>Přihlášeno</dt><dd>{{ stats.registered }}/{{ stats.capacity }}</dd></div>
+                <div class="a-stat a-stat--paid"><dt>Zaplaceno</dt><dd>{{ stats.paid }}</dd></div>
+                <div class="a-stat a-stat--reserved"><dt>Rezervace</dt><dd>{{ stats.reserved }}</dd></div>
+                <div class="a-stat a-stat--played"><dt>Odehráno ve skupinách</dt><dd>{{ stats.played is null ? '—' : stats.played ~ '/' ~ stats.totalMatches }}</dd></div>
+            </dl>
+
+            <nav class="a-tabs" aria-label="Sekce administrace" data-controller="admin-tabs">
+                {% for t in tabs|filter(t => is_admin or not t.admin) %}
+                    <a class="a-tab" href="{{ path(t.route, {hra: game}) }}"{% if t.id == tab %} aria-current="page"{% endif %}>{{ t.label }}</a>
+                {% endfor %}
+            </nav>
+
+            {% block flash %}{{ ui.flash(flash, app.request.requestUri) }}{% endblock %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

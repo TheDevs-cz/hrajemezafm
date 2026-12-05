@@ -1,0 +1,31 @@
+{#
+    Tab „Testování“ (brief §6.7), only with APP_TEST_TOOLS=1. Variables: confirm_reset (bool).
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block content %}
+    <h1 class="a-h1">Testování</h1>
+    <p class="a-lead">Pomocná tlačítka, abys mohl celý turnaj proklikat bez skutečných hráčů. Platí pro právě vybranou soutěž ({{ game_label }}). Na ostrém webu nebudou.</p>
+
+    <div class="a-stack">
+        {% for action, label in {
+            hraci: 'Doplnit demo hráče do 24',
+            zaplatit: 'Označit všechny jako zaplacené',
+            skupiny: 'Vyplnit náhodné výsledky skupin',
+            pavouky: 'Vyplnit náhodné výsledky pavouků',
+        } %}
+            {{ ui.post_button(path('admin_testing', {hra: game}), label, 'a-btn a-btn--ghost', {akce: action}) }}
+        {% endfor %}
+
+        <div class="a-row a-row--spaced" id="obnovit">
+            {% if confirm_reset %}
+                <span class="a-confirm">Smazat všechny hráče, výsledky i partnery?</span>
+                {{ ui.post_button(path('admin_testing_reset', {hra: game}), 'Ano, obnovit', 'a-btn a-btn--danger') }}
+                <a class="a-btn a-btn--ghost" href="{{ path('admin_testing', {hra: game}) }}">Ne</a>
+            {% else %}
+                <a class="a-btn a-btn--danger" href="{{ path('admin_testing_reset', {hra: game}) }}#obnovit">Obnovit výchozí stav (smaže všechna data)</a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,8 +1,8 @@
-{# Programme (#program). Static. #}
+{# Programme (#program). event_date (set by homepage.html.twig), overview.edition.venue (null = not decided yet). #}
 <section id="program" class="section section--program" aria-labelledby="program-nadpis">
     <div class="container">
         <h2 id="program-nadpis" class="section__title">Program dne</h2>
-        <p class="section__lead section__lead--program">sobota 16. 1. 2027 · Místo turnaje bude upřesněno podle projeveného zájmu.<br>Při velkém zájmu hrajeme dva dny: v sobotu skupiny, v neděli play-off, exhibice a finále.<br>Časy jsou pouze orientační a můžou se posunout podle průběhu jednotlivých zápasů.</p>
+        <p class="section__lead section__lead--program">{{ event_date }} · {{ overview.edition.venue ?: 'Místo turnaje bude upřesněno podle projeveného zájmu.' }}<br>Při velkém zájmu hrajeme dva dny: v sobotu skupiny, v neděli play-off, exhibice a finále.<br>Časy jsou pouze orientační a můžou se posunout podle průběhu jednotlivých zápasů.</p>
     </div>
     <div class="timeline-scroll" tabindex="0" role="region" aria-label="Časový harmonogram">
         <div class="timeline">

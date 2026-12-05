@@ -6,6 +6,8 @@ const PLACEHOLDERS = {
     nhl: 'třeba tým z jiné ligy, který je ve hře',
 };
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const FULL = 'Tahle soutěž je už plná.';
+const TEAM_TAKEN = 'Tenhle tým si mezitím někdo zarezervoval, vyber prosím jiný.';
 
 /*
  * Registration form (#prihlaska).
@@ -14,15 +16,25 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  * - „Jiný tým“ shows the custom team field.
  * - The first checks of design-brief §2.8 run before submit, with the same messages as the server.
  *   The server repeats all of them and adds the ones that need the database.
+ * - A full competition (24 players) shows its notice and disables the submit button.
+ * - After each auto-refresh of the teams frame the free teams of the page's game are updated in the select
+ *   (the form itself is outside the frames and is never reset). A chosen team that got taken meanwhile is
+ *   dropped with the server's message.
  */
 export default class extends Controller {
-    static targets = ['game', 'team', 'otherRow', 'other', 'firstName', 'lastName', 'email', 'nickname', 'age', 'parentalConsent', 'gdprConsent', 'error'];
+    static targets = ['game', 'team', 'otherRow', 'other', 'firstName', 'lastName', 'email', 'nickname', 'age', 'parentalConsent', 'gdprConsent', 'error', 'full', 'submit'];
 
-    static values = { freeTeams: Object };
+    static values = { freeTeams: Object, full: Object };
 
     connect() {
         // After a failed submit the server may render the form for the other game than the page.
         this.applyTheme(this.gameTarget.value);
+        this.onFrameRender = this.frameRendered.bind(this);
+        document.addEventListener('turbo:frame-render', this.onFrameRender);
+    }
+
+    disconnect() {
+        document.removeEventListener('turbo:frame-render', this.onFrameRender);
     }
 
     changeGame() {
@@ -33,6 +45,39 @@ export default class extends Controller {
         this.otherTarget.value = '';
         this.otherTarget.placeholder = PLACEHOLDERS[game] || PLACEHOLDERS.fifa;
         this.changeTeam();
+        this.showFull();
+    }
+
+    frameRendered(event) {
+        const data = event.target.id === 'teams' ? event.target.querySelector('[data-free-teams]') : null;
+        if (!data) {
+            return;
+        }
+        try {
+            this.freeTeamsValue = { ...this.freeTeamsValue, ...JSON.parse(data.dataset.freeTeams) };
+            this.fullValue = { ...this.fullValue, ...JSON.parse(data.dataset.full) };
+        } catch {
+            return;
+        }
+        this.showFull();
+        // Never rebuild the options under an open dropdown; the next refresh does it.
+        if (document.activeElement === this.teamTarget) {
+            return;
+        }
+        const chosen = this.teamTarget.value;
+        this.fillTeams(this.gameTarget.value);
+        if (chosen && !Array.from(this.teamTarget.options).some((option) => option.value === chosen)) {
+            this.teamTarget.value = '';
+            this.showError(TEAM_TAKEN);
+        } else {
+            this.teamTarget.value = chosen;
+        }
+    }
+
+    showFull() {
+        const full = Boolean(this.fullValue[this.gameTarget.value]);
+        this.fullTarget.hidden = !full;
+        this.submitTarget.disabled = full;
     }
 
     changeTeam() {
@@ -54,13 +99,20 @@ export default class extends Controller {
         }
         event.preventDefault();
         event.stopImmediatePropagation();
+        this.showError(message);
+        this.errorTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    showError(message) {
         this.errorTarget.textContent = message;
         this.errorTarget.hidden = false;
-        this.errorTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
 
     firstError() {
         const value = (target) => target.value.trim();
+        if (this.fullValue[this.gameTarget.value]) {
+            return FULL;
+        }
         if (!value(this.firstNameTarget) || !value(this.lastNameTarget)) {
             return 'Vyplň jméno a příjmení.';
         }

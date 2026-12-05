@@ -1,0 +1,93 @@
+{#
+    Tab „Pavouk“ (brief §6.5). Variables: brackets (AdminBracketView), bracket_type ('main'|'losers'),
+    bracket_param ('porazeni'|null, the `pavouk` query value), board (BracketBoard of the selected bracket),
+    selected (BracketMatchCard|null: the match whose result panel is open).
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% macro side_line(side) %}
+    <div class="a-bcard__line{{ side.winner ? ' is-winner' }}">
+        <span class="a-bcard__name">{{ side.player ? side.player.nickname : side.label }}</span>
+        <span class="a-bcard__score">{{ side.score ?? '–' }}{{ side.wonOnTieBreak ? ' (P)' }}</span>
+    </div>
+{% endmacro %}
+
+{% block flash %}{% endblock %}
+
+{% block content %}
+    <h1 class="a-h1">Pavouk</h1>
+
+    {% if not brackets.groupsClosed %}
+        {{ ui.flash(flash, app.request.requestUri) }}
+        <p class="a-empty">Pavouk se naplní automaticky, až v záložce Výsledky potvrdíš „Odehrány základní skupiny“.</p>
+    {% else %}
+        {% set base = bracket_param ? {hra: game, pavouk: bracket_param} : {hra: game} %}
+        <div class="a-toggle a-toggle--bracket" role="group" aria-label="Pavouk">
+            <a class="a-toggle__item" href="{{ path('admin_bracket', {hra: game}) }}"{% if bracket_type == 'main' %} aria-current="true"{% endif %}>Hlavní pavouk</a>
+            <a class="a-toggle__item" href="{{ path('admin_bracket', {hra: game, pavouk: 'porazeni'}) }}"{% if bracket_type == 'losers' %} aria-current="true"{% endif %}>Pavouk poražených</a>
+        </div>
+
+        <div id="pavouk" class="a-anchor"></div>
+        {% if not selected %}{{ ui.flash(flash, app.request.requestUri) }}{% endif %}
+
+        {% if board.champion %}
+            <p class="a-champion">🏆 {{ bracket_type == 'losers' ? 'Vítěz pavouka poražených' : 'Vítěz turnaje' }}: {{ board.champion.nickname }}</p>
+        {% endif %}
+
+        <div class="a-bracket">
+            {% for round, title in {1: 'Čtvrtfinále', 2: 'Semifinále', 3: 'Finále'} %}
+                <section class="a-bracket__col" aria-label="{{ title }}">
+                    <h2 class="a-bracket__title">{{ title }}</h2>
+                    {% for m in board.round(round) %}
+                        <article class="a-bcard{{ selected and selected.key == m.key ? ' is-selected' }}" id="zapas-{{ m.key.value }}">
+                            <h3 class="a-bcard__label">{{ m.name }}</h3>
+                            {{ _self.side_line(m.home) }}
+                            {{ _self.side_line(m.away) }}
+                            {% if m.ready %}
+                                <a class="a-btn a-btn--ghost a-bcard__btn" href="{{ path('admin_bracket', base|merge({zapas: m.key.value})) }}#zapis">{{ m.played ? 'Upravit výsledek' : 'Zapsat výsledek' }}</a>
+                            {% endif %}
+                        </article>
+                    {% endfor %}
+                </section>
+            {% endfor %}
+        </div>
+
+        {% if selected %}
+            {% set tie = old.vitez ?? (selected.home.wonOnTieBreak ? 'home' : (selected.away.wonOnTieBreak ? 'away' : '')) %}
+            <section class="a-panel a-bracket-panel" id="zapis" aria-labelledby="zapis-title">
+                <div class="a-panel__head">
+                    <h2 class="a-panel__title" id="zapis-title">Zapsat výsledek · {{ selected.name }}</h2>
+                    <a class="a-btn a-btn--ghost" href="{{ path('admin_bracket', base) }}#pavouk">Zavřít</a>
+                </div>
+                {{ ui.flash(flash, app.request.requestUri) }}
+                <form class="a-score-form" method="post" action="{{ path('admin_bracket_result', {bracket: bracket_type, key: selected.key.value, hra: game}) }}" novalidate data-controller="admin-score">
+                    {{ ui.csrf() }}
+                    <div class="a-score">
+                        <label class="a-score__name a-score__name--home" for="skore-prvni">{{ selected.home.player.nickname }}</label>
+                        <input class="a-input a-score__input" id="skore-prvni" type="number" name="domaci" min="0" max="999" inputmode="numeric" pattern="[0-9]*" aria-label="Skóre prvního hráče"
+                               value="{{ old.domaci ?? selected.home.score ?? '' }}" data-admin-score-target="score" data-action="input->admin-score#update">
+                        <span class="a-score__colon" aria-hidden="true">:</span>
+                        <input class="a-input a-score__input" id="skore-druhy" type="number" name="hoste" min="0" max="999" inputmode="numeric" pattern="[0-9]*" aria-label="Skóre druhého hráče"
+                               value="{{ old.hoste ?? selected.away.score ?? '' }}" data-admin-score-target="score" data-action="input->admin-score#update">
+                        <label class="a-score__name a-score__name--away" for="skore-druhy">{{ selected.away.player.nickname }}</label>
+                    </div>
+                    <fieldset class="a-tie" data-admin-score-target="tie">
+                        <legend class="a-label">Remíza, kdo vyhrál prodloužení / penalty?</legend>
+                        <div class="a-tie__options">
+                            <label class="a-tie__option"><input type="radio" name="vitez" value="home"{% if tie == 'home' %} checked{% endif %}><span>{{ selected.home.player.nickname }}</span></label>
+                            <label class="a-tie__option"><input type="radio" name="vitez" value="away"{% if tie == 'away' %} checked{% endif %}><span>{{ selected.away.player.nickname }}</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="a-actions">
+                        <button type="submit" class="a-btn a-btn--big">Uložit výsledek</button>
+                        {% if selected.played %}
+                            <button type="submit" name="smazat" value="1" class="a-btn a-btn--danger a-btn--big">Smazat výsledek</button>
+                        {% endif %}
+                    </div>
+                    <p class="a-note">Změna výsledku smaže navazující zápasy, aby pavouk seděl.</p>
+                </form>
+            </section>
+        {% endif %}
+    {% endif %}
+{% endblock %}

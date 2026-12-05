@@ -21,8 +21,7 @@
                 <a href="{{ item.href }}"{% if item.hi|default(false) %} class="hi"{% endif %}>{{ item.label }}</a>
             {%- endfor %}
             <a href="#prihlaska">Přihláška</a>
-            {# The admin area (/admin) is built separately; the link is a plain path so this template has no route dependency. #}
-            <a class="nav__admin" href="/admin" aria-label="Administrace" title="Administrace">{{ include('components/_icon.html.twig', {name: 'lock'}) }}</a>
+            <a class="nav__admin" href="{{ path('admin_players') }}" aria-label="Administrace" title="Administrace">{{ include('components/_icon.html.twig', {name: 'lock'}) }}</a>
         </nav>
         <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobilni-menu"
                 data-menu-target="button" data-action="menu#toggle">
@@ -34,7 +33,7 @@
         {%- for item in nav_items %}
             <a class="mnav__item" href="{{ item.href }}"{% if not item.page|default(false) %} data-action="menu#close"{% endif %}>{{ item.label }}</a>
         {%- endfor %}
-        <a class="mnav__item mnav__item--icon" href="/admin">{{ include('components/_icon.html.twig', {name: 'lock', size: 16}) }}Administrace</a>
+        <a class="mnav__item mnav__item--icon" href="{{ path('admin_players') }}">{{ include('components/_icon.html.twig', {name: 'lock', size: 16}) }}Administrace</a>
         <a class="mnav__cta" href="#prihlaska" data-action="menu#close">Přihláška</a>
     </nav>
 </header>

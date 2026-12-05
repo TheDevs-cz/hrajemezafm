@@ -1,16 +1,12 @@
 {#
     Group standings table („Hráč Z V R P Skóre B“).
 
-    rows: list<{
-        rank:         int 1..6 (display order; rows come sorted by the standings)
-        position:     int 1..6 (slot in the group)
-        player:       ?{nickname: ?string, note: ?string, team: {code, name, logo: ?string, bg, fg, ac}}
-                      null = empty slot („Volné místo“, before the draw)
-        played, won, drawn, lost, goalsFor, goalsAgainst, points: int
-    }>
+    rows: list<App\Query\View\StandingsRowView> in standings order
+          {rank, position, player: ?PlayerLabel {nickname, caption, team: TeamEmblem}, played, won, drawn, lost,
+           goalsFor, goalsAgainst, goalDiff, points}; player null = empty slot („Volné místo“, before the draw)
     variant:  'landing' (default, 14px, 24px logos) | 'detail' (group page, 16px, 26px logos, rank column)
     caption:  visually hidden table caption, e.g. 'Skupina A'
-    Sub-line under the nickname = player note (e.g. „A-tým Valcířů“), else the team name.
+    Sub-line under the nickname = PlayerLabel.caption (the note, e.g. „A-tým Valcířů“, else the team name).
 #}
 {%- set variant = variant|default('landing') -%}
 <table class="group-table group-table--{{ variant }}">
@@ -41,8 +37,8 @@
                             {%- if row.player is null -%}
                                 <span>Volné místo</span>
                             {%- else -%}
-                                <span class="group-table__nick">{{ row.player.nickname ?: 'Hráč' }}</span>
-                                <span class="group-table__club">{{ row.player.note ?: row.player.team.name }}</span>
+                                <span class="group-table__nick">{{ row.player.nickname }}</span>
+                                <span class="group-table__club">{{ row.player.caption }}</span>
                             {%- endif -%}
                         </span>
                     </span>

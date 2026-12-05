@@ -1,11 +1,12 @@
 {#
     Partners block (bg --dark), shared by both games.
 
-    partners: {
-        title:    ?{name: string, url: ?string, logo: ?string}   first partner of type „title“
-        partners: list<{name: string, url: ?string, logo: ?string}>  the other partners
+    partners: App\Query\View\PartnerList {
+        title:    ?PartnerView {name, url: ?string, logo: ?string}   first partner of type „title“
+        partners: list<PartnerView>                                   the other partners
     }
-    Missing url → '#'. Placeholders are shown while there is no partner.
+    Missing url → '#'. Placeholders are shown while there is no partner. Logos keep their aspect ratio inside the
+    box given by width/height (object-fit: contain), so the layout does not shift when they load.
 #}
 <section id="partneri" class="partners" aria-labelledby="partneri-nadpis">
     <div class="container-inner">
@@ -15,7 +16,7 @@
                 <div class="label">Titulární partner</div>
                 {% if partners.title %}
                     <a class="partners__title-link" href="{{ partners.title.url|default('#') ?: '#' }}" target="_blank" rel="noopener">
-                        {%- if partners.title.logo %}<img src="{{ logo_url(partners.title.logo) }}" alt="" loading="lazy">{% endif -%}
+                        {%- if partners.title.logo %}<img src="{{ logo_url(partners.title.logo) }}" alt="" width="240" height="72" loading="lazy" decoding="async">{% endif -%}
                         <span>{{ partners.title.name }}</span>
                     </a>
                 {% else %}
@@ -32,7 +33,7 @@
             <ul class="partners__list" role="list">
                 {%- for partner in partners.partners %}
                     <li><a class="partners__item" href="{{ partner.url|default('#') ?: '#' }}" target="_blank" rel="noopener">
-                        {%- if partner.logo %}<img src="{{ logo_url(partner.logo) }}" alt="" loading="lazy">{% endif -%}
+                        {%- if partner.logo %}<img src="{{ logo_url(partner.logo) }}" alt="" width="170" height="56" loading="lazy" decoding="async">{% endif -%}
                         <span>{{ partner.name }}</span>
                     </a></li>
                 {%- endfor %}

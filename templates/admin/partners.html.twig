@@ -1,0 +1,60 @@
+{#
+    Tab „Partneři“ (brief §6.6). Variables: partners (list<PartnerView>), deleting (PartnerView|null).
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block content %}
+    <h1 class="a-h1">Partneři turnaje</h1>
+    <p class="a-lead">Partneři jsou společní pro FIFA i NHL a zobrazují se v patičce webu s proklikem na jejich stránky.</p>
+
+    {% if partners is empty %}
+        <p class="a-empty a-empty--tight">Zatím žádní partneři. Na webu se zobrazují zástupné texty.</p>
+    {% else %}
+        <ul class="a-partners" role="list">
+            {% for partner in partners %}
+                <li class="a-partner" id="partner-{{ partner.id }}">
+                    <span class="a-partner__logo">
+                        {% if partner.logo %}
+                            <img src="{{ logo_url(partner.logo) }}" alt="Logo {{ partner.name }}" loading="lazy">
+                        {% else %}
+                            <span class="a-muted a-small">bez loga</span>
+                        {% endif %}
+                    </span>
+                    <span class="a-partner__name">{{ partner.name }}</span>
+                    <span class="a-partner__url a-ellipsis">{% if partner.url %}<a href="{{ partner.url }}" rel="noopener noreferrer" target="_blank">{{ partner.url }}</a>{% endif %}</span>
+                    <span class="a-partner__type{{ partner.type.value == 'title' ? ' a-warn' : ' a-muted' }}">{{ partner.type.label }}</span>
+                    <span class="a-partner__actions">
+                        {% if deleting and deleting.id == partner.id %}
+                            <span class="a-confirm">Opravdu odebrat?</span>
+                            {{ ui.post_button(path('admin_partner_delete', {id: partner.id, hra: game}), 'Ano, odebrat', 'a-btn a-btn--danger') }}
+                            <a class="a-btn a-btn--ghost" href="{{ path('admin_partners', {hra: game}) }}#partner-{{ partner.id }}">Ne</a>
+                        {% else %}
+                            <a class="a-btn a-btn--danger" href="{{ path('admin_partner_delete', {id: partner.id, hra: game}) }}#partner-{{ partner.id }}">Smazat</a>
+                        {% endif %}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form class="a-panel" id="pridat" method="post" action="{{ path('admin_partners', {hra: game}) }}" enctype="multipart/form-data" novalidate>
+        {{ ui.csrf() }}
+        <h2 class="a-panel__title">Přidat partnera</h2>
+        <div class="a-grid a-grid--end">
+            <label class="a-label">Název<input class="a-input" type="text" name="nazev" value="{{ old.nazev ?? '' }}" maxlength="120" placeholder="např. Pivovar Radegast" autocomplete="off"></label>
+            <label class="a-label">Web (proklik)<input class="a-input" type="url" name="web" value="{{ old.web ?? '' }}" maxlength="240" placeholder="https://" inputmode="url" autocomplete="off"></label>
+            <label class="a-label">Typ
+                <select class="a-input" name="typ">
+                    <option value="partner"{% if (old.typ ?? '') != 'title' %} selected{% endif %}>Partner</option>
+                    <option value="title"{% if (old.typ ?? '') == 'title' %} selected{% endif %}>Titulární partner</option>
+                </select>
+            </label>
+            <label class="a-label">Logo<input class="a-input a-input--file" type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-controller="admin-file-preview" data-action="admin-file-preview#show" data-admin-file-preview-image-id-value="partner-logo-preview"></label>
+        </div>
+        <div class="a-actions">
+            <img id="partner-logo-preview" class="a-logo-preview a-logo-preview--wide" src="" alt="" hidden>
+            <button type="submit" class="a-btn">Přidat partnera</button>
+        </div>
+    </form>
+{% endblock %}

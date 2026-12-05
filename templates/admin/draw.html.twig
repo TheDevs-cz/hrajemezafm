@@ -1,0 +1,53 @@
+{#
+    Tab „Losování“ (brief §6.3). Variables: draw (AdminDrawView), confirm_cancel (bool).
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block content %}
+    <h1 class="a-h1">Rozlosování skupin</h1>
+    <p class="a-lead">Nasazení hráči (★) jdou každý do jiné skupiny, ostatní se rozlosují náhodně. Losovat jde, až bude přihlášeno všech 24 hráčů.</p>
+
+    {% if not draw.drawn %}
+        <div class="a-row">
+            {% if draw.canDraw %}
+                {{ ui.post_button(path('admin_draw', {hra: game}), 'Automaticky rozlosovat', 'a-btn') }}
+            {% else %}
+                <span class="a-btn a-btn--off" aria-disabled="true">Automaticky rozlosovat</span>
+            {% endif %}
+            <span class="a-draw-note {{ draw.statusOk ? 'a-ok' : 'a-warn' }}">{{ draw.statusNote }}</span>
+        </div>
+    {% else %}
+        <div class="a-draw-groups">
+            {% for group in draw.groups %}
+                <section class="a-draw-group" aria-labelledby="skupina-{{ group.letter.value }}">
+                    <h2 class="a-draw-group__name" id="skupina-{{ group.letter.value }}">Skupina {{ group.letter.value }}</h2>
+                    <ol class="a-draw-group__rows" role="list">
+                        {% for row in group.rows|sort((a, b) => a.position <=> b.position) %}
+                            <li class="a-draw-row">
+                                {% if row.player %}
+                                    <span class="a-draw-row__logo">{{ ui.emblem(row.player.team, 'sm') }}</span>
+                                    <span class="a-draw-row__nick">{{ row.player.nickname }}</span>
+                                    <span class="a-draw-row__team">{{ row.player.team.name }}</span>
+                                {% else %}
+                                    <span class="empty-dot" aria-hidden="true"></span>
+                                    <span class="a-muted">Volné místo</span>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </section>
+            {% endfor %}
+        </div>
+
+        <div class="a-row" id="zrusit">
+            {% if confirm_cancel %}
+                <span class="a-confirm">{{ draw.cancelConfirmation }}</span>
+                {{ ui.post_button(path('admin_draw_cancel', {hra: game}), 'Ano, zrušit', 'a-btn a-btn--danger') }}
+                <a class="a-btn a-btn--ghost" href="{{ path('admin_draw', {hra: game}) }}">Ne</a>
+            {% else %}
+                <a class="a-btn a-btn--ghost" href="{{ path('admin_draw_cancel', {hra: game}) }}#zrusit">Zrušit losování</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

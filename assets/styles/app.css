@@ -415,6 +415,7 @@ select.fi { appearance: none; -webkit-appearance: none; padding-right: 48px; cur
     transition: background-color .4s, filter .2s;
 }
 .submit:hover { filter: brightness(1.12); }
+.submit:disabled { cursor: not-allowed; opacity: .45; filter: none; }
 .form-success {
     margin: 0 0 32px; padding: 24px 26px; border-left: 4px solid #3ecf7a; background: rgba(62, 207, 122, .1);
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
@@ -429,6 +430,8 @@ select.fi { appearance: none; -webkit-appearance: none; padding-right: 48px; cur
 .btn-ghost:hover { background: rgba(255, 255, 255, .16); }
 .form-closed { padding: 24px 26px; border-left: 4px solid var(--hi); background: rgba(255, 255, 255, .05); }
 .form-closed__text { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mu); }
+.form-full { border-left-color: #f5b942; }
+.form-full[hidden] { display: none; }
 
 /* Partners (#partneri, §2.9) */
 .partners { background: var(--dark); padding: 72px clamp(20px, 4vw, 40px) 40px; }

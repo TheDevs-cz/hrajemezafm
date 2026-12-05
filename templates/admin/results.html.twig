@@ -1,0 +1,110 @@
+{#
+    Tab „Výsledky“ (brief §6.4): progress, the 3-step wizard and closing the groups.
+    Variables: results (AdminResultsView), wizard_open (bool), group (AdminGroupResults|null), match (GroupMatchView|null).
+    The flash bar sits inside the wizard next to the score form, so on a phone it is visible after the jump to #vysledek.
+#}
+{% extends 'admin/_layout.html.twig' %}
+{% import 'admin/_macros.html.twig' as ui %}
+
+{% block flash %}{% if not wizard_open %}{{ parent() }}{% endif %}{% endblock %}
+
+{% block content %}
+    <h1 class="a-h1">Výsledky skupin</h1>
+
+    {% if not results.drawn %}
+        <p class="a-empty">Nejdřív je potřeba rozlosovat skupiny (záložka Losování).</p>
+    {% else %}
+        <div class="a-progress">
+            <div class="a-progress__bar" role="progressbar" aria-label="Odehrané zápasy" aria-valuemin="0" aria-valuemax="{{ results.totalMatches }}" aria-valuenow="{{ results.played }}">
+                <div class="a-progress__fill" style="width: {{ (results.played / results.totalMatches * 100)|round(1) }}%"></div>
+            </div>
+            <span class="a-progress__text">Odehráno {{ results.played }} z {{ results.totalMatches }} zápasů</span>
+        </div>
+
+        {% if not wizard_open %}
+            <a class="a-btn a-btn--wide-mobile" href="{{ path('admin_results', {hra: game, zapsat: 1}) }}#zapis">+ Zapsat výsledek</a>
+        {% else %}
+            <section class="a-panel a-wizard" id="zapis" aria-labelledby="zapis-title">
+                <div class="a-panel__head">
+                    <h2 class="a-panel__title" id="zapis-title">Zapsat výsledek · {{ game_label }}</h2>
+                    <a class="a-btn a-btn--ghost" href="{{ path('admin_results', {hra: game}) }}">Zavřít</a>
+                </div>
+
+                {% if not match %}{{ ui.flash(flash, app.request.requestUri) }}{% endif %}
+
+                <div class="a-wizard__step a-wizard__step--group">
+                    <div class="a-label a-label--step">1. Skupina</div>
+                    <div class="a-letters">
+                        {% for g in results.groups %}
+                            <a class="a-letter" href="{{ path('admin_results', {hra: game, skupina: g.letter.value}) }}#zapis"{% if group and group.letter == g.letter %} aria-current="true"{% endif %}>{{ g.letter.value }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if group %}
+                    <div class="a-wizard__step a-wizard__step--match">
+                        <div class="a-label a-label--step">2. Zápas</div>
+                        <ol class="a-matches" role="list">
+                            {% for m in group.matches %}
+                                <li>
+                                    <a class="a-match" href="{{ path('admin_results', {hra: game, skupina: group.letter.value, zapas: m.number}) }}#vysledek"{% if match and match.number == m.number %} aria-current="true"{% endif %}>
+                                        <span class="a-match__n">Zápas {{ m.number }}</span>
+                                        <span class="a-match__who">{{ m.home.label }} <span class="a-muted">vs</span> {{ m.away.label }}</span>
+                                        {% if m.score %}
+                                            <span class="a-match__score">{{ m.score.home }} : {{ m.score.away }}</span>
+                                        {% else %}
+                                            <span class="a-match__score a-match__score--none">nezapsáno</span>
+                                        {% endif %}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ol>
+                    </div>
+                {% endif %}
+
+                {% if match %}
+                    <div class="a-wizard__step a-wizard__step--score" id="vysledek">
+                        {{ ui.flash(flash, app.request.requestUri) }}
+                        <div class="a-label a-label--step">3. Výsledek · Zápas {{ match.number }}</div>
+                        <form class="a-score-form" method="post" action="{{ path('admin_group_result', {group: group.letter.value, number: match.number, hra: game}) }}" novalidate>
+                            {{ ui.csrf() }}
+                            <div class="a-score">
+                                <label class="a-score__name a-score__name--home" for="skore-domaci">{{ match.home.label }}</label>
+                                <input class="a-input a-score__input" id="skore-domaci" type="number" name="domaci" min="0" max="999" inputmode="numeric" pattern="[0-9]*" aria-label="Skóre domácích"
+                                       value="{{ old.domaci ?? match.score.home ?? '' }}">
+                                <span class="a-score__colon" aria-hidden="true">:</span>
+                                <input class="a-input a-score__input" id="skore-hoste" type="number" name="hoste" min="0" max="999" inputmode="numeric" pattern="[0-9]*" aria-label="Skóre hostů"
+                                       value="{{ old.hoste ?? match.score.away ?? '' }}">
+                                <label class="a-score__name a-score__name--away" for="skore-hoste">{{ match.away.label }}</label>
+                            </div>
+                            <div class="a-actions">
+                                <button type="submit" class="a-btn a-btn--big">Uložit výsledek</button>
+                                {% if match.score %}
+                                    <button type="submit" name="smazat" value="1" class="a-btn a-btn--danger a-btn--big">Smazat výsledek</button>
+                                {% endif %}
+                            </div>
+                        </form>
+                    </div>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <div class="a-close-groups" id="uzavreni">
+            {% if not results.groupsClosed %}
+                <div class="a-row">
+                    {% if results.canClose %}
+                        {{ ui.post_button(path('admin_groups_close', {hra: game}), 'Odehrány základní skupiny → nasadit do pavouků', 'a-btn') }}
+                    {% else %}
+                        <span class="a-btn a-btn--off" aria-disabled="true">Odehrány základní skupiny → nasadit do pavouků</span>
+                    {% endif %}
+                    <span class="a-note">{{ results.closeNote }}</span>
+                </div>
+            {% else %}
+                <div class="a-row">
+                    <span class="a-ok a-strong">✓ Skupiny jsou uzavřené, hráči jsou nasazení v pavoucích.</span>
+                    {{ ui.post_button(path('admin_groups_reopen', {hra: game}), 'Znovu otevřít skupiny') }}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

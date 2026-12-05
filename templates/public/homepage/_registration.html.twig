@@ -2,44 +2,50 @@
     Registration form (#prihlaska). Not inside a frame (auto-refresh must never touch what the user types).
 
     game:          'fifa'|'nhl' preselected game (hero buttons link to ?hra=…#prihlaska)
+    overview:      App\Query\View\PublicOverview (edition: entry fee)
     registration: {
         open:      bool                                   false → friendly notice instead of the form
-        action:    string                                 POST URL (path('registration_submit') once it exists)
-        freeTeams: {fifa: list<{code, name}>, nhl: list<{code, name}>}   catalog teams nobody holds (reserved or paid)
+        freeTeams: {fifa: list<TeamOption>, nhl: list<TeamOption>}   catalog teams nobody holds (reserved or paid)
+        full:      {fifa: bool, nhl: bool}                24 players registered → „Tahle soutěž je už plná.“
+        startedAt: string                                 signed render time for registration[started_at]
     }
-    registration_error:    ?string                        Czech message from the server (DomainError / validation)
-    registration_success:  ?{nickname: string, teamName: string}
+    registration_error:    ?string                        Czech message from the server (DomainError / validation / anti-spam)
+    registration_success:  ?string                        success text („Díky, {nick}! Tým {team} máš v rezervaci. …“)
     registration_values:   ?array<string, string|bool>    submitted values to refill after an error, keys = field names
                            (game, firstName, lastName, email, phone, age, nickname, team, customTeamName,
                            parentalConsent, gdprConsent)
 
-    Fields are posted as registration[<name>]. Extra fields: registration[website] (honeypot, must stay empty),
-    registration[started_at] (unix time of rendering, for a minimum-fill-time check), registration[_token]
+    Fields are posted as registration[<name>] to registration_submit. Extra fields: registration[website] (honeypot,
+    must stay empty), registration[started_at] (signed render time, minimum fill time), registration[_token]
     (stateless CSRF, token id „registration“). The value „__jiny“ of registration[team] = „Jiný tým“ → registration[customTeamName].
+    maxlength values match the limits of RegisterPlayerCommand.
 #}
 {%- set values = registration_values ?? {} -%}
 {%- set error = registration_error|default(null) -%}
 {%- set success = registration_success|default(null) -%}
 {%- set form_game = values.game|default(game) == 'nhl' ? 'nhl' : 'fifa' -%}
+{%- set fee = overview.edition.entryFeeCzk -%}
+{%- set form_full = attribute(registration.full, form_game) -%}
 {%- set team_value = values.team|default('') -%}
 <section id="prihlaska" class="section container section--registration" aria-labelledby="prihlaska-nadpis">
     <h2 id="prihlaska-nadpis" class="section__title">Přihláška</h2>
-    <p class="section__lead">24 míst v každé soutěži · startovné 350 Kč včetně vstupenky · do 18 let se souhlasem rodiče · <a class="lead-link" href="{{ path('rules', {hra: game}) }}">pravidla turnaje</a></p>
+    <p class="section__lead">24 míst v každé soutěži · startovné {{ fee }} Kč včetně vstupenky · do 18 let se souhlasem rodiče · <a class="lead-link" href="{{ path('rules', {hra: game}) }}">pravidla turnaje</a></p>
 
     {% if success %}
         <div class="form-success" role="status" data-controller="dismiss">
             <div>
                 <div class="form-success__title">Přihláška odeslána</div>
-                <div class="form-success__text">Díky, {{ success.nickname }}! Tým {{ success.teamName }} máš v rezervaci. Oficiálně tě zapíšeme po zaplacení startovného 350 Kč.</div>
+                <div class="form-success__text">{{ success }}</div>
             </div>
             <button type="button" class="btn-ghost" data-action="dismiss#close">Zavřít</button>
         </div>
     {% endif %}
 
     {% if registration.open %}
-        <form class="reg-form" method="post" action="{{ registration.action }}" novalidate data-turbo="false"
+        <form class="reg-form" method="post" action="{{ path('registration_submit') }}#prihlaska" novalidate data-turbo="false"
               data-controller="registration"
               data-registration-free-teams-value="{{ registration.freeTeams|json_encode }}"
+              data-registration-full-value="{{ registration.full|json_encode }}"
               data-action="input->registration#clearError change->registration#clearError submit->registration#validate">
             <label class="lb lb--full">Hra
                 <span class="select">
@@ -50,12 +56,16 @@
                     {{- include('components/_icon.html.twig', {name: 'chevron-down', class: 'select__icon'}) -}}
                 </span>
             </label>
-            <label class="lb">Jméno<input class="fi" type="text" name="registration[firstName]" autocomplete="given-name" maxlength="100" value="{{ values.firstName|default('') }}" data-registration-target="firstName"></label>
-            <label class="lb">Příjmení<input class="fi" type="text" name="registration[lastName]" autocomplete="family-name" maxlength="100" value="{{ values.lastName|default('') }}" data-registration-target="lastName"></label>
+            <div class="form-closed form-full lb--full" role="status" data-registration-target="full"{% if not form_full %} hidden{% endif %}>
+                <div class="form-closed__title">Tahle soutěž je už plná.</div>
+                <p class="form-closed__text">Všech 24 míst je obsazených. Zkus druhou soutěž, nebo sleduj výsledky výše.</p>
+            </div>
+            <label class="lb">Jméno<input class="fi" type="text" name="registration[firstName]" autocomplete="given-name" maxlength="80" value="{{ values.firstName|default('') }}" data-registration-target="firstName"></label>
+            <label class="lb">Příjmení<input class="fi" type="text" name="registration[lastName]" autocomplete="family-name" maxlength="80" value="{{ values.lastName|default('') }}" data-registration-target="lastName"></label>
             <label class="lb">E-mail<input class="fi" type="email" name="registration[email]" autocomplete="email" maxlength="180" value="{{ values.email|default('') }}" data-registration-target="email"></label>
-            <label class="lb">Telefon<input class="fi" type="tel" name="registration[phone]" autocomplete="tel" maxlength="30" value="{{ values.phone|default('') }}"></label>
-            <label class="lb">Věk<input class="fi" type="number" name="registration[age]" min="6" max="99" inputmode="numeric" value="{{ values.age|default('') }}" data-registration-target="age"></label>
-            <label class="lb">Přezdívka (PSN)<input class="fi" type="text" name="registration[nickname]" autocomplete="nickname" maxlength="40" value="{{ values.nickname|default('') }}" data-registration-target="nickname"></label>
+            <label class="lb">Telefon<input class="fi" type="tel" name="registration[phone]" autocomplete="tel" maxlength="40" value="{{ values.phone|default('') }}"></label>
+            <label class="lb">Věk<input class="fi" type="number" name="registration[age]" min="6" max="120" inputmode="numeric" value="{{ values.age|default('') }}" data-registration-target="age"></label>
+            <label class="lb">Přezdívka (PSN)<input class="fi" type="text" name="registration[nickname]" autocomplete="nickname" maxlength="60" value="{{ values.nickname|default('') }}" data-registration-target="nickname"></label>
             <label class="lb lb--full">Chci hrát za
                 <span class="select">
                     <select class="fi" name="registration[team]" data-registration-target="team" data-action="registration#changeTeam">
@@ -82,13 +92,13 @@
             <div class="hp" aria-hidden="true">
                 <label>Web<input type="text" name="registration[website]" value="" tabindex="-1" autocomplete="off"></label>
             </div>
-            <input type="hidden" name="registration[started_at]" value="{{ 'now'|date('U') }}">
+            <input type="hidden" name="registration[started_at]" value="{{ registration.startedAt }}">
             {# Stateless CSRF (no session for anonymous visitors): csrf_protection_controller.js swaps the placeholder for a
-               random token + cookie on submit. Needs `registration` in framework.csrf_protection.stateless_token_ids. #}
-            <input type="hidden" name="registration[_token]" value="csrf-token" data-controller="csrf-protection" autocomplete="off">
+               random token + cookie on submit; without JavaScript the Origin / Sec-Fetch-Site header is checked. #}
+            <input type="hidden" name="registration[_token]" value="{{ csrf_token('registration') }}" data-controller="csrf-protection" autocomplete="off">
 
             <p class="form-error lb--full" role="alert" data-registration-target="error"{% if not error %} hidden{% endif %}>{{ error }}</p>
-            <button type="submit" class="submit">Odeslat přihlášku</button>
+            <button type="submit" class="submit" data-registration-target="submit"{% if form_full %} disabled{% endif %}>Odeslat přihlášku</button>
         </form>
     {% else %}
         <div class="form-closed" role="status">

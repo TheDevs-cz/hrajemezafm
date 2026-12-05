@@ -1,0 +1,67 @@
+{#
+    Edit panel under a player's row. Variables: p (AdminPlayerRow), team_options, custom_team, drawn, old (form
+    values after a failed save), game.
+#}
+{% set f = old is not empty ? old : {
+    prezdivka: p.nickname, popisek: p.note, tym: p.teamCode ?? custom_team, vlastni_tym: p.customTeamName,
+    jmeno: p.firstName, prijmeni: p.lastName, email: p.email, telefon: p.phone, vek: p.age,
+    souhlas_rodice: p.parentalConsent ? '1' : null, nasazeny: p.seeded ? '1' : null,
+} %}
+{% set selected_team = f.tym ?? '' %}
+
+<form class="a-panel a-edit" id="upravit" method="post" action="{{ path('admin_player_edit', {id: p.id, hra: game}) }}" enctype="multipart/form-data" novalidate>
+    {% import 'admin/_macros.html.twig' as ui %}
+    {{ ui.csrf() }}
+    <h2 class="a-panel__title">Upravit hráče</h2>
+
+    <div class="a-grid">
+        <label class="a-label">Přezdívka<input class="a-input" type="text" name="prezdivka" value="{{ f.prezdivka ?? '' }}" maxlength="60" autocomplete="off"></label>
+        <label class="a-label">Popisek (např. A-tým Valcířů)<input class="a-input" type="text" name="popisek" value="{{ f.popisek ?? '' }}" maxlength="120" autocomplete="off"></label>
+        <label class="a-label">Tým
+            <select class="a-input" name="tym">
+                {% for option in team_options %}
+                    <option value="{{ option.code }}"{% if option.code == selected_team %} selected{% endif %}>{{ option.name }}</option>
+                {% endfor %}
+                <option value="{{ custom_team }}"{% if selected_team == custom_team %} selected{% endif %}>Jiný tým (vlastní název a logo)</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="a-grid a-custom-team">
+        <label class="a-label">Název týmu<input class="a-input" type="text" name="vlastni_tym" value="{{ f.vlastni_tym ?? '' }}" maxlength="80" placeholder="např. SK Slavia Praha" autocomplete="off"></label>
+        <label class="a-label">Logo týmu (PNG, SVG, JPG)<input class="a-input a-input--file" type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-controller="admin-file-preview" data-action="admin-file-preview#show" data-admin-file-preview-image-id-value="edit-logo-preview"></label>
+        <div class="a-logo-current">
+            <img id="edit-logo-preview" class="a-logo-preview" src="{{ p.customTeamLogo ? logo_url(p.customTeamLogo) : '' }}" alt=""{% if not p.customTeamLogo %} hidden{% endif %}>
+            {% if p.customTeamLogo %}
+                <label class="a-check"><input type="checkbox" name="odebrat_logo" value="1"{% if (f.odebrat_logo ?? null) is not null %} checked{% endif %}> Odebrat logo</label>
+            {% endif %}
+        </div>
+    </div>
+
+    <fieldset class="a-fieldset">
+        <legend class="a-label">Osobní údaje (vidí jen správci)</legend>
+        <div class="a-grid">
+            <label class="a-label">Jméno<input class="a-input" type="text" name="jmeno" value="{{ f.jmeno ?? '' }}" maxlength="80" autocomplete="off"></label>
+            <label class="a-label">Příjmení<input class="a-input" type="text" name="prijmeni" value="{{ f.prijmeni ?? '' }}" maxlength="80" autocomplete="off"></label>
+            <label class="a-label">E-mail<input class="a-input" type="email" name="email" value="{{ f.email ?? '' }}" maxlength="180" autocomplete="off"></label>
+            <label class="a-label">Telefon<input class="a-input" type="tel" name="telefon" value="{{ f.telefon ?? '' }}" maxlength="40" autocomplete="off"></label>
+            <label class="a-label">Věk<input class="a-input" type="number" name="vek" value="{{ f.vek ?? '' }}" min="6" max="120" inputmode="numeric"></label>
+            <label class="a-check a-check--field"><input type="checkbox" name="souhlas_rodice" value="1"{% if (f.souhlas_rodice ?? null) is not null %} checked{% endif %}> Souhlas rodiče (hráči do 18 let)</label>
+        </div>
+    </fieldset>
+
+    <div class="a-actions">
+        <label class="a-btn a-btn--ghost a-seed-toggle{{ drawn ? ' is-disabled' }}">
+            <input type="checkbox" name="nasazeny" value="1"{% if (f.nasazeny ?? null) is not null %} checked{% endif %}{% if drawn %} disabled{% endif %}>
+            <span class="a-seed-toggle__off">☆ Označit jako nasazeného</span>
+            <span class="a-seed-toggle__on">★ Nasazený hráč (zrušit)</span>
+        </label>
+        {% if drawn %}
+            {% if p.seeded %}<input type="hidden" name="nasazeny" value="1">{% endif %}
+            <span class="a-note">Nasazení jde měnit jen před losováním.</span>
+        {% endif %}
+        <span class="a-spacer"></span>
+        <a class="a-btn a-btn--ghost" href="{{ path('admin_players', {hra: game}) }}#hrac-{{ p.id }}">Zrušit</a>
+        <button type="submit" class="a-btn">Uložit změny</button>
+    </div>
+</form>

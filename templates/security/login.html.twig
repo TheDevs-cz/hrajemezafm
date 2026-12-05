@@ -1,24 +1,47 @@
-{# Minimal login form; the UI engineer styles it. form_login reads _username, _password and _csrf_token. #}
+{#
+    Login of the organisers. form_login (security.yaml) reads _username, _password and _csrf_token and redirects
+    back here with the error. Styled with the admin stylesheet.
+#}
 {% extends 'base.html.twig' %}
 
 {% block title %}Přihlášení do administrace{% endblock %}
 
-{% block main %}
-    <h1>Přihlášení do administrace</h1>
+{% block meta %}
+    <meta name="robots" content="noindex, nofollow">
+{% endblock %}
 
-    {% if error %}
-        <p role="alert">{{ error.messageKey|trans(error.messageData, 'security', 'cs') }}</p>
-    {% endif %}
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
 
-    <form method="post" action="{{ path('login') }}">
-        <label for="login-email">E-mail</label>
-        <input type="email" id="login-email" name="_username" value="{{ lastUsername }}" autocomplete="email" required autofocus>
+{% block body_attributes %}data-turbo="false"{% endblock %}
 
-        <label for="login-password">Heslo</label>
-        <input type="password" id="login-password" name="_password" autocomplete="current-password" required>
+{% block body %}
+    <div class="admin a-login">
+        <main id="obsah" class="a-login__main">
+            <a class="a-btn a-btn--ghost a-login__back" href="{{ path('homepage') }}"><span aria-hidden="true">←</span> Zpět na web</a>
 
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <div class="a-login__card">
+                <div class="a-login__brand">{{ include('_partials/_wordmark.html.twig') }}</div>
+                <h1 class="a-login__title">Přihlášení do administrace</h1>
+                <p class="a-login__lead">Pro organizátory turnaje. Zapisovatelé vidí jen výsledky a pavouky.</p>
 
-        <button type="submit">Přihlásit se</button>
-    </form>
+                {% if error %}
+                    <p class="a-flash a-flash--error" role="alert">{{ error.messageKey|trans(error.messageData, 'security', 'cs') }}</p>
+                {% endif %}
+
+                <form method="post" action="{{ path('login') }}" class="a-login__form">
+                    <label class="a-label" for="login-email">E-mail</label>
+                    <input class="a-input" type="email" id="login-email" name="_username" value="{{ lastUsername }}" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required autofocus>
+
+                    <label class="a-label" for="login-password">Heslo</label>
+                    <input class="a-input" type="password" id="login-password" name="_password" autocomplete="current-password" required>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <button type="submit" class="a-btn a-btn--big a-login__submit">Přihlásit se</button>
+                </form>
+            </div>
+        </main>
+    </div>
 {% endblock %}

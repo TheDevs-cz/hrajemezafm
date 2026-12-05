@@ -1,0 +1,34 @@
+{# Small building blocks of the admin templates. #}
+
+{# Hidden CSRF field of every admin POST form (session token id `admin`, see AdminController). #}
+{% macro csrf() -%}
+    <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+{%- endmacro %}
+
+{# A team emblem (App\Query\View\TeamEmblem) through the shared logo/badge component. #}
+{% macro emblem(team, size = 'sm') -%}
+    {{ include('components/_team_logo.html.twig', {
+        team: {code: team.badge.code, name: team.name, logo: team.logo, bg: team.badge.background, fg: team.badge.foreground, ac: team.badge.accent},
+        size: size,
+        decorative: true,
+    }, with_context = false) }}
+{%- endmacro %}
+
+{# The flash bar (role=status). `close_url` reloads the page without the message when JS is off. #}
+{% macro flash(flash, close_url) -%}
+    {% if flash %}
+        <div class="a-flash a-flash--{{ flash.type }}" role="status" data-controller="admin-dismiss">
+            <span>{{ flash.message }}</span>
+            <a class="a-btn a-btn--ghost" href="{{ close_url }}" data-action="admin-dismiss#close">Zavřít</a>
+        </div>
+    {% endif %}
+{%- endmacro %}
+
+{# A one-button POST form. `fields` are extra hidden inputs. #}
+{% macro post_button(action, label, class = 'a-btn a-btn--ghost', fields = {}) -%}
+    <form method="post" action="{{ action }}" class="a-inline-form">
+        {{ _self.csrf() }}
+        {% for name, value in fields %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+        <button type="submit" class="{{ class }}">{{ label }}</button>
+    </form>
+{%- endmacro %}

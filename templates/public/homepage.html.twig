@@ -3,20 +3,20 @@
 
     Variables:
       game                  'fifa'|'nhl'
-      teams                 see public/homepage/_teams.html.twig
-      groups                see public/homepage/_groups.html.twig
-      brackets              see public/homepage/_bracket.html.twig
-      partners              see _partials/_partners.html.twig
+      overview              App\Query\View\PublicOverview of the game (teams, group tables, brackets, edition)
+      partners              App\Query\View\PartnerList, see _partials/_partners.html.twig
       registration          see public/homepage/_registration.html.twig (+ registration_error, registration_success,
                             registration_values)
-      refresh_url           URL the auto-refreshed frames reload from (fragment routes later, now the page itself)
+    The teams, group tables and brackets are auto-refreshed frames (public/frames/*), reloaded from the fragment_* routes.
 #}
 {% extends 'base.html.twig' %}
 
-{% block title %}Stovky × Polárka eCup{% endblock %}
+{%- set event_date = overview.edition.eventDate|format_date(pattern: 'EEEE d. M. y', locale: 'cs', timezone: false) -%}
+
+{% block title %}Stovky × Polárka eCup · turnaj ve FIFA a NHL na PS5{% endblock %}
 
 {% block meta %}
-    <meta name="description" content="Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5. Zimní edice, sobota 16. 1. 2027. 24 míst v každé soutěži, přihlášky online.">
+    <meta name="description" content="Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5. Zimní edice, {{ event_date }}. 24 míst v každé soutěži, startovné {{ overview.edition.entryFeeCzk }} Kč, přihlášky online.">
 {% endblock %}
 
 {% block body_attributes %}data-controller="auto-refresh"{% endblock %}
@@ -28,7 +28,7 @@
 {% block main %}
     <h1 class="visually-hidden">Stovky × Polárka eCup</h1>
     {{ include('public/homepage/_how.html.twig') }}
-    {{ include('public/homepage/_teams.html.twig') }}
+    {{ include('public/frames/_teams.html.twig') }}
     {{ include('public/homepage/_groups.html.twig') }}
     {{ include('public/homepage/_bracket.html.twig') }}
     {{ include('public/homepage/_program.html.twig') }}

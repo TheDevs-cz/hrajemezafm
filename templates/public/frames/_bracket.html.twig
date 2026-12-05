@@ -1,0 +1,13 @@
+{#
+    Both brackets: the auto-refreshed frame „bracket“. Rendered by the landing page and, on its own, by the route
+    fragment_bracket. The selected bracket and the mobile slider round live on the wrapper outside the frame.
+
+    game:      'fifa'|'nhl'
+    overview:  App\Query\View\PublicOverview, uses mainBracket and losersBracket (BracketBoard, see components/_bracket.html.twig)
+#}
+<turbo-frame id="bracket" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ path('fragment_bracket', {hra: game}) }}">
+    <div id="pavouk-frame">
+        {{ include('components/_bracket.html.twig', {bracket: overview.mainBracket, type: 'main'}) }}
+        {{ include('components/_bracket.html.twig', {bracket: overview.losersBracket, type: 'losers'}) }}
+    </div>
+</turbo-frame>

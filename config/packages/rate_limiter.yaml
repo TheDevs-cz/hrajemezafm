@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../schema.json
+rate_limiter:
+    limiters:
+        # Public registration form, per client IP. Generous, because players at the venue share one IP.
+        registration:
+            policy: sliding_window
+            limit: 8
+            interval: '10 minutes'

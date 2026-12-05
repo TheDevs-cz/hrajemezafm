@@ -1,28 +1,27 @@
 {#
     One bracket (8 players): quarter-finals, semi-finals, final + 3rd place.
 
-    bracket: {matches: {q1|q2|q3|q4|s1|s2|f|t: {
-        key:    string
-        home:   {label: string}   nickname when known, else the placeholder („1. místo (A)“, „Vítěz ČF 1“, „Poražený SF 2“)
-        away:   {label: string}
-        result: ?{home: int, away: int, tieWinner: 'home'|'away'|null}   tieWinner only for a drawn score (OT / penalties)
+    bracket: App\Query\View\BracketBoard {matches: {q1|q2|q3|q4|s1|s2|f|t: BracketMatchCard {
+        home, away: BracketSide {player: ?PlayerLabel, label, score: ?int, wonOnTieBreak: bool, winner: bool}
     }}}
     type:  'main' | 'losers'
 
-    Score: „–“ without a result, otherwise the number, plus „ P“ for the side that won a draw on OT/penalties.
+    Name: the player's nickname once the groups are closed, else the placeholder label („1. místo (A)“, „Vítěz ČF 1“,
+    „Poražený SF 2“). Score: „–“ without a result, otherwise the number, plus „ P“ for the side that won a draw on
+    OT/penalties. No logos and no winner highlighting on the public bracket (brief §2.6).
     Desktop: 3 columns with connectors. ≤640px: the columns become slides moved by `--ri` (bracket-slider controller,
     set on a wrapper outside the auto-refreshed frame).
 #}
 {%- macro side(match, side) -%}
-    {%- set result = match.result -%}
+    {%- set line = attribute(match, side) -%}
     <div class="match__line">
         <span class="match__dot" aria-hidden="true"></span>
-        <span class="match__name">{{ attribute(match, side).label }}</span>
+        <span class="match__name">{{ line.player ? line.player.nickname : line.label }}</span>
         <span class="match__score">
-            {%- if result is null -%}
+            {%- if line.score is null -%}
                 <span aria-label="bez výsledku">–</span>
             {%- else -%}
-                {{ attribute(result, side) }}{% if result.home == result.away and result.tieWinner|default(null) == side %} P{% endif %}
+                {{ line.score }}{% if line.wonOnTieBreak %} P{% endif %}
             {%- endif -%}
         </span>
     </div>

@@ -1,31 +1,31 @@
 {#
-    Clubs band (#kluby) + full list (#seznam), inside the auto-refreshed frame „teams“.
+    Clubs band (#kluby) + full list (#seznam): the auto-refreshed frame „teams“. Rendered by the landing page and,
+    on its own, by the route fragment_teams.
 
-    game:  'fifa'|'nhl'
-    teams: {
-        freeCount: int                          teams of the game that are neither reserved nor paid
-        featured:  list<team>                   6 logos in the band (team = {code, name, logo, bg, fg, ac})
-        sections:  list<{title: string, teams: list<team + {state: 'free'|'reserved'|'paid'}>}>
-                   FIFA: 2 tiers („★★★★★  5 hvězdiček“, „★★★★½  4,5 hvězdičky“), NHL: 4 divisions (ATLANTIC…)
-    }
-    refresh_url: URL for the frame reload
+    game:      'fifa'|'nhl'
+    overview:  App\Query\View\PublicOverview, uses:
+               freeTeamsLabel  „Zbývá 12 klubů“ (teams of the game neither reserved nor paid)
+               teamSections    list<TeamSection {heading, teams: list<TeamTile {code, emblem: TeamEmblem, state: TeamState}>}>
+                               FIFA: 2 tiers („★★★★★  5 hvězdiček“, „★★★★½  4,5 hvězdičky“), NHL: 4 divisions (ATLANTIC…)
+               freeTeams       list<TeamOption {code, name}> (copied into data-free-teams for the registration form)
+    The 6 band logos come from featured_teams() (brief §2.4).
 #}
 {%- set fifa = game != 'nhl' -%}
-<turbo-frame id="teams" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ refresh_url }}">
+<turbo-frame id="teams" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ path('fragment_teams', {hra: game}) }}">
+{# Fresh free teams for the registration select after each reload (inside the frame: a reload replaces the content, not the frame's attributes). #}
+<div hidden data-free-teams="{{ {(game): overview.freeTeams}|json_encode }}" data-full="{{ {(game): overview.full}|json_encode }}"></div>
 <section id="kluby" class="clubs" aria-labelledby="kluby-nadpis">
     <div class="container clubs__label">{{ fifa ? 'Kluby FIFA Cupu' : 'Týmy NHL Cupu' }}</div>
     <div class="band">
         <div class="band__wm" aria-hidden="true">Hraj za své</div>
         <div class="container band__inner">
             <div class="band__main">
-                {{ include('components/_game_toggle.html.twig', {variant: 'band', anchor: 'kluby', label: 'Výběr hry'}) }}
+                {{ include('components/_game_toggle.html.twig', {variant: 'band', anchor: 'kluby', label: 'Výběr hry', route: 'homepage'}) }}
                 <h2 id="kluby-nadpis" class="band__title">{{ fifa ? 'Vyber si svůj klub' : 'Vyber si svůj tým' }}</h2>
-                {%- set n = teams.freeCount -%}
-                {%- set form = n == 1 ? 0 : (n >= 2 and n <= 4 ? 1 : 2) -%}
-                <p class="band__sub">{{ form == 0 ? 'Zbývá' : (form == 1 ? 'Zbývají' : 'Zbývá') }} {{ n }} {{ (fifa ? ['klub', 'kluby', 'klubů'] : ['tým', 'týmy', 'týmů'])[form] }}</p>
+                <p class="band__sub">{{ overview.freeTeamsLabel }}</p>
                 <ul class="band__featured" role="list">
-                    {%- for team in teams.featured %}
-                        <li>{{ include('components/_team_logo.html.twig', {team: team, size: 'fx'}) }}</li>
+                    {%- for tile in featured_teams(overview.teamSections, game) %}
+                        <li>{{ include('components/_team_logo.html.twig', {team: tile.emblem, size: 'fx'}) }}</li>
                     {%- endfor %}
                 </ul>
                 <a class="band__link" href="#seznam">{{ fifa ? 'Všech 24 klubů' : 'Všech 32 týmů' }} <span aria-hidden="true">→</span></a>
@@ -44,19 +44,20 @@
         <li><span class="legend__dot legend__dot--taken" aria-hidden="true"></span>obsazeno, zaplaceno</li>
     </ul>
     <div class="team-list__sections team-list__sections--{{ fifa ? 'fifa' : 'nhl' }}">
-        {%- for section in teams.sections %}
+        {%- for section in overview.teamSections %}
             <div class="team-list__section">
-                <h3 class="team-list__heading">{{ section.title }}</h3>
+                <h3 class="team-list__heading">{{ section.heading }}</h3>
                 <ul class="team-list__grid" role="list">
-                    {%- for team in section.teams %}
-                        <li class="team-item team-item--{{ team.state }}">
+                    {%- for tile in section.teams %}
+                        {%- set state = tile.state.value %}
+                        <li class="team-item team-item--{{ state }}">
                             <span class="team-item__main">
-                                {{- include('components/_team_logo.html.twig', {team: team, decorative: true}) -}}
-                                {{ team.name }}
+                                {{- include('components/_team_logo.html.twig', {team: tile.emblem, decorative: true}) -}}
+                                {{ tile.emblem.name }}
                             </span>
-                            {%- if team.state == 'reserved' %}
+                            {%- if state == 'reserved' %}
                                 <span class="team-item__reserved" title="Rezervace, čeká na zaplacení">{{ include('components/_icon.html.twig', {name: 'clock'}) }}rezervace</span>
-                            {%- elseif team.state == 'paid' %}
+                            {%- elseif state == 'paid' %}
                                 <span class="visually-hidden">(obsazeno)</span>
                             {%- endif %}
                         </li>
