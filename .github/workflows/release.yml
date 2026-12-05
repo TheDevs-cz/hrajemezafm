@@ -27,7 +27,7 @@ jobs:
     with:
       app: hrajemezafm
       image: ghcr.io/thedevs-cz/hrajemezafm
-      deploy_host: lily.srv.thedevs.cz
+      deploy_host: ""   # TEMPORARY: first push validates CI + image build only (no deploy)
       ref: ${{ github.event.workflow_run.head_sha }}
       build_args: APP_VERSION=${{ github.event.workflow_run.head_sha }}
       await_deploy: false
