@@ -89,10 +89,10 @@ All classes `final readonly` unless stated. 1-based numbers in the public API (g
 ## Persistence model
 | Table | Key columns | Notes |
 |---|---|---|
-| `edition` | id, name, slug, event_date, venue?, entry_fee_czk, registration_open, is_active, registration_counter, payment_account?, created_at | One active edition. History is never rewritten: new editions are new rows. `registration_counter` hands out `player.registration_number` under the edition lock; it never goes back (deleted players and demo reset don't free numbers), so a variable symbol is never reused. |
+| `edition` | id, name, slug, event_date, venue?, entry_fee_czk, registration_open, is_active, registration_counter, payment_account?, payment_note?, created_at | One active edition. History is never rewritten: new editions are new rows. `registration_counter` hands out `player.registration_number` under the edition lock; it never goes back (deleted players and demo reset don't free numbers), so a variable symbol is never reused. `payment_account` is normalised by `BankAccount` (`[prefix-]number/bank` or a grouped CZ IBAN). |
 | `competition` | id, edition_id, game, drawn_at?, groups_closed_at?, group_rankings_snapshot json? | UNIQUE(edition, game). Snapshot = final group order stored when groups close (protects brackets from later algorithm changes); cleared on reopen. |
 | `team` | id, game, code, name, logo (asset path)?, tier?/division?, position, badge colours, active | Catalog: 24 FIFA + 32 NHL seeded by migration. UNIQUE(game, code). Never hard-deleted (FK RESTRICT); `active=false` hides it. |
-| `player` | id, competition_id, edition_id, team_id?, custom_team_name?, custom_team_logo?, nickname, first_name, last_name, email, email_canonical, phone?, age?, note?, status (reserved/paid), seeded, parental_consent, gdpr_consent_at, created_at, paid_at?, payment_confirmation_sent_at?, anonymized_at? | UNIQUE(competition_id, team_id) WHERE team_id IS NOT NULL; UNIQUE(edition_id, email_canonical). Variable symbol for payment = a per-edition sequential `registration_number`. |
+| `player` | id, competition_id, edition_id, team_id?, custom_team_name?, custom_team_logo?, nickname, first_name, last_name, email, email_canonical, phone?, age?, note?, status (reserved/paid), seeded, parental_consent, gdpr_consent_at, created_at, paid_at?, payment_confirmation_sent_at?, payment_instructions_sent_at?, anonymized_at? | UNIQUE(competition_id, team_id) WHERE team_id IS NOT NULL; UNIQUE(edition_id, email_canonical). Variable symbol for payment = a per-edition sequential `registration_number`. |
 | `group_slot` | id, competition_id, group_letter, position 1–6, player_id | UNIQUE(competition, group, position), UNIQUE(competition, player). Created by draw, deleted by cancel. |
 | `match_result` | id, competition_id, stage (group/main/losers), match_key, home_score, away_score, tie_winner?, recorded_by?, recorded_at | UNIQUE(competition, stage, match_key). Group keys `A1`..`D15` (letter + match number). Bracket keys `q1`..`t`. Participants are derived from group slots / snapshot. |
 | `partner` | id, edition_id, name, url?, logo?, type (title/partner), position, created_at | Shared by both games. |
@@ -118,6 +118,8 @@ Entity-side enums (`PlayerStatus`, `MatchStage`, `PartnerType`) live in `App\Ent
 | `RecordBracketResult` / `DeleteBracketResult` | groups closed; both participants known; tie needs tie winner; clears downstream keys |
 | `AddPartner` / `DeletePartner` | name required; URL without scheme gets `https://` |
 | `SetRegistrationOpen` | admin toggle |
+| `SetPaymentDetails` | bank account (required; `[prefix-]number/bank code` checked loosely, or a CZ IBAN with a valid mod-97 check) and an optional payment note (≤ 200). Players who already got an account are not mailed again |
+| `SendPendingPaymentInstructions` | needs an account; records `PaymentInstructionsRequested` for every reserved, not anonymised player of the edition (both games) with `payment_instructions_sent_at` empty; returns that count. Idempotent: the e-mail handler sets the timestamp |
 | `AnonymizeEdition` | GDPR, by edition slug: wipes name, e-mail, phone, age, note and custom team (name and logo file) of all players of the edition, and deletes the `messenger_messages` rows (both queues) whose body contains one of their e-mail addresses. Keeps nickname and catalog team for history; idempotent, returns the number of players anonymised |
 
 Admin commands write `audit_log` (`AuditTrail`: actor = signed-in user's e-mail, `console` from the CLI).
@@ -149,6 +151,15 @@ Public routes (game in query string `?hra=fifa|nhl`, default fifa; theme class `
 | `registration_submit` | `POST /prihlaska` (PRG back to `homepage` `#prihlaska`, see „Registration endpoint“) |
 | `registration_form` | `GET /prihlaska` redirects to `homepage` `#prihlaska` (reload of a refused form) |
 | `fragment_teams` / `fragment_groups` / `fragment_bracket` / `fragment_group_detail` | `/_fragment/…` Turbo-frame bodies for the 20 s auto-refresh; `Cache-Control: no-store` |
+| `seo_robots` / `seo_sitemap` / `seo_llms_txt` | `/robots.txt`, `/sitemap.xml`, `/llms.txt` (`src/Controller/Seo/`) |
+
+SEO (`src/Controller/Seo/`, `src/Twig/SeoExtension.php`): every indexable page sets `canonical_path` (without `?hra=`),
+which drives the canonical link, Open Graph and Twitter tags. Absolute URLs come from `DEFAULT_URI`, never from the
+request host. `RobotsHeaderListener` sends `X-Robots-Tag: noindex` for admin, login, logout, registration POST,
+fragments, health checks, the consent form and any URL with `potvrzeni`. The homepage carries JSON-LD (WebSite,
+both clubs, SportsEvent with the two competitions, FAQPage); subpages carry a BreadcrumbList. FAQ, rules and programme
+texts live once in `TournamentFacts` and feed the pages, the JSON-LD and `llms.txt`; date, fee, venue, registration
+state and free places come from the edition.
 
 Admin (`/admin`, `?hra=` selects the competition, mobile-first responsive): `admin_players`, `admin_player_edit`,
 `admin_draw`, `admin_results`, `admin_bracket`, `admin_partners`, `admin_settings`, `admin_export_players`,
@@ -181,7 +192,12 @@ restored after reload. Requirement: ≤ 30 s.
 `PlayerRegistered` → player confirmation with payment instructions (amount, VS = registration number, account from
 `edition.payment_account` or „Platební údaje ti pošleme v dalším e-mailu.“) + admin notification
 (`ADMIN_NOTIFICATION_EMAIL`); two independent handlers, so one failing never blocks the other. First
-`PlayerPaymentConfirmed` → payment confirmation. Templates in `templates/emails/` (drafts until the club supplies
+`PlayerPaymentConfirmed` → payment confirmation. `PaymentInstructionsRequested` → the follow-up payment e-mail
+(`payment_instructions`). The registration confirmation and the follow-up set `player.payment_instructions_sent_at`
+when they are queued with an account, under a player row lock, in the same transaction as the queued mail; a mail that
+cannot be queued leaves the player pending. Both carry the payment note and, when the account parses, a „QR Platba“
+image (SPAYD payload from `Service\Payment\Spayd`, PNG by `endroid/qr-code`) as an inline `cid:` attachment; a
+failing QR generator only drops the image. Templates in `templates/emails/` (drafts until the club supplies
 texts). From `MAILER_FROM_NAME <MAILER_FROM_EMAIL>`, Reply-To `ADMIN_NOTIFICATION_EMAIL`; the admin notification
 has Reply-To = the player. Events are dispatched after commit; a failing event handler is logged and never rolls
 back the command. Mails are queued as `SendEmailMessage` on the `async` transport.

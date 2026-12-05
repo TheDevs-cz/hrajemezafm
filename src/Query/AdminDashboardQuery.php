@@ -10,6 +10,7 @@ use App\Exception\PlayerNotFound;
 use App\Query\View\AdminBracketView;
 use App\Query\View\AdminDrawView;
 use App\Query\View\AdminGroupResults;
+use App\Query\View\AdminPaymentView;
 use App\Query\View\AdminPlayerRow;
 use App\Query\View\AdminResultsView;
 use App\Query\View\AdminStats;
@@ -48,6 +49,13 @@ final readonly class AdminDashboardQuery
     public function edition(): EditionInfo
     {
         return $this->views->edition($this->editions->getActive());
+    }
+
+    public function payment(): AdminPaymentView
+    {
+        $edition = $this->editions->getActive();
+
+        return new AdminPaymentView($edition->paymentAccount, $edition->paymentNote, $this->players->countAwaitingPaymentInstructions($edition));
     }
 
     public function stats(Game $game): AdminStats

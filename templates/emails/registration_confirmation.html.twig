@@ -10,18 +10,7 @@
         Tým <strong>{{ teamName }}</strong> máš v rezervaci. Oficiálně tě zapíšeme, jakmile dorazí startovné.
     </p>
 
-    <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 0 16px; background:#f2f4f7; width:100%;">
-        <tr><td style="padding:16px 20px;">
-            <p style="margin:0 0 8px; font-weight:800;">Platba startovného</p>
-            <p style="margin:0;">Částka: <strong>{{ entryFeeCzk }} Kč</strong> (včetně vstupenky)</p>
-            <p style="margin:0;">Variabilní symbol: <strong>{{ variableSymbol }}</strong></p>
-            {% if paymentAccount %}
-                <p style="margin:0;">Číslo účtu: <strong>{{ paymentAccount }}</strong></p>
-            {% else %}
-                <p style="margin:8px 0 0;">{{ paymentAccountPending }}</p>
-            {% endif %}
-        </td></tr>
-    </table>
+    {{ include('emails/_payment_details.html.twig') }}
 
     {% if minor %}
         <p style="margin:0 0 16px;">Je ti méně než 18 let, takže na turnaj potřebuješ podepsaný souhlas rodiče. Vezmi ho s sebou k prezenci.</p>

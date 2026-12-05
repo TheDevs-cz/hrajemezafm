@@ -45,9 +45,19 @@ class Edition
         public private(set) \DateTimeImmutable $createdAt,
         #[ORM\Column(length: 200, nullable: true)]
         public private(set) ?string $venue = null,
+        /** Normalised by BankAccount: „[prefix-]number/bank“ or a grouped CZ IBAN. */
         #[ORM\Column(length: 64, nullable: true)]
         public private(set) ?string $paymentAccount = null,
+        /** Short hint for the payment, shown in the payment e-mails (e.g. what to write in the message). */
+        #[ORM\Column(length: 200, nullable: true)]
+        public private(set) ?string $paymentNote = null,
     ) {
+    }
+
+    public function setPaymentDetails(string $account, ?string $note): void
+    {
+        $this->paymentAccount = $account;
+        $this->paymentNote = $note;
     }
 
     public function activate(): void

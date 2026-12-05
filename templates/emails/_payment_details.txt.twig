@@ -1,0 +1,7 @@
+PLATBA STARTOVNÉHO
+Částka: {{ entryFeeCzk }} Kč (včetně vstupenky)
+Variabilní symbol: {{ variableSymbol }}
+{% if paymentAccount %}Číslo účtu: {{ paymentAccount }}
+{% if paymentNote ?? false %}{{ paymentNote }}
+{% endif %}{% else %}{{ paymentAccountPending }}
+{% endif %}

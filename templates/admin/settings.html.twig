@@ -1,5 +1,6 @@
 {#
-    Tab „Nastavení“ (ROLE_ADMIN): registration open/closed and the GDPR tools of the active edition.
+    Tab „Nastavení“ (ROLE_ADMIN): registration open/closed, payment details and the GDPR tools of the active edition.
+    Variables: payment (AdminPaymentView), confirm_send (bool).
 #}
 {% extends 'admin/_layout.html.twig' %}
 {% import 'admin/_macros.html.twig' as ui %}
@@ -24,6 +25,56 @@
             {% else %}
                 {{ ui.post_button(path('admin_registration', {hra: game}), 'Otevřít registraci', 'a-btn', {otevrit: 1}) }}
             {% endif %}
+        </div>
+    </section>
+
+    <section class="a-panel" id="platba" aria-labelledby="platba-title">
+        <h2 class="a-panel__title" id="platba-title">Platební údaje</h2>
+        <p class="a-setting-state">
+            {% if payment.account %}
+                <span class="a-ok a-strong"><span class="a-dot" aria-hidden="true"></span> Účet pro startovné: {{ payment.account }}</span>
+            {% else %}
+                <span class="a-warn a-strong"><span class="a-dot" aria-hidden="true"></span> Číslo účtu zatím chybí.</span>
+            {% endif %}
+        </p>
+        <p class="a-note">Bez čísla účtu dostane hráč v e-mailu s přihláškou jen částku a variabilní symbol a slib, že platební údaje pošleme později. Po uložení účtu chodí v potvrzení přihlášky rovnou.</p>
+        <form method="post" action="{{ path('admin_payment_details', {hra: game}) }}" class="a-payment-form" novalidate>
+            {{ ui.csrf() }}
+            <div class="a-grid a-grid--end">
+                <label class="a-label">Číslo účtu
+                    <input class="a-input" type="text" name="ucet" value="{{ old.ucet ?? payment.account ?? '' }}" maxlength="64" placeholder="např. 123456789/0800" autocomplete="off" spellcheck="false" required>
+                </label>
+                <label class="a-label">Poznámka k platbě (nepovinná)
+                    <input class="a-input" type="text" name="poznamka" value="{{ old.poznamka ?? payment.note ?? '' }}" maxlength="200" placeholder="např. Do zprávy pro příjemce napiš svou přezdívku." autocomplete="off">
+                </label>
+            </div>
+            <p class="a-note a-payment-form__hint">Účet zadej ve tvaru 123456789/0800, s předčíslím 19-123456789/0800, nebo jako IBAN začínající CZ. Poznámka se ukáže v e-mailech pod číslem účtu.</p>
+            <div class="a-actions">
+                <button type="submit" class="a-btn">Uložit platební údaje</button>
+            </div>
+        </form>
+
+        <div class="a-payment-send" id="platba-odeslat">
+            <h3 class="a-payment-send__title">Hráči, kteří čekají na platební údaje</h3>
+            {% if not payment.account %}
+                <p class="a-note">Až uložíš číslo účtu, půjde ho tady poslat všem rezervovaným hráčům, kterým ještě nepřišlo.</p>
+            {% elseif payment.pendingCount == 0 %}
+                <p class="a-note">Všichni rezervovaní hráči už platební údaje dostali.</p>
+            {% else %}
+                <p class="a-note">Každý rezervovaný hráč, kterému číslo účtu ještě nepřišlo, dostane jeden e-mail s částkou, účtem a svým variabilním symbolem. Kdo už ho dostal, nebo už zaplatil, nedostane nic.</p>
+            {% endif %}
+            <div class="a-actions">
+                {% set send_label = 'Poslat platební údaje hráčům, kteří je ještě nedostali (' ~ payment.pendingCount ~ ')' %}
+                {% if not payment.canSend %}
+                    <span class="a-btn a-btn--off" aria-disabled="true">{{ send_label }}</span>
+                {% elseif confirm_send %}
+                    <span class="a-confirm">{{ payment.pendingCount == 1 ? 'Poslat e-mail 1 hráči?' : 'Poslat e-mail ' ~ payment.pendingCount ~ ' hráčům?' }}</span>
+                    {{ ui.post_button(path('admin_payment_instructions_send', {hra: game}), 'Ano, poslat', 'a-btn') }}
+                    <a class="a-btn a-btn--ghost" href="{{ path('admin_settings', {hra: game}) }}#platba">Ne</a>
+                {% else %}
+                    <a class="a-btn a-btn--ghost" href="{{ path('admin_payment_instructions_send', {hra: game}) }}#platba-odeslat">{{ send_label }}</a>
+                {% endif %}
+            </div>
         </div>
     </section>
 

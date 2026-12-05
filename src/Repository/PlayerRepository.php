@@ -7,10 +7,12 @@ namespace App\Repository;
 use App\Entity\Competition;
 use App\Entity\Edition;
 use App\Entity\Player;
+use App\Entity\PlayerStatus;
 use App\Entity\Team;
 use App\Exception\PlayerNotFound;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Uid\Uuid;
 
 final readonly class PlayerRepository
@@ -81,6 +83,27 @@ final readonly class PlayerRepository
         return $this->entityManager->getRepository(Player::class)->findBy(['edition' => $edition], ['createdAt' => 'ASC', 'id' => 'ASC']);
     }
 
+    /**
+     * Reserved players of the edition (both games) who have not received the bank account yet.
+     * Same rule as Player::awaitsPaymentInstructions().
+     *
+     * @return list<Player> in registration order
+     */
+    public function listAwaitingPaymentInstructions(Edition $edition): array
+    {
+        return $this->awaitingPaymentInstructions($edition)
+            ->select('p')
+            ->orderBy('p.createdAt', \SortDirection::Ascending)
+            ->addOrderBy('p.id', \SortDirection::Ascending)
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function countAwaitingPaymentInstructions(Edition $edition): int
+    {
+        return (int) $this->awaitingPaymentInstructions($edition)->select('COUNT(p.id)')->getQuery()->getSingleScalarResult();
+    }
+
     public function countInCompetition(Competition $competition): int
     {
         return $this->entityManager->getRepository(Player::class)->count(['competition' => $competition]);
@@ -134,5 +157,18 @@ final readonly class PlayerRepository
         }
 
         return (int) $query->getQuery()->getSingleScalarResult() > 0;
+    }
+
+    private function awaitingPaymentInstructions(Edition $edition): QueryBuilder
+    {
+        return $this->entityManager->createQueryBuilder()
+            ->from(Player::class, 'p')
+            ->where('p.edition = :edition')
+            ->andWhere('p.status = :reserved')
+            ->andWhere('p.anonymizedAt IS NULL')
+            ->andWhere('p.email IS NOT NULL')
+            ->andWhere('p.paymentInstructionsSentAt IS NULL')
+            ->setParameter('edition', $edition->id)
+            ->setParameter('reserved', PlayerStatus::Reserved);
     }
 }

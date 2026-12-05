@@ -30,6 +30,7 @@ final class PlayerMailContext
             'entryFeeCzk' => $edition->entryFeeCzk,
             'variableSymbol' => $player->registrationNumber,
             'paymentAccount' => $edition->paymentAccount,
+            'paymentNote' => $edition->paymentNote,
             'paymentAccountPending' => self::PAYMENT_ACCOUNT_PENDING,
             'minor' => $player->isMinor(),
         ];

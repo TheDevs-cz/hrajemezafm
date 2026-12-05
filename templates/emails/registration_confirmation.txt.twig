@@ -4,11 +4,7 @@ Ahoj {{ nickname }}!
 díky za přihlášku do soutěže {{ game }} ({{ editionName }}, {{ eventDate }}{% if venue %}, {{ venue }}{% endif %}).
 Tým {{ teamName }} máš v rezervaci. Oficiálně tě zapíšeme, jakmile dorazí startovné.
 
-PLATBA STARTOVNÉHO
-Částka: {{ entryFeeCzk }} Kč (včetně vstupenky)
-Variabilní symbol: {{ variableSymbol }}
-{% if paymentAccount %}Číslo účtu: {{ paymentAccount }}{% else %}{{ paymentAccountPending }}{% endif %}
-
+{{ include('emails/_payment_details.txt.twig') }}
 {% if minor %}
 Je ti méně než 18 let, takže na turnaj potřebuješ podepsaný souhlas rodiče. Vezmi ho s sebou k prezenci.
 

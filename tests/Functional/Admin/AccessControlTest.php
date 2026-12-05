@@ -32,6 +32,9 @@ final class AccessControlTest extends AdminWebTestCase
         yield 'settings tab' => ['GET', '/admin/nastaveni'];
         yield 'registration toggle' => ['POST', '/admin/nastaveni/registrace'];
         yield 'anonymise' => ['POST', '/admin/nastaveni/anonymizace'];
+        yield 'payment details' => ['POST', '/admin/nastaveni/platebni-udaje'];
+        yield 'send payment details confirmation' => ['GET', '/admin/nastaveni/platebni-udaje/odeslat'];
+        yield 'send payment details' => ['POST', '/admin/nastaveni/platebni-udaje/odeslat'];
         yield 'testing tab' => ['GET', '/admin/testovani'];
         yield 'testing reset' => ['POST', '/admin/testovani/obnovit'];
     }

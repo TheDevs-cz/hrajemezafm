@@ -277,6 +277,10 @@
 .a-setting-state .a-strong { display: inline-flex; align-items: center; gap: 8px; }
 .a-anonymize { display: grid; gap: 12px; max-width: 520px; margin-top: 24px; }
 .a-anonymize .a-btn { justify-self: start; }
+.a-payment-form { margin-top: 20px; }
+.a-payment-form__hint { margin-top: 12px; font-size: 13px; }
+.a-payment-send { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.a-payment-send__title { margin: 0 0 8px; font-weight: 800; font-size: 15px; }
 .a-help { margin-top: 32px; }
 .a-help__steps { margin: 0 0 14px; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--mu); }
 .a-help__steps strong { color: #ffffff; }

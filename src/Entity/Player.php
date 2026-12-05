@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Event\LogoReleased;
+use App\Event\PaymentInstructionsRequested;
 use App\Event\PlayerPaymentConfirmed;
 use App\Event\PlayerRegistered;
 use Doctrine\DBAL\Types\Types;
@@ -42,6 +43,10 @@ class Player implements EntityWithEvents
 
     #[ORM\Column(nullable: true)]
     public private(set) ?\DateTimeImmutable $paymentConfirmationSentAt = null;
+
+    /** When an e-mail with the bank account (registration confirmation or the follow-up) was queued. */
+    #[ORM\Column(nullable: true)]
+    public private(set) ?\DateTimeImmutable $paymentInstructionsSentAt = null;
 
     #[ORM\Column(nullable: true)]
     public private(set) ?\DateTimeImmutable $anonymizedAt = null;
@@ -195,6 +200,34 @@ class Player implements EntityWithEvents
     public function markPaymentConfirmationSent(\DateTimeImmutable $now): void
     {
         $this->paymentConfirmationSentAt = $now;
+    }
+
+    /**
+     * A reserved player who has not received the bank account yet: who the follow-up payment e-mail goes to.
+     */
+    public function awaitsPaymentInstructions(): bool
+    {
+        return !$this->isPaid() && null === $this->anonymizedAt && null !== $this->email && null === $this->paymentInstructionsSentAt;
+    }
+
+    /**
+     * Records PaymentInstructionsRequested. SendPaymentInstructionsEmail sets paymentInstructionsSentAt once the
+     * e-mail is queued, so a failed attempt is repeated by the next send.
+     */
+    public function requestPaymentInstructions(): bool
+    {
+        if (!$this->awaitsPaymentInstructions()) {
+            return false;
+        }
+
+        $this->recordThat(new PaymentInstructionsRequested($this->id));
+
+        return true;
+    }
+
+    public function markPaymentInstructionsSent(\DateTimeImmutable $now): void
+    {
+        $this->paymentInstructionsSentAt ??= $now;
     }
 
     public function cancelPayment(): void

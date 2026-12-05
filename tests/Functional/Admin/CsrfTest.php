@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Admin;
 
 use App\Command\AddPartner\AddPartnerCommand;
+use App\Command\SetPaymentDetails\SetPaymentDetailsCommand;
 use App\Entity\PartnerType;
 use App\Tournament\Bracket\BracketKey;
 use App\Tournament\Game;
@@ -19,6 +20,7 @@ final class CsrfTest extends AdminWebTestCase
         $this->signIn();
         $this->closed();
         $partnerId = $this->dispatch(new AddPartnerCommand('Pivovar Radegast', null, PartnerType::Partner, null));
+        $this->dispatch(new SetPaymentDetailsCommand('19-2000145399/0800', null));
         $playerId = $this->dashboard()->players(Game::Fifa)[0]->id;
         $before = $this->snapshot();
 
@@ -38,6 +40,8 @@ final class CsrfTest extends AdminWebTestCase
             '/admin/partneri/'.$partnerId.'/smazat' => [],
             '/admin/nastaveni/registrace' => ['otevrit' => '0'],
             '/admin/nastaveni/anonymizace' => ['potvrzeni' => $this->dashboard()->edition()->name],
+            '/admin/nastaveni/platebni-udaje' => ['ucet' => '123456789/0800', 'poznamka' => 'Hacker'],
+            '/admin/nastaveni/platebni-udaje/odeslat' => [],
             '/admin/testovani' => ['akce' => 'hraci'],
             '/admin/testovani/obnovit' => [],
         ];
@@ -70,6 +74,8 @@ final class CsrfTest extends AdminWebTestCase
             'anonymised' => array_filter(array_map(static fn ($row): bool => $row->anonymized, $dashboard->players(Game::Fifa))),
             'partners' => \count($dashboard->partners()),
             'registration open' => $dashboard->edition()->registrationOpen,
+            'payment' => [$dashboard->payment()->account, $dashboard->payment()->note, $dashboard->payment()->pendingCount],
+            'payment instructions sent' => (int) $this->connection()->fetchOne('SELECT COUNT(*) FROM player WHERE payment_instructions_sent_at IS NOT NULL'),
             'results' => (int) $this->connection()->fetchOne('SELECT COUNT(*) FROM match_result'),
         ];
     }

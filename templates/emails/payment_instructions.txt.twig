@@ -1,0 +1,14 @@
+{# DRAFT: the club will supply the final text. Keep the payment block (amount, variable symbol, account). #}
+Ahoj {{ nickname }}!
+
+jak jsme slíbili, posíláme platební údaje ke startovnému. Přihlášku do soutěže {{ game }} ({{ editionName }}, {{ eventDate }}{% if venue %}, {{ venue }}{% endif %}) máš v pořádku a tým {{ teamName }} ti držíme v rezervaci.
+
+{{ include('emails/_payment_details.txt.twig') }}
+Jakmile platba dorazí, pošleme ti potvrzení a tým bude oficiálně tvůj. Nezapomeň uvést variabilní symbol, podle něj platbu poznáme.
+
+{% if minor %}
+Je ti méně než 18 let, takže na turnaj potřebuješ podepsaný souhlas rodiče. Vezmi ho s sebou k prezenci.
+
+{% endif %}
+Uvidíme se u konzole!
+Pořadatelé eCupu
