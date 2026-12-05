@@ -8,6 +8,8 @@ doctrine:
         #server_version: '16'
 
         profiling_collect_backtrace: '%kernel.debug%'
+        # Created by the initial migration and owned by Messenger and PdoSessionHandler, not by the ORM mapping.
+        schema_filter: '~^(?!(messenger_messages|sessions)$)~'
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore

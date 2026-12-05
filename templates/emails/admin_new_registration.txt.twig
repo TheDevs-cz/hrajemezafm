@@ -1,0 +1,13 @@
+{# DRAFT: internal notification for the organisers. Contains personal data, never forward it publicly. #}
+Nová přihláška: {{ nickname }} ({{ game }})
+
+Tým: {{ teamName }}
+Jméno: {{ firstName }} {{ lastName }}
+E-mail: {{ playerEmail }}
+Telefon: {{ phone ?? '—' }}
+Věk: {{ age ?? '—' }}{% if minor %} (souhlas rodiče: {{ parentalConsent ? 'ano' : 'ne' }}){% endif %}
+
+Variabilní symbol: {{ variableSymbol }}
+Obsazenost: {{ registeredCount }}/{{ capacity }}
+
+Po zaplacení startovného ho v administraci označ jako zaplaceného.

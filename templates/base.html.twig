@@ -1,12 +1,23 @@
+{#
+    Layout of every page (public, admin, login).
+    Variables (all optional):
+      game         'fifa'|'nhl'  theme of the page; falls back to `?hra=` of the request (current_game()).
+    Blocks: title, meta, header (before <main>), main, footer (after <main>), body_attributes, main_attributes.
+    Overriding `body` replaces the skip link, the <main> landmark and the page wrapper (admin/security layouts may do so).
+#}
+{%- set game = game|default(current_game()) -%}
 <!DOCTYPE html>
-<html>
+<html lang="cs">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+        <title>{% block title %}Stovky × Polárka eCup{% endblock %}</title>
+        {% block meta %}{% endblock %}
+        <meta name="theme-color" content="{{ game == 'nhl' ? '#000000' : '#030c1f' }}">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23030c1f%22/><text x=%2216%22 y=%2223%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2219%22 fill=%22%2329b2ec%22>×</text></svg>">
+        <link rel="preload" href="{{ asset('fonts/montserrat-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="{{ asset('fonts/montserrat-latin-ext.woff2') }}" as="font" type="font/woff2" crossorigin>
+        {% block stylesheets %}{% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -19,7 +30,16 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="theme-{{ game == 'nhl' ? 'nhl' : 'fifa' }}" {% block body_attributes %}{% endblock %}>
+        {% block body %}
+        <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+        <div class="page">
+            {% block header %}{% endblock %}
+            <main id="obsah" tabindex="-1" {% block main_attributes %}{% endblock %}>
+                {% block main %}{% endblock %}
+            </main>
+            {% block footer %}{% endblock %}
+        </div>
+        {% endblock %}
     </body>
 </html>

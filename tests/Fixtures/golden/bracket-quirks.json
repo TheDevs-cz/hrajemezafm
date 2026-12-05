@@ -1,0 +1,2657 @@
+{
+  "description": "Edge cases of ES.bracket on stored states the admin UI does not produce. Use to decide whether PHP should replicate or reject; output is the prototype's.",
+  "cases": [
+    {
+      "name": "drawWithEmptyTieWinner",
+      "note": "q1 stored as 2:2 with w=\"\" (UI refuses to save this). Winner rule `h>a || (h===a && w===\"h\")` is false -> AWAY side wins.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 3,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A3": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A6": {
+            "h": 3,
+            "a": 3
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A9": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A12": {
+            "h": 2,
+            "a": 2
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B0": {
+            "h": 2,
+            "a": 4
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B3": {
+            "h": 1,
+            "a": 0
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B9": {
+            "h": 1,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B12": {
+            "h": 1,
+            "a": 0
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 4,
+            "a": 4
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C3": {
+            "h": 0,
+            "a": 1
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C6": {
+            "h": 2,
+            "a": 2
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C9": {
+            "h": 1,
+            "a": 1
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C12": {
+            "h": 4,
+            "a": 3
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D0": {
+            "h": 1,
+            "a": 2
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D3": {
+            "h": 2,
+            "a": 4
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D6": {
+            "h": 1,
+            "a": 1
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D9": {
+            "h": 4,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D12": {
+            "h": 4,
+            "a": 1
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 2,
+              "a": 2,
+              "w": ""
+            }
+          },
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 60,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 2,
+                  "a": 2,
+                  "w": ""
+                },
+                "winner": "p21",
+                "loser": "p11"
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    {
+      "name": "tieWinnerIgnoredWhenScoresDiffer",
+      "note": "q1 stored as 3:1 with w=\"a\" (UI stores w=\"\" when scores differ). Score decides: HOME wins; w ignored.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 3,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A3": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A6": {
+            "h": 3,
+            "a": 3
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A9": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A12": {
+            "h": 2,
+            "a": 2
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B0": {
+            "h": 2,
+            "a": 4
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B3": {
+            "h": 1,
+            "a": 0
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B9": {
+            "h": 1,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B12": {
+            "h": 1,
+            "a": 0
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 4,
+            "a": 4
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C3": {
+            "h": 0,
+            "a": 1
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C6": {
+            "h": 2,
+            "a": 2
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C9": {
+            "h": 1,
+            "a": 1
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C12": {
+            "h": 4,
+            "a": 3
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D0": {
+            "h": 1,
+            "a": 2
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D3": {
+            "h": 2,
+            "a": 4
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D6": {
+            "h": 1,
+            "a": 1
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D9": {
+            "h": 4,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D12": {
+            "h": 4,
+            "a": 1
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 3,
+              "a": 1,
+              "w": "a"
+            }
+          },
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 60,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 3,
+                  "a": 1,
+                  "w": "a"
+                },
+                "winner": "p11",
+                "loser": "p21"
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resultWithUnknownParticipants",
+      "note": "s1 and f stored while q2 has no result: s1.result is reported but winner/loser stay null and ready=false; f likewise.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 3,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A3": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A6": {
+            "h": 3,
+            "a": 3
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A9": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A12": {
+            "h": 2,
+            "a": 2
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B0": {
+            "h": 2,
+            "a": 4
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B3": {
+            "h": 1,
+            "a": 0
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B9": {
+            "h": 1,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B12": {
+            "h": 1,
+            "a": 0
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 4,
+            "a": 4
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C3": {
+            "h": 0,
+            "a": 1
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C6": {
+            "h": 2,
+            "a": 2
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C9": {
+            "h": 1,
+            "a": 1
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C12": {
+            "h": 4,
+            "a": 3
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D0": {
+            "h": 1,
+            "a": 2
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D3": {
+            "h": 2,
+            "a": 4
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D6": {
+            "h": 1,
+            "a": 1
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D9": {
+            "h": 4,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D12": {
+            "h": 4,
+            "a": 1
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 1,
+              "a": 0,
+              "w": ""
+            },
+            "s1": {
+              "h": 4,
+              "a": 0,
+              "w": ""
+            },
+            "f": {
+              "h": 1,
+              "a": 0,
+              "w": ""
+            }
+          },
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 60,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 1,
+                  "a": 0,
+                  "w": ""
+                },
+                "winner": "p11",
+                "loser": "p21"
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p06",
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": {
+                  "h": 4,
+                  "a": 0,
+                  "w": ""
+                },
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": {
+                  "h": 1,
+                  "a": 0,
+                  "w": ""
+                },
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    {
+      "name": "closedWithPartialGroups",
+      "note": "done=true although only 40/60 group results exist (UI blocks closing below 60). ES.bracket does NOT check completeness: seeds from partial standings.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {},
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 40,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p22",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p06",
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": "p21",
+                  "label": "1. místo (B)"
+                },
+                "away": {
+                  "id": "p01",
+                  "label": "2. místo (A)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": "p24",
+                  "label": "1. místo (D)"
+                },
+                "away": {
+                  "id": "p20",
+                  "label": "2. místo (C)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resultsWhileOpen",
+      "note": "done=false but bracket results stored: everything stays labels (ids null), results reported but no winners.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 3,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A3": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A6": {
+            "h": 3,
+            "a": 3
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A9": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A12": {
+            "h": 2,
+            "a": 2
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B0": {
+            "h": 2,
+            "a": 4
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B3": {
+            "h": 1,
+            "a": 0
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B9": {
+            "h": 1,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B12": {
+            "h": 1,
+            "a": 0
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 4,
+            "a": 4
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C3": {
+            "h": 0,
+            "a": 1
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C6": {
+            "h": 2,
+            "a": 2
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C9": {
+            "h": 1,
+            "a": 1
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C12": {
+            "h": 4,
+            "a": 3
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D0": {
+            "h": 1,
+            "a": 2
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D3": {
+            "h": 2,
+            "a": 4
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D6": {
+            "h": 1,
+            "a": 1
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D9": {
+            "h": 4,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D12": {
+            "h": 4,
+            "a": 1
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": false,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 1,
+              "a": 0,
+              "w": ""
+            }
+          },
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 60,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (B)"
+                },
+                "ready": false,
+                "result": {
+                  "h": 1,
+                  "a": 0,
+                  "w": ""
+                },
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    {
+      "name": "staleDownstreamWithoutClearing",
+      "note": "q1 winner flipped WITHOUT applying DOWN (bypassing pwSave): s1 keeps its old score and is re-attributed to the new participant. Shows why DOWN clearing is required.",
+      "input": {
+        "players": [
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": true
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": true
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p12",
+            "p01",
+            "p17",
+            "p10",
+            "p23",
+            "p11"
+          ],
+          "B": [
+            "p03",
+            "p13",
+            "p04",
+            "p22",
+            "p05",
+            "p21"
+          ],
+          "C": [
+            "p16",
+            "p02",
+            "p20",
+            "p09",
+            "p06",
+            "p07"
+          ],
+          "D": [
+            "p18",
+            "p15",
+            "p08",
+            "p19",
+            "p24",
+            "p14"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 3,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 0
+          },
+          "A2": {
+            "h": 0,
+            "a": 1
+          },
+          "A3": {
+            "h": 0,
+            "a": 1
+          },
+          "A4": {
+            "h": 0,
+            "a": 3
+          },
+          "A5": {
+            "h": 1,
+            "a": 2
+          },
+          "A6": {
+            "h": 3,
+            "a": 3
+          },
+          "A7": {
+            "h": 2,
+            "a": 3
+          },
+          "A8": {
+            "h": 4,
+            "a": 0
+          },
+          "A9": {
+            "h": 4,
+            "a": 0
+          },
+          "A10": {
+            "h": 0,
+            "a": 2
+          },
+          "A11": {
+            "h": 0,
+            "a": 1
+          },
+          "A12": {
+            "h": 2,
+            "a": 2
+          },
+          "A13": {
+            "h": 0,
+            "a": 3
+          },
+          "A14": {
+            "h": 0,
+            "a": 3
+          },
+          "B0": {
+            "h": 2,
+            "a": 4
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 3,
+            "a": 4
+          },
+          "B3": {
+            "h": 1,
+            "a": 0
+          },
+          "B4": {
+            "h": 4,
+            "a": 2
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 3,
+            "a": 1
+          },
+          "B8": {
+            "h": 0,
+            "a": 0
+          },
+          "B9": {
+            "h": 1,
+            "a": 0
+          },
+          "B10": {
+            "h": 0,
+            "a": 1
+          },
+          "B11": {
+            "h": 4,
+            "a": 4
+          },
+          "B12": {
+            "h": 1,
+            "a": 0
+          },
+          "B13": {
+            "h": 1,
+            "a": 1
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 4,
+            "a": 4
+          },
+          "C1": {
+            "h": 1,
+            "a": 2
+          },
+          "C2": {
+            "h": 1,
+            "a": 0
+          },
+          "C3": {
+            "h": 0,
+            "a": 1
+          },
+          "C4": {
+            "h": 3,
+            "a": 3
+          },
+          "C5": {
+            "h": 1,
+            "a": 0
+          },
+          "C6": {
+            "h": 2,
+            "a": 2
+          },
+          "C7": {
+            "h": 3,
+            "a": 3
+          },
+          "C8": {
+            "h": 1,
+            "a": 0
+          },
+          "C9": {
+            "h": 1,
+            "a": 1
+          },
+          "C10": {
+            "h": 0,
+            "a": 4
+          },
+          "C11": {
+            "h": 0,
+            "a": 0
+          },
+          "C12": {
+            "h": 4,
+            "a": 3
+          },
+          "C13": {
+            "h": 2,
+            "a": 1
+          },
+          "C14": {
+            "h": 2,
+            "a": 3
+          },
+          "D0": {
+            "h": 1,
+            "a": 2
+          },
+          "D1": {
+            "h": 0,
+            "a": 1
+          },
+          "D2": {
+            "h": 0,
+            "a": 1
+          },
+          "D3": {
+            "h": 2,
+            "a": 4
+          },
+          "D4": {
+            "h": 0,
+            "a": 1
+          },
+          "D5": {
+            "h": 1,
+            "a": 0
+          },
+          "D6": {
+            "h": 1,
+            "a": 1
+          },
+          "D7": {
+            "h": 4,
+            "a": 1
+          },
+          "D8": {
+            "h": 2,
+            "a": 2
+          },
+          "D9": {
+            "h": 4,
+            "a": 2
+          },
+          "D10": {
+            "h": 3,
+            "a": 3
+          },
+          "D11": {
+            "h": 0,
+            "a": 2
+          },
+          "D12": {
+            "h": 4,
+            "a": 1
+          },
+          "D13": {
+            "h": 1,
+            "a": 2
+          },
+          "D14": {
+            "h": 0,
+            "a": 1
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 0,
+              "a": 2,
+              "w": ""
+            },
+            "q2": {
+              "h": 1,
+              "a": 0,
+              "w": ""
+            },
+            "s1": {
+              "h": 3,
+              "a": 1,
+              "w": ""
+            }
+          },
+          "los": {}
+        }
+      },
+      "expected": {
+        "played": 60,
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 0,
+                  "a": 2,
+                  "w": ""
+                },
+                "winner": "p21",
+                "loser": "p11"
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p06",
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 1,
+                  "a": 0,
+                  "w": ""
+                },
+                "winner": "p06",
+                "loser": "p14"
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p21",
+                  "label": "2. místo (B)"
+                },
+                "away": {
+                  "id": "p06",
+                  "label": "1. místo (C)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 3,
+                  "a": 1,
+                  "w": ""
+                },
+                "winner": "p21",
+                "loser": "p06"
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    }
+  ]
+}

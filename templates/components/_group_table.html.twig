@@ -1,0 +1,59 @@
+{#
+    Group standings table („Hráč Z V R P Skóre B“).
+
+    rows: list<{
+        rank:         int 1..6 (display order; rows come sorted by the standings)
+        position:     int 1..6 (slot in the group)
+        player:       ?{nickname: ?string, note: ?string, team: {code, name, logo: ?string, bg, fg, ac}}
+                      null = empty slot („Volné místo“, before the draw)
+        played, won, drawn, lost, goalsFor, goalsAgainst, points: int
+    }>
+    variant:  'landing' (default, 14px, 24px logos) | 'detail' (group page, 16px, 26px logos, rank column)
+    caption:  visually hidden table caption, e.g. 'Skupina A'
+    Sub-line under the nickname = player note (e.g. „A-tým Valcířů“), else the team name.
+#}
+{%- set variant = variant|default('landing') -%}
+<table class="group-table group-table--{{ variant }}">
+    {%- if caption is defined %}<caption class="visually-hidden">{{ caption }}</caption>{% endif %}
+    <thead>
+        <tr>
+            <th scope="col" class="group-table__player">Hráč</th>
+            <th scope="col"><abbr title="Zápasy">Z</abbr></th>
+            <th scope="col"><abbr title="Výhry">V</abbr></th>
+            <th scope="col"><abbr title="Remízy">R</abbr></th>
+            <th scope="col"><abbr title="Prohry">P</abbr></th>
+            <th scope="col">Skóre</th>
+            <th scope="col"><abbr title="Body">B</abbr></th>
+        </tr>
+    </thead>
+    <tbody>
+        {%- for row in rows %}
+            <tr{% if row.player is null %} class="is-empty"{% endif %}>
+                <th scope="row" class="group-table__player">
+                    <span class="group-table__who">
+                        {%- if variant == 'detail' %}<span class="group-table__rank">{{ row.rank }}</span>{% endif -%}
+                        {%- if row.player is null -%}
+                            <span class="empty-dot" aria-hidden="true"></span>
+                        {%- else -%}
+                            {{ include('components/_team_logo.html.twig', {team: row.player.team, size: variant == 'detail' ? 'md' : 'sm', decorative: true}) }}
+                        {%- endif -%}
+                        <span class="group-table__names">
+                            {%- if row.player is null -%}
+                                <span>Volné místo</span>
+                            {%- else -%}
+                                <span class="group-table__nick">{{ row.player.nickname ?: 'Hráč' }}</span>
+                                <span class="group-table__club">{{ row.player.note ?: row.player.team.name }}</span>
+                            {%- endif -%}
+                        </span>
+                    </span>
+                </th>
+                <td>{{ row.played }}</td>
+                <td>{{ row.won }}</td>
+                <td>{{ row.drawn }}</td>
+                <td>{{ row.lost }}</td>
+                <td class="nowrap">{{ row.goalsFor }}:{{ row.goalsAgainst }}</td>
+                <td class="group-table__points">{{ row.points }}</td>
+            </tr>
+        {%- endfor %}
+    </tbody>
+</table>

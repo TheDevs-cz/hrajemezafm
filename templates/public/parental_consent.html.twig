@@ -1,0 +1,52 @@
+{#
+    Printable consent of a legal guardian for players under 18 (fill in by hand and sign; how it is handed over is still open).
+    Variables: game 'fifa'|'nhl'
+#}
+{% extends 'public/_subpage_layout.html.twig' %}
+
+{% block title %}Souhlas zákonného zástupce · Stovky × Polárka eCup{% endblock %}
+
+{% block page_class %}consent-page{% endblock %}
+
+{% block subpage %}
+    {{ include('public/_subpage_heading.html.twig', {title: 'Souhlas zákonného zástupce', subtitle: 'Pro hráče do 18 let · vytiskni, vyplň a podepiš', toggle: false}) }}
+    <div class="consent-actions no-print" data-controller="print">
+        <button type="button" class="cta cta--lg" data-action="print#print">{{ include('components/_icon.html.twig', {name: 'download'}) }} Vytisknout / uložit jako PDF</button>
+    </div>
+    <article class="consent-sheet">
+        <h2 class="consent-sheet__title">Souhlas zákonného zástupce s účastí nezletilého hráče na turnaji Stovky × Polárka eCup</h2>
+        <p class="consent-sheet__meta">Zimní edice · sobota 16. 1. 2027 · pořádají Fotbal FM a HC Frýdek-Místek</p>
+
+        <h3>Hráč</h3>
+        <dl class="consent-fields">
+            <div><dt>Jméno a příjmení</dt><dd></dd></div>
+            <div><dt>Datum narození</dt><dd></dd></div>
+            <div><dt>Přezdívka (PSN)</dt><dd></dd></div>
+            <div><dt>Soutěž</dt><dd class="consent-fields__choice"><span>☐ FIFA Cup (FC)</span><span>☐ NHL Cup</span></dd></div>
+        </dl>
+
+        <h3>Zákonný zástupce</h3>
+        <dl class="consent-fields">
+            <div><dt>Jméno a příjmení</dt><dd></dd></div>
+            <div><dt>Vztah k hráči</dt><dd></dd></div>
+            <div><dt>Telefon</dt><dd></dd></div>
+            <div><dt>E-mail</dt><dd></dd></div>
+        </dl>
+
+        <h3>Prohlášení</h3>
+        <p>Jako zákonný zástupce výše uvedeného hráče prohlašuji, že:</p>
+        <ul>
+            <li>souhlasím s jeho účastí na turnaji Stovky × Polárka eCup,</li>
+            <li>jsem se seznámil(a) s pravidly turnaje a hráč je bude dodržovat,</li>
+            <li>souhlasím se zpracováním osobních údajů hráče v rozsahu přihlášky pro účely registrace a organizace turnaje, jak je popsáno v informacích o ochraně osobních údajů na webu turnaje,</li>
+            <li>souhlasím se zveřejněním přezdívky, zvoleného týmu a výsledků hráče na webu turnaje,</li>
+            <li>souhlasím s pořizováním fotografií a videozáznamů hráče na akci a s jejich použitím k propagaci turnaje; tento souhlas mohu kdykoli odvolat.</li>
+        </ul>
+
+        <dl class="consent-fields consent-fields--sign">
+            <div><dt>V</dt><dd></dd></div>
+            <div><dt>Dne</dt><dd></dd></div>
+            <div class="consent-fields__wide"><dt>Podpis zákonného zástupce</dt><dd></dd></div>
+        </dl>
+    </article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{#
+    Subpage header: „← Zpět na turnaj“ + wordmark (wordmark hidden ≤640px).
+    back_href: URL of the landing page (with ?hra= and an optional anchor)
+#}
+<header class="sub-header">
+    <div class="sub-header__inner">
+        <a class="sub-header__back" href="{{ back_href }}"><span aria-hidden="true">←</span> Zpět na turnaj</a>
+        {{ include('_partials/_wordmark.html.twig', {class: 'wordmark--sub'}) }}
+    </div>
+</header>

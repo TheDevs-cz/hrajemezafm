@@ -1,0 +1,1467 @@
+{
+  "id": "scenario-36",
+  "description": "Partial group results: 0 of 60 matches entered; groups open, brackets show placeholders.",
+  "tags": [
+    "groups-partial",
+    "groups-open",
+    "bracket-notClosed",
+    "slot-tie-3plus"
+  ],
+  "templates": {
+    "A": "random",
+    "B": "random",
+    "C": "random",
+    "D": "random"
+  },
+  "input": {
+    "players": [
+      {
+        "id": "p15",
+        "seed": false
+      },
+      {
+        "id": "p03",
+        "seed": false
+      },
+      {
+        "id": "p16",
+        "seed": false
+      },
+      {
+        "id": "p19",
+        "seed": false
+      },
+      {
+        "id": "p04",
+        "seed": true
+      },
+      {
+        "id": "p17",
+        "seed": false
+      },
+      {
+        "id": "p11",
+        "seed": false
+      },
+      {
+        "id": "p23",
+        "seed": false
+      },
+      {
+        "id": "p08",
+        "seed": true
+      },
+      {
+        "id": "p21",
+        "seed": false
+      },
+      {
+        "id": "p06",
+        "seed": false
+      },
+      {
+        "id": "p02",
+        "seed": true
+      },
+      {
+        "id": "p09",
+        "seed": false
+      },
+      {
+        "id": "p18",
+        "seed": false
+      },
+      {
+        "id": "p10",
+        "seed": false
+      },
+      {
+        "id": "p22",
+        "seed": false
+      },
+      {
+        "id": "p05",
+        "seed": false
+      },
+      {
+        "id": "p14",
+        "seed": false
+      },
+      {
+        "id": "p07",
+        "seed": false
+      },
+      {
+        "id": "p12",
+        "seed": false
+      },
+      {
+        "id": "p20",
+        "seed": false
+      },
+      {
+        "id": "p13",
+        "seed": false
+      },
+      {
+        "id": "p01",
+        "seed": true
+      },
+      {
+        "id": "p24",
+        "seed": false
+      }
+    ],
+    "groups": {
+      "A": [
+        "p01",
+        "p06",
+        "p12",
+        "p20",
+        "p22",
+        "p05"
+      ],
+      "B": [
+        "p08",
+        "p03",
+        "p16",
+        "p09",
+        "p19",
+        "p23"
+      ],
+      "C": [
+        "p02",
+        "p10",
+        "p24",
+        "p14",
+        "p21",
+        "p17"
+      ],
+      "D": [
+        "p04",
+        "p15",
+        "p11",
+        "p18",
+        "p07",
+        "p13"
+      ]
+    },
+    "groupResults": {},
+    "groupsClosed": false,
+    "bracketResults": {
+      "main": {},
+      "los": {}
+    }
+  },
+  "expected": {
+    "played": 0,
+    "allGroupsPlayed": false,
+    "groupsClosed": false,
+    "groups": {
+      "A": {
+        "standings": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "slot": 0,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 2,
+            "id": "p06",
+            "slot": 1,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "slot": 2,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 4,
+            "id": "p20",
+            "slot": 3,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 5,
+            "id": "p22",
+            "slot": 4,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 6,
+            "id": "p05",
+            "slot": 5,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          }
+        ],
+        "matches": [
+          {
+            "number": 1,
+            "key": "A0",
+            "round": 1,
+            "home": "p01",
+            "away": "p05",
+            "homeSlot": 0,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 2,
+            "key": "A1",
+            "round": 1,
+            "home": "p06",
+            "away": "p22",
+            "homeSlot": 1,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 3,
+            "key": "A2",
+            "round": 1,
+            "home": "p12",
+            "away": "p20",
+            "homeSlot": 2,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 4,
+            "key": "A3",
+            "round": 2,
+            "home": "p01",
+            "away": "p22",
+            "homeSlot": 0,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 5,
+            "key": "A4",
+            "round": 2,
+            "home": "p05",
+            "away": "p20",
+            "homeSlot": 5,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 6,
+            "key": "A5",
+            "round": 2,
+            "home": "p06",
+            "away": "p12",
+            "homeSlot": 1,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 7,
+            "key": "A6",
+            "round": 3,
+            "home": "p01",
+            "away": "p20",
+            "homeSlot": 0,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 8,
+            "key": "A7",
+            "round": 3,
+            "home": "p22",
+            "away": "p12",
+            "homeSlot": 4,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 9,
+            "key": "A8",
+            "round": 3,
+            "home": "p05",
+            "away": "p06",
+            "homeSlot": 5,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 10,
+            "key": "A9",
+            "round": 4,
+            "home": "p01",
+            "away": "p12",
+            "homeSlot": 0,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 11,
+            "key": "A10",
+            "round": 4,
+            "home": "p20",
+            "away": "p06",
+            "homeSlot": 3,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 12,
+            "key": "A11",
+            "round": 4,
+            "home": "p22",
+            "away": "p05",
+            "homeSlot": 4,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 13,
+            "key": "A12",
+            "round": 5,
+            "home": "p01",
+            "away": "p06",
+            "homeSlot": 0,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 14,
+            "key": "A13",
+            "round": 5,
+            "home": "p12",
+            "away": "p05",
+            "homeSlot": 2,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 15,
+            "key": "A14",
+            "round": 5,
+            "home": "p20",
+            "away": "p22",
+            "homeSlot": 3,
+            "awaySlot": 4,
+            "result": null
+          }
+        ]
+      },
+      "B": {
+        "standings": [
+          {
+            "rank": 1,
+            "id": "p08",
+            "slot": 0,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "slot": 1,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 3,
+            "id": "p16",
+            "slot": 2,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "slot": 3,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 5,
+            "id": "p19",
+            "slot": 4,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 6,
+            "id": "p23",
+            "slot": 5,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          }
+        ],
+        "matches": [
+          {
+            "number": 1,
+            "key": "B0",
+            "round": 1,
+            "home": "p08",
+            "away": "p23",
+            "homeSlot": 0,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 2,
+            "key": "B1",
+            "round": 1,
+            "home": "p03",
+            "away": "p19",
+            "homeSlot": 1,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 3,
+            "key": "B2",
+            "round": 1,
+            "home": "p16",
+            "away": "p09",
+            "homeSlot": 2,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 4,
+            "key": "B3",
+            "round": 2,
+            "home": "p08",
+            "away": "p19",
+            "homeSlot": 0,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 5,
+            "key": "B4",
+            "round": 2,
+            "home": "p23",
+            "away": "p09",
+            "homeSlot": 5,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 6,
+            "key": "B5",
+            "round": 2,
+            "home": "p03",
+            "away": "p16",
+            "homeSlot": 1,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 7,
+            "key": "B6",
+            "round": 3,
+            "home": "p08",
+            "away": "p09",
+            "homeSlot": 0,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 8,
+            "key": "B7",
+            "round": 3,
+            "home": "p19",
+            "away": "p16",
+            "homeSlot": 4,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 9,
+            "key": "B8",
+            "round": 3,
+            "home": "p23",
+            "away": "p03",
+            "homeSlot": 5,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 10,
+            "key": "B9",
+            "round": 4,
+            "home": "p08",
+            "away": "p16",
+            "homeSlot": 0,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 11,
+            "key": "B10",
+            "round": 4,
+            "home": "p09",
+            "away": "p03",
+            "homeSlot": 3,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 12,
+            "key": "B11",
+            "round": 4,
+            "home": "p19",
+            "away": "p23",
+            "homeSlot": 4,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 13,
+            "key": "B12",
+            "round": 5,
+            "home": "p08",
+            "away": "p03",
+            "homeSlot": 0,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 14,
+            "key": "B13",
+            "round": 5,
+            "home": "p16",
+            "away": "p23",
+            "homeSlot": 2,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 15,
+            "key": "B14",
+            "round": 5,
+            "home": "p09",
+            "away": "p19",
+            "homeSlot": 3,
+            "awaySlot": 4,
+            "result": null
+          }
+        ]
+      },
+      "C": {
+        "standings": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "slot": 0,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 2,
+            "id": "p10",
+            "slot": 1,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "slot": 2,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 4,
+            "id": "p14",
+            "slot": 3,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 5,
+            "id": "p21",
+            "slot": 4,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 6,
+            "id": "p17",
+            "slot": 5,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          }
+        ],
+        "matches": [
+          {
+            "number": 1,
+            "key": "C0",
+            "round": 1,
+            "home": "p02",
+            "away": "p17",
+            "homeSlot": 0,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 2,
+            "key": "C1",
+            "round": 1,
+            "home": "p10",
+            "away": "p21",
+            "homeSlot": 1,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 3,
+            "key": "C2",
+            "round": 1,
+            "home": "p24",
+            "away": "p14",
+            "homeSlot": 2,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 4,
+            "key": "C3",
+            "round": 2,
+            "home": "p02",
+            "away": "p21",
+            "homeSlot": 0,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 5,
+            "key": "C4",
+            "round": 2,
+            "home": "p17",
+            "away": "p14",
+            "homeSlot": 5,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 6,
+            "key": "C5",
+            "round": 2,
+            "home": "p10",
+            "away": "p24",
+            "homeSlot": 1,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 7,
+            "key": "C6",
+            "round": 3,
+            "home": "p02",
+            "away": "p14",
+            "homeSlot": 0,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 8,
+            "key": "C7",
+            "round": 3,
+            "home": "p21",
+            "away": "p24",
+            "homeSlot": 4,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 9,
+            "key": "C8",
+            "round": 3,
+            "home": "p17",
+            "away": "p10",
+            "homeSlot": 5,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 10,
+            "key": "C9",
+            "round": 4,
+            "home": "p02",
+            "away": "p24",
+            "homeSlot": 0,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 11,
+            "key": "C10",
+            "round": 4,
+            "home": "p14",
+            "away": "p10",
+            "homeSlot": 3,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 12,
+            "key": "C11",
+            "round": 4,
+            "home": "p21",
+            "away": "p17",
+            "homeSlot": 4,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 13,
+            "key": "C12",
+            "round": 5,
+            "home": "p02",
+            "away": "p10",
+            "homeSlot": 0,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 14,
+            "key": "C13",
+            "round": 5,
+            "home": "p24",
+            "away": "p17",
+            "homeSlot": 2,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 15,
+            "key": "C14",
+            "round": 5,
+            "home": "p14",
+            "away": "p21",
+            "homeSlot": 3,
+            "awaySlot": 4,
+            "result": null
+          }
+        ]
+      },
+      "D": {
+        "standings": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "slot": 0,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 2,
+            "id": "p15",
+            "slot": 1,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 3,
+            "id": "p11",
+            "slot": 2,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "slot": 3,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "slot": 4,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          },
+          {
+            "rank": 6,
+            "id": "p13",
+            "slot": 5,
+            "played": 0,
+            "won": 0,
+            "drawn": 0,
+            "lost": 0,
+            "goalsFor": 0,
+            "goalsAgainst": 0,
+            "goalDiff": 0,
+            "points": 0
+          }
+        ],
+        "matches": [
+          {
+            "number": 1,
+            "key": "D0",
+            "round": 1,
+            "home": "p04",
+            "away": "p13",
+            "homeSlot": 0,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 2,
+            "key": "D1",
+            "round": 1,
+            "home": "p15",
+            "away": "p07",
+            "homeSlot": 1,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 3,
+            "key": "D2",
+            "round": 1,
+            "home": "p11",
+            "away": "p18",
+            "homeSlot": 2,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 4,
+            "key": "D3",
+            "round": 2,
+            "home": "p04",
+            "away": "p07",
+            "homeSlot": 0,
+            "awaySlot": 4,
+            "result": null
+          },
+          {
+            "number": 5,
+            "key": "D4",
+            "round": 2,
+            "home": "p13",
+            "away": "p18",
+            "homeSlot": 5,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 6,
+            "key": "D5",
+            "round": 2,
+            "home": "p15",
+            "away": "p11",
+            "homeSlot": 1,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 7,
+            "key": "D6",
+            "round": 3,
+            "home": "p04",
+            "away": "p18",
+            "homeSlot": 0,
+            "awaySlot": 3,
+            "result": null
+          },
+          {
+            "number": 8,
+            "key": "D7",
+            "round": 3,
+            "home": "p07",
+            "away": "p11",
+            "homeSlot": 4,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 9,
+            "key": "D8",
+            "round": 3,
+            "home": "p13",
+            "away": "p15",
+            "homeSlot": 5,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 10,
+            "key": "D9",
+            "round": 4,
+            "home": "p04",
+            "away": "p11",
+            "homeSlot": 0,
+            "awaySlot": 2,
+            "result": null
+          },
+          {
+            "number": 11,
+            "key": "D10",
+            "round": 4,
+            "home": "p18",
+            "away": "p15",
+            "homeSlot": 3,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 12,
+            "key": "D11",
+            "round": 4,
+            "home": "p07",
+            "away": "p13",
+            "homeSlot": 4,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 13,
+            "key": "D12",
+            "round": 5,
+            "home": "p04",
+            "away": "p15",
+            "homeSlot": 0,
+            "awaySlot": 1,
+            "result": null
+          },
+          {
+            "number": 14,
+            "key": "D13",
+            "round": 5,
+            "home": "p11",
+            "away": "p13",
+            "homeSlot": 2,
+            "awaySlot": 5,
+            "result": null
+          },
+          {
+            "number": 15,
+            "key": "D14",
+            "round": 5,
+            "home": "p18",
+            "away": "p07",
+            "homeSlot": 3,
+            "awaySlot": 4,
+            "result": null
+          }
+        ]
+      }
+    },
+    "brackets": {
+      "main": {
+        "matches": {
+          "q1": {
+            "name": "Čtvrtfinále 1",
+            "home": {
+              "id": null,
+              "label": "1. místo (A)"
+            },
+            "away": {
+              "id": null,
+              "label": "2. místo (B)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q2": {
+            "name": "Čtvrtfinále 2",
+            "home": {
+              "id": null,
+              "label": "1. místo (C)"
+            },
+            "away": {
+              "id": null,
+              "label": "2. místo (D)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q3": {
+            "name": "Čtvrtfinále 3",
+            "home": {
+              "id": null,
+              "label": "1. místo (B)"
+            },
+            "away": {
+              "id": null,
+              "label": "2. místo (A)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q4": {
+            "name": "Čtvrtfinále 4",
+            "home": {
+              "id": null,
+              "label": "1. místo (D)"
+            },
+            "away": {
+              "id": null,
+              "label": "2. místo (C)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "s1": {
+            "name": "Semifinále 1",
+            "home": {
+              "id": null,
+              "label": "Vítěz ČF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz ČF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "s2": {
+            "name": "Semifinále 2",
+            "home": {
+              "id": null,
+              "label": "Vítěz ČF 3"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz ČF 4"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "f": {
+            "name": "Finále",
+            "home": {
+              "id": null,
+              "label": "Vítěz SF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz SF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "t": {
+            "name": "O 3. místo",
+            "home": {
+              "id": null,
+              "label": "Poražený SF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Poražený SF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          }
+        },
+        "champion": null,
+        "thirdPlace": null
+      },
+      "los": {
+        "matches": {
+          "q1": {
+            "name": "Čtvrtfinále 1",
+            "home": {
+              "id": null,
+              "label": "3. místo (A)"
+            },
+            "away": {
+              "id": null,
+              "label": "4. místo (B)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q2": {
+            "name": "Čtvrtfinále 2",
+            "home": {
+              "id": null,
+              "label": "3. místo (C)"
+            },
+            "away": {
+              "id": null,
+              "label": "4. místo (D)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q3": {
+            "name": "Čtvrtfinále 3",
+            "home": {
+              "id": null,
+              "label": "3. místo (B)"
+            },
+            "away": {
+              "id": null,
+              "label": "4. místo (A)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "q4": {
+            "name": "Čtvrtfinále 4",
+            "home": {
+              "id": null,
+              "label": "3. místo (D)"
+            },
+            "away": {
+              "id": null,
+              "label": "4. místo (C)"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "s1": {
+            "name": "Semifinále 1",
+            "home": {
+              "id": null,
+              "label": "Vítěz ČF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz ČF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "s2": {
+            "name": "Semifinále 2",
+            "home": {
+              "id": null,
+              "label": "Vítěz ČF 3"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz ČF 4"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "f": {
+            "name": "Finále poražených",
+            "home": {
+              "id": null,
+              "label": "Vítěz SF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Vítěz SF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          },
+          "t": {
+            "name": "O 3. místo",
+            "home": {
+              "id": null,
+              "label": "Poražený SF 1"
+            },
+            "away": {
+              "id": null,
+              "label": "Poražený SF 2"
+            },
+            "ready": false,
+            "result": null,
+            "winner": null,
+            "loser": null
+          }
+        },
+        "champion": null,
+        "thirdPlace": null
+      }
+    }
+  },
+  "meta": {
+    "decidedBy": {
+      "A": [
+        "slot",
+        "slot",
+        "slot",
+        "slot",
+        "slot"
+      ],
+      "B": [
+        "slot",
+        "slot",
+        "slot",
+        "slot",
+        "slot"
+      ],
+      "C": [
+        "slot",
+        "slot",
+        "slot",
+        "slot",
+        "slot"
+      ],
+      "D": [
+        "slot",
+        "slot",
+        "slot",
+        "slot",
+        "slot"
+      ]
+    },
+    "slotDecidedTies": {
+      "A": [
+        {
+          "ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "ids": [
+            "p01",
+            "p06",
+            "p12",
+            "p20",
+            "p22",
+            "p05"
+          ]
+        }
+      ],
+      "B": [
+        {
+          "ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "ids": [
+            "p08",
+            "p03",
+            "p16",
+            "p09",
+            "p19",
+            "p23"
+          ]
+        }
+      ],
+      "C": [
+        {
+          "ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "ids": [
+            "p02",
+            "p10",
+            "p24",
+            "p14",
+            "p21",
+            "p17"
+          ]
+        }
+      ],
+      "D": [
+        {
+          "ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "ids": [
+            "p04",
+            "p15",
+            "p11",
+            "p18",
+            "p07",
+            "p13"
+          ]
+        }
+      ]
+    }
+  }
+}

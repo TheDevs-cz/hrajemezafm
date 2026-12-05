@@ -1,0 +1,30 @@
+{# Programme (#program). Static. #}
+<section id="program" class="section section--program" aria-labelledby="program-nadpis">
+    <div class="container">
+        <h2 id="program-nadpis" class="section__title">Program dne</h2>
+        <p class="section__lead section__lead--program">sobota 16. 1. 2027 · Místo turnaje bude upřesněno podle projeveného zájmu.<br>Při velkém zájmu hrajeme dva dny: v sobotu skupiny, v neděli play-off, exhibice a finále.<br>Časy jsou pouze orientační a můžou se posunout podle průběhu jednotlivých zápasů.</p>
+    </div>
+    <div class="timeline-scroll" tabindex="0" role="region" aria-label="Časový harmonogram">
+        <div class="timeline">
+            <div class="timeline__line" aria-hidden="true"></div>
+            <ol class="timeline__list" role="list">
+                {%- for item in [
+                    ['9:00', 'registrace', 'prezence a focení hráčů'],
+                    ['9:30', 'zahájení', 'představení skupin'],
+                    ['9:45', 'skupiny', '6 hráčů, každý s každým'],
+                    ['14:45', 'exhibice', 'Valcíři vs Rysi na plátně'],
+                    ['15:15', 'play-off', 'hlavní pavouk i pavouk poražených'],
+                    ['17:00', 'finále', 'FIFA i NHL na plátně'],
+                    ['17:45', 'vyhlášení', 'ceny a společné foto'],
+                ] %}
+                    <li class="timeline__item">
+                        <span class="timeline__marker" aria-hidden="true"><span class="{{ loop.index == 4 ? 'timeline__ring' : 'timeline__dot' }}"></span></span>
+                        <span class="timeline__time">{{ item[0] }}</span>
+                        <span class="timeline__title">{{ item[1] }}</span>
+                        <span class="timeline__note">{{ item[2] }}</span>
+                    </li>
+                {%- endfor %}
+            </ol>
+        </div>
+    </div>
+</section>

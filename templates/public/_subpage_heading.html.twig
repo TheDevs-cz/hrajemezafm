@@ -1,0 +1,19 @@
+{#
+    Subpage heading row: H1 + subtitle on the left, FIFA/NHL toggle on the right.
+    title:     string
+    subtitle:  string
+    toggle:    bool (default true)
+    extra:     optional HTML (e.g. group tabs) rendered under the toggle
+#}
+<div class="subpage__head">
+    <div>
+        <h1 class="subpage__title">{{ title }}</h1>
+        <p class="subpage__subtitle">{{ subtitle }}</p>
+    </div>
+    {%- if toggle ?? true %}
+        <div class="subpage__controls">
+            {{ include('components/_game_toggle.html.twig') }}
+            {{ extra|default('')|raw }}
+        </div>
+    {%- endif %}
+</div>

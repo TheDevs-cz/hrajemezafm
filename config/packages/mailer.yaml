@@ -1,3 +1,6 @@
 # yaml-language-server: $schema=../schema.json
 mailer:
     dsn: '%env(MAILER_DSN)%'
+    headers:
+        From: '%env(MAILER_FROM_NAME)% <%env(MAILER_FROM_EMAIL)%>'
+        Reply-To: '%env(ADMIN_NOTIFICATION_EMAIL)%'

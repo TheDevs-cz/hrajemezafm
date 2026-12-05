@@ -1,12 +1,16 @@
 # yaml-language-server: $schema=../schema.json
 security:
-    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        admin_users:
+            entity:
+                class: App\Entity\AdminUser
+                property: email
+
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_SCORER
 
     firewalls:
         dev:
@@ -15,16 +19,29 @@ security:
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: admin_users
             user_checker_on_refresh: true
+            form_login:
+                login_path: login
+                check_path: login
+                default_target_path: admin_players
+                enable_csrf: true
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            logout:
+                path: logout
+                target: homepage
 
-            # Activate different ways to authenticate:
-            # https://symfony.com/doc/current/security.html#the-firewall
-
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Note: Only the *first* matching rule is applied
+    # Only the first matching rule is applied. Controllers check ROLE_ADMIN where a scorer must not go.
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/admin, roles: ROLE_SCORER }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

@@ -6,10 +6,13 @@ framework:
     trusted_headers: ['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port']
     trusted_hosts: '%env(TRUSTED_HOSTS)%'
 
-    # Note that the session will be started ONLY if you read or write from it.
+    # Sessions live in Postgres (table `sessions`), so logins survive deploys. See services.yaml.
     session:
+        handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler
         isolate_attributes: true
 
 when@test:
     framework:
         test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

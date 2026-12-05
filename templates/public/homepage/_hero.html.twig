@@ -1,0 +1,16 @@
+{# Hero (#top) with the header inside. game: 'fifa'|'nhl' #}
+<div id="top" class="hero">
+    <div class="hero__panel hero__panel--blue" aria-hidden="true"></div>
+    <div class="hero__panel hero__panel--red" aria-hidden="true"></div>
+    {{ include('_partials/_landing_header.html.twig') }}
+    <div class="hero__ecup" aria-hidden="true">E-CUP</div>
+    <div class="hero__photo hero__photo--blue" aria-hidden="true"><img src="{{ asset('images/hero/hero-fifa.webp') }}" alt="" width="884" height="1200" fetchpriority="high"></div>
+    <div class="hero__photo hero__photo--red" aria-hidden="true"><img src="{{ asset('images/hero/hero-nhl.webp') }}" alt="" width="1314" height="1200" fetchpriority="high"></div>
+    <div class="hero__mountain" aria-hidden="true"></div>
+    <a class="hero__circle hero__circle--fifa" href="{{ path('homepage', {hra: 'fifa'}) }}#prihlaska">
+        <span class="hero__circle-title">Fotbal</span><span class="hero__circle-sub">Hraju FC +</span>
+    </a>
+    <a class="hero__circle hero__circle--nhl" href="{{ path('homepage', {hra: 'nhl'}) }}#prihlaska">
+        <span class="hero__circle-title">Hokej</span><span class="hero__circle-sub">Hraju NHL +</span>
+    </a>
+</div>

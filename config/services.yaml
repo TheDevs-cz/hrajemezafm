@@ -7,6 +7,8 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Uploaded logos (persistent volume on production). Tests write to var/ instead.
+    app.upload_dir: '%kernel.project_dir%/public/uploads'
 
 services:
     # default configuration for services in *this* file
@@ -19,5 +21,32 @@ services:
     App\:
         resource: '../src/'
 
-    # add more service definitions when explicit configuration is needed
-    # please note that last definitions always *replace* previous ones
+    App\Service\Identity\ProvideIdentity: '@App\Service\Identity\RandomIdentityProvider'
+
+    # The draw shuffles with the default (cryptographically secure) engine.
+    Random\Randomizer: ~
+
+    # The handler gets the DSN, not Doctrine's PDO: it opens its own connection per request and never holds a dead
+    # handle in a FrankenPHP worker. Advisory locks keep no transaction open on that second connection.
+    # Sessions in Postgres (table `sessions`). A DSN, not Doctrine's PDO: the handler then connects lazily per request
+    # and survives database reconnects in FrankenPHP worker mode. Advisory lock per session, released in close().
+    Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:
+        arguments:
+            - '%env(resolve:DATABASE_URL)%'
+            - { lock_mode: !php/const Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler::LOCK_ADVISORY }
+
+when@test:
+    parameters:
+        app.upload_dir: '%kernel.project_dir%/var/test-uploads'
+
+    services:
+        _defaults:
+            autowire: true
+            autoconfigure: true
+            public: true
+
+        # Tests fetch the read side and the demo tools from the container.
+        App\Query\:
+            resource: '../src/Query/'
+            exclude: '../src/Query/View/'
+        App\Service\Demo\DemoTournament: ~

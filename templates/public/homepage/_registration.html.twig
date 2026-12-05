@@ -1,0 +1,99 @@
+{#
+    Registration form (#prihlaska). Not inside a frame (auto-refresh must never touch what the user types).
+
+    game:          'fifa'|'nhl' preselected game (hero buttons link to ?hra=…#prihlaska)
+    registration: {
+        open:      bool                                   false → friendly notice instead of the form
+        action:    string                                 POST URL (path('registration_submit') once it exists)
+        freeTeams: {fifa: list<{code, name}>, nhl: list<{code, name}>}   catalog teams nobody holds (reserved or paid)
+    }
+    registration_error:    ?string                        Czech message from the server (DomainError / validation)
+    registration_success:  ?{nickname: string, teamName: string}
+    registration_values:   ?array<string, string|bool>    submitted values to refill after an error, keys = field names
+                           (game, firstName, lastName, email, phone, age, nickname, team, customTeamName,
+                           parentalConsent, gdprConsent)
+
+    Fields are posted as registration[<name>]. Extra fields: registration[website] (honeypot, must stay empty),
+    registration[started_at] (unix time of rendering, for a minimum-fill-time check), registration[_token]
+    (stateless CSRF, token id „registration“). The value „__jiny“ of registration[team] = „Jiný tým“ → registration[customTeamName].
+#}
+{%- set values = registration_values ?? {} -%}
+{%- set error = registration_error|default(null) -%}
+{%- set success = registration_success|default(null) -%}
+{%- set form_game = values.game|default(game) == 'nhl' ? 'nhl' : 'fifa' -%}
+{%- set team_value = values.team|default('') -%}
+<section id="prihlaska" class="section container section--registration" aria-labelledby="prihlaska-nadpis">
+    <h2 id="prihlaska-nadpis" class="section__title">Přihláška</h2>
+    <p class="section__lead">24 míst v každé soutěži · startovné 350 Kč včetně vstupenky · do 18 let se souhlasem rodiče · <a class="lead-link" href="{{ path('rules', {hra: game}) }}">pravidla turnaje</a></p>
+
+    {% if success %}
+        <div class="form-success" role="status" data-controller="dismiss">
+            <div>
+                <div class="form-success__title">Přihláška odeslána</div>
+                <div class="form-success__text">Díky, {{ success.nickname }}! Tým {{ success.teamName }} máš v rezervaci. Oficiálně tě zapíšeme po zaplacení startovného 350 Kč.</div>
+            </div>
+            <button type="button" class="btn-ghost" data-action="dismiss#close">Zavřít</button>
+        </div>
+    {% endif %}
+
+    {% if registration.open %}
+        <form class="reg-form" method="post" action="{{ registration.action }}" novalidate data-turbo="false"
+              data-controller="registration"
+              data-registration-free-teams-value="{{ registration.freeTeams|json_encode }}"
+              data-action="input->registration#clearError change->registration#clearError submit->registration#validate">
+            <label class="lb lb--full">Hra
+                <span class="select">
+                    <select class="fi" name="registration[game]" data-registration-target="game" data-action="registration#changeGame">
+                        <option value="fifa"{% if form_game == 'fifa' %} selected{% endif %}>FIFA Cup (FC)</option>
+                        <option value="nhl"{% if form_game == 'nhl' %} selected{% endif %}>NHL Cup</option>
+                    </select>
+                    {{- include('components/_icon.html.twig', {name: 'chevron-down', class: 'select__icon'}) -}}
+                </span>
+            </label>
+            <label class="lb">Jméno<input class="fi" type="text" name="registration[firstName]" autocomplete="given-name" maxlength="100" value="{{ values.firstName|default('') }}" data-registration-target="firstName"></label>
+            <label class="lb">Příjmení<input class="fi" type="text" name="registration[lastName]" autocomplete="family-name" maxlength="100" value="{{ values.lastName|default('') }}" data-registration-target="lastName"></label>
+            <label class="lb">E-mail<input class="fi" type="email" name="registration[email]" autocomplete="email" maxlength="180" value="{{ values.email|default('') }}" data-registration-target="email"></label>
+            <label class="lb">Telefon<input class="fi" type="tel" name="registration[phone]" autocomplete="tel" maxlength="30" value="{{ values.phone|default('') }}"></label>
+            <label class="lb">Věk<input class="fi" type="number" name="registration[age]" min="6" max="99" inputmode="numeric" value="{{ values.age|default('') }}" data-registration-target="age"></label>
+            <label class="lb">Přezdívka (PSN)<input class="fi" type="text" name="registration[nickname]" autocomplete="nickname" maxlength="40" value="{{ values.nickname|default('') }}" data-registration-target="nickname"></label>
+            <label class="lb lb--full">Chci hrát za
+                <span class="select">
+                    <select class="fi" name="registration[team]" data-registration-target="team" data-action="registration#changeTeam">
+                        <option value="">Vyber tým</option>
+                        {%- for team in attribute(registration.freeTeams, form_game) %}
+                            <option value="{{ team.code }}"{% if team.code == team_value %} selected{% endif %}>{{ team.name }}</option>
+                        {%- endfor %}
+                        <option value="__jiny"{% if team_value == '__jiny' %} selected{% endif %}>Jiný tým (napiš ho níže)</option>
+                    </select>
+                    {{- include('components/_icon.html.twig', {name: 'chevron-down', class: 'select__icon'}) -}}
+                </span>
+            </label>
+            <label class="lb lb--full" data-registration-target="otherRow"{% if team_value != '__jiny' %} hidden{% endif %}>Za jaký tým chceš hrát
+                <input class="fi" type="text" name="registration[customTeamName]" maxlength="80" value="{{ values.customTeamName|default('') }}"
+                       placeholder="{{ form_game == 'nhl' ? 'třeba tým z jiné ligy, který je ve hře' : 'třeba SK Slavia Praha' }}" data-registration-target="other">
+            </label>
+            <div class="reg-form__row">
+                <label class="check"><input type="checkbox" name="registration[parentalConsent]" value="1"{% if values.parentalConsent|default(false) %} checked{% endif %} data-registration-target="parentalConsent">Je mi méně než 18 let a mám souhlas rodiče</label>
+                <a class="download-link" href="{{ path('parental_consent', {hra: game}) }}">{{ include('components/_icon.html.twig', {name: 'download'}) }}Stáhnout vzor souhlasu (PDF)</a>
+            </div>
+            <label class="check lb--full"><input type="checkbox" name="registration[gdprConsent]" value="1"{% if values.gdprConsent|default(false) %} checked{% endif %} data-registration-target="gdprConsent">Souhlasím se zpracováním osobních údajů a s focením na akci</label>
+            <p class="reg-form__privacy lb--full">Jak s údaji zacházíme, popisuje <a href="{{ path('privacy', {hra: game}) }}">ochrana osobních údajů</a>.</p>
+
+            <div class="hp" aria-hidden="true">
+                <label>Web<input type="text" name="registration[website]" value="" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <input type="hidden" name="registration[started_at]" value="{{ 'now'|date('U') }}">
+            {# Stateless CSRF (no session for anonymous visitors): csrf_protection_controller.js swaps the placeholder for a
+               random token + cookie on submit. Needs `registration` in framework.csrf_protection.stateless_token_ids. #}
+            <input type="hidden" name="registration[_token]" value="csrf-token" data-controller="csrf-protection" autocomplete="off">
+
+            <p class="form-error lb--full" role="alert" data-registration-target="error"{% if not error %} hidden{% endif %}>{{ error }}</p>
+            <button type="submit" class="submit">Odeslat přihlášku</button>
+        </form>
+    {% else %}
+        <div class="form-closed" role="status">
+            <div class="form-closed__title">Přihlášky jsou teď uzavřené</div>
+            <p class="form-closed__text">Do turnaje se už nedá přihlásit. Výsledky skupin a pavouky sleduj výše, doplňují se průběžně.</p>
+        </div>
+    {% endif %}
+</section>

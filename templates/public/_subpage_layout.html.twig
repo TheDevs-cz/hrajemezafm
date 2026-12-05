@@ -1,0 +1,17 @@
+{#
+    Layout of the subpages (rules, prizes, group, privacy, parental consent).
+    game:       'fifa'|'nhl'
+    back_anchor: optional anchor of the landing page for „← Zpět na turnaj“ (e.g. 'skupiny')
+    Blocks: subpage (content of the 1200px container), page_class
+#}
+{% extends 'base.html.twig' %}
+
+{% block header %}
+    {{ include('_partials/_subpage_header.html.twig', {back_href: path('homepage', {hra: game}) ~ (back_anchor is defined ? '#' ~ back_anchor : '')}) }}
+{% endblock %}
+
+{% block main %}
+    <div class="subpage {% block page_class %}{% endblock %}">
+        {% block subpage %}{% endblock %}
+    </div>
+{% endblock %}

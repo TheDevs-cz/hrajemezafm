@@ -1,0 +1,46 @@
+{#
+    Partners block (bg --dark), shared by both games.
+
+    partners: {
+        title:    ?{name: string, url: ?string, logo: ?string}   first partner of type „title“
+        partners: list<{name: string, url: ?string, logo: ?string}>  the other partners
+    }
+    Missing url → '#'. Placeholders are shown while there is no partner.
+#}
+<section id="partneri" class="partners" aria-labelledby="partneri-nadpis">
+    <div class="container-inner">
+        <h2 id="partneri-nadpis" class="partners__title">Partneři turnaje</h2>
+        <div class="partners__top">
+            <div class="partners__title-partner">
+                <div class="label">Titulární partner</div>
+                {% if partners.title %}
+                    <a class="partners__title-link" href="{{ partners.title.url|default('#') ?: '#' }}" target="_blank" rel="noopener">
+                        {%- if partners.title.logo %}<img src="{{ logo_url(partners.title.logo) }}" alt="" loading="lazy">{% endif -%}
+                        <span>{{ partners.title.name }}</span>
+                    </a>
+                {% else %}
+                    <div class="partners__placeholder partners__placeholder--title">[LOGO TITULÁRNÍHO PARTNERA]</div>
+                {% endif %}
+            </div>
+            <div class="partners__organisers">
+                <div class="label">Pořádají</div>
+                <div class="partners__org-names"><span>Fotbal FM</span><span class="hi" aria-hidden="true">×</span><span>HC Frýdek-Místek</span></div>
+            </div>
+        </div>
+        <div class="label label--tight">Partneři</div>
+        {% if partners.partners|length > 0 %}
+            <ul class="partners__list" role="list">
+                {%- for partner in partners.partners %}
+                    <li><a class="partners__item" href="{{ partner.url|default('#') ?: '#' }}" target="_blank" rel="noopener">
+                        {%- if partner.logo %}<img src="{{ logo_url(partner.logo) }}" alt="" loading="lazy">{% endif -%}
+                        <span>{{ partner.name }}</span>
+                    </a></li>
+                {%- endfor %}
+            </ul>
+        {% else %}
+            <div class="partners__placeholders">
+                {%- for i in 1..6 %}<div class="partners__placeholder">[LOGO PARTNERA]</div>{% endfor -%}
+            </div>
+        {% endif %}
+    </div>
+</section>

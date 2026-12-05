@@ -1,0 +1,219 @@
+{
+  "description": "Admin DOWN map: saving or deleting a bracket result at key K deletes the stored results of DOWN[K] in the same bracket. Simulations start from a fully entered bracket (8 results).",
+  "map": {
+    "q1": [
+      "s1",
+      "f",
+      "t"
+    ],
+    "q2": [
+      "s1",
+      "f",
+      "t"
+    ],
+    "q3": [
+      "s2",
+      "f",
+      "t"
+    ],
+    "q4": [
+      "s2",
+      "f",
+      "t"
+    ],
+    "s1": [
+      "f",
+      "t"
+    ],
+    "s2": [
+      "f",
+      "t"
+    ],
+    "f": [],
+    "t": []
+  },
+  "startKeys": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "s1",
+    "s2",
+    "f",
+    "t"
+  ],
+  "simulations": {
+    "q1": {
+      "clears": [
+        "s1",
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s2"
+      ],
+      "keysAfterDelete": [
+        "q2",
+        "q3",
+        "q4",
+        "s2"
+      ]
+    },
+    "q2": {
+      "clears": [
+        "s1",
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s2"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q3",
+        "q4",
+        "s2"
+      ]
+    },
+    "q3": {
+      "clears": [
+        "s2",
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q4",
+        "s1"
+      ]
+    },
+    "q4": {
+      "clears": [
+        "s2",
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q3",
+        "s1"
+      ]
+    },
+    "s1": {
+      "clears": [
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s2"
+      ]
+    },
+    "s2": {
+      "clears": [
+        "f",
+        "t"
+      ],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1"
+      ]
+    },
+    "f": {
+      "clears": [],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2",
+        "f",
+        "t"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2",
+        "t"
+      ]
+    },
+    "t": {
+      "clears": [],
+      "keysAfterResave": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2",
+        "f",
+        "t"
+      ],
+      "keysAfterDelete": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "s1",
+        "s2",
+        "f"
+      ]
+    }
+  },
+  "otherWipes": {
+    "draw": "ES.draw: results, done=false, both brackets {} (for that game only)",
+    "undraw": "ES.undraw: groups=null, results {}, done=false, both brackets {}",
+    "closeGroups": "Admin closeGroups: done=true, both brackets {}",
+    "reopenGroups": "Admin reopenGroups: done=false, both brackets {}"
+  }
+}

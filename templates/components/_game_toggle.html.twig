@@ -1,0 +1,19 @@
+{#
+    FIFA / NHL switch. Links to the current page with `?hra=` (other query parameters are kept), so it works
+    without JavaScript; `anchor` brings the reader back to the section the toggle sits in.
+
+    game:     'fifa'|'nhl' current game
+    variant:  'pill' (subpages, default) | 'band' (clubs band on the landing page)
+    anchor:   optional fragment without '#', e.g. 'kluby'
+    label:    aria-label of the group (default 'Hra')
+
+    The links use aria-current="true" for the selected game (aria-pressed is only valid on buttons).
+#}
+{%- set variant = variant|default('pill') -%}
+{%- set route_params = app.current_route_parameters|default({})|merge(app.request.query.all) -%}
+<div class="game-toggle game-toggle--{{ variant }}" role="group" aria-label="{{ label|default('Hra') }}">
+    {%- for value, text in {fifa: 'FIFA', nhl: 'NHL'} %}
+        <a class="game-toggle__item" href="{{ path(app.current_route, route_params|merge({hra: value})) }}{{ anchor|default(false) ? '#' ~ anchor }}"
+           {%- if value == game %} aria-current="true"{% endif %}>{{ text }}</a>
+    {%- endfor %}
+</div>

@@ -1,0 +1,7 @@
+{# Wordmark „Stovky × Polárka eCup“. tag: 'a' with href, or 'span' (default). class: extra class. #}
+{%- set inner -%}Stovky <span class="hi">×</span> Polárka <span class="hi">eCup</span>{%- endset -%}
+{%- if href is defined -%}
+<a class="wordmark{{ class is defined ? ' ' ~ class }}" href="{{ href }}">{{ inner }}</a>
+{%- else -%}
+<span class="wordmark{{ class is defined ? ' ' ~ class }}">{{ inner }}</span>
+{%- endif -%}

@@ -1,0 +1,18 @@
+{# DRAFT: internal notification for the organisers. Contains personal data, never forward it publicly. #}
+{% extends 'emails/_layout.html.twig' %}
+
+{% block title %}Nová přihláška{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px; font-size:18px; font-weight:800;">Nová přihláška: {{ nickname }} ({{ game }})</p>
+    <table role="presentation" cellspacing="0" cellpadding="4" style="margin:0 0 16px; font-size:14px;">
+        <tr><td style="color:#5b6b82;">Tým</td><td><strong>{{ teamName }}</strong></td></tr>
+        <tr><td style="color:#5b6b82;">Jméno</td><td>{{ firstName }} {{ lastName }}</td></tr>
+        <tr><td style="color:#5b6b82;">E-mail</td><td>{{ playerEmail }}</td></tr>
+        <tr><td style="color:#5b6b82;">Telefon</td><td>{{ phone ?? '—' }}</td></tr>
+        <tr><td style="color:#5b6b82;">Věk</td><td>{{ age ?? '—' }}{% if minor %} (souhlas rodiče: {{ parentalConsent ? 'ano' : 'ne' }}){% endif %}</td></tr>
+        <tr><td style="color:#5b6b82;">Variabilní symbol</td><td>{{ variableSymbol }}</td></tr>
+        <tr><td style="color:#5b6b82;">Obsazenost</td><td>{{ registeredCount }}/{{ capacity }}</td></tr>
+    </table>
+    <p style="margin:0;">Po zaplacení startovného ho v administraci označ jako zaplaceného.</p>
+{% endblock %}

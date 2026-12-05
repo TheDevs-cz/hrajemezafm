@@ -1,23 +1,40 @@
 # yaml-language-server: $schema=../schema.json
 messenger:
-    # Uncomment this (and the failed transport below) to send failed messages to this transport for later handling.
-    # failure_transport: failed
+    failure_transport: failed
 
     transports:
-        # https://symfony.com/doc/current/messenger.html#transport-configuration
-        # async: '%env(MESSENGER_TRANSPORT_DSN)%'
-        # failed:
-        #     dsn: 'doctrine://default?queue_name=failed'
-        #     sign: true
-        sync: 'sync://'
+        async:
+            dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+            retry_strategy:
+                max_retries: 4
+                delay: 60000
+                multiplier: 4
+                max_delay: 1800000
+        failed: 'doctrine://default?queue_name=failed&auto_setup=0'
+
+    default_bus: command.bus
+    buses:
+        # Domain events are dispatched after the command transaction commits, so DispatchDomainEventsMiddleware
+        # must come before doctrine_transaction.
+        command.bus:
+            middleware:
+                - App\Middleware\DispatchDomainEventsMiddleware
+                - doctrine_transaction
+                - validation
+            unwrap_exceptions: true
+        event.bus:
+            default_middleware:
+                enabled: true
+                allow_no_handlers: true
+            middleware:
+                - App\Middleware\DispatchDomainEventsMiddleware
+                - doctrine_transaction
 
     routing:
-        # Route your messages to the transports
-        # 'App\Message\YourMessage': async
+        Symfony\Component\Mailer\Messenger\SendEmailMessage: async
 
-# when@test:
-#    messenger:
-#        transports:
-#            # replace with your transport name here (e.g., my_transport: 'in-memory://')
-#            # For more Messenger testing tools, see https://github.com/zenstruck/messenger-test
-#            async: 'in-memory://'
+when@test:
+    messenger:
+        transports:
+            async: 'in-memory://'
+            failed: 'in-memory://'

@@ -1,0 +1,9 @@
+{#
+    Call-to-action link (bg --hi, text --on).
+    href:   URL
+    label:  text
+    arrow:  optional decorative suffix ('→', '↓')
+    size:   'lg' (56px, default) | 'sm' (44px, group tables)
+    class:  optional extra class
+#}
+<a class="cta cta--{{ size|default('lg') }}{{ class is defined ? ' ' ~ class }}" href="{{ href }}">{{ label }}{% if arrow is defined %} <span aria-hidden="true">{{ arrow }}</span>{% endif %}</a>

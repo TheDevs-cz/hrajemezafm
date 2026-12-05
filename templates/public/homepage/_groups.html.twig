@@ -1,0 +1,24 @@
+{#
+    Group tables (#skupiny), inside the auto-refreshed frame „groups“.
+
+    game:   'fifa'|'nhl'
+    groups: list<{letter: 'A'|'B'|'C'|'D', rows: list<row>}>   row: see components/_group_table.html.twig
+            Before the draw: position 1 = seeded player, the other rows player = null („Volné místo“).
+#}
+<section id="skupiny" class="section container section--groups" aria-labelledby="skupiny-nadpis">
+    <h2 id="skupiny-nadpis" class="section__title">Tabulky skupin</h2>
+    <p class="section__lead">{{ game == 'nhl' ? 'NHL Cup' : 'FIFA Cup (FC)' }} · první dva do hlavního pavouka, třetí a čtvrtý do pavouka poražených</p>
+    <turbo-frame id="groups" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ refresh_url }}">
+        <div class="groups">
+            {%- for group in groups %}
+                <div class="groups__item">
+                    <h3 class="groups__name">Skupina {{ group.letter }}</h3>
+                    <div class="table-scroll">
+                        {{ include('components/_group_table.html.twig', {rows: group.rows, caption: 'Skupina ' ~ group.letter}) }}
+                    </div>
+                    {{ include('components/_cta.html.twig', {href: path('group_detail', {letter: group.letter|lower, hra: game}), label: 'Rozlosování skupiny ' ~ group.letter, arrow: '→', size: 'sm'}) }}
+                </div>
+            {%- endfor %}
+        </div>
+    </turbo-frame>
+</section>

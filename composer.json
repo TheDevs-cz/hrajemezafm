@@ -12,6 +12,7 @@
         "doctrine/orm": "^3.8",
         "enshrined/svg-sanitize": "^1.1",
         "sentry/sentry-symfony": "^5.17",
+        "symfony/asset": "8.2.*",
         "symfony/asset-mapper": "8.2.*",
         "symfony/clock": "8.2.*",
         "symfony/console": "8.2.*",

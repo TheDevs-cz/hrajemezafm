@@ -1,0 +1,36 @@
+{#
+    Brackets (#pavouk). Both brackets are rendered inside the auto-refreshed frame „bracket“; the selected bracket
+    and the mobile slider round live on the wrapper outside the frame (data-active, data-round, --ri), so a reload keeps them.
+
+    brackets: {main: bracket, losers: bracket}   bracket: see components/_bracket.html.twig
+#}
+<section id="pavouk" class="section container section--bracket" aria-labelledby="pavouk-nadpis"
+         data-controller="bracket-slider" data-active="main" data-round="0" style="--ri: 0">
+    <div class="bracket-head">
+        <div>
+            <h2 id="pavouk-nadpis" class="section__title">Pavouk</h2>
+            <p class="section__lead section__lead--bracket" data-for="main">Pro 8 hráčů, první dva z každé skupiny. Hraje se na jeden zápas, při remíze prodloužení a penalty nebo nájezdy.</p>
+            <p class="section__lead section__lead--bracket" data-for="losers">Pro 8 hráčů ze 3. a 4. místa ve skupinách. I po skupině se hraje dál, vítěz pavouka poražených získá merch a vstupenky.</p>
+        </div>
+        <div class="toggle" role="group" aria-label="Pavouk">
+            <button type="button" class="toggle__btn" aria-pressed="true" aria-controls="pavouk-frame" data-bracket-slider-target="typeButton" data-type="main" data-action="bracket-slider#selectType">Hlavní pavouk</button>
+            <button type="button" class="toggle__btn" aria-pressed="false" aria-controls="pavouk-frame" data-bracket-slider-target="typeButton" data-type="losers" data-action="bracket-slider#selectType">Pavouk poražených</button>
+        </div>
+    </div>
+    <div class="bnav">
+        <button type="button" class="bnav__btn" aria-label="Předchozí kolo" aria-controls="pavouk-frame" data-bracket-slider-target="prev" data-action="bracket-slider#prev" aria-disabled="true">←</button>
+        <div class="bnav__center">
+            <span class="bnav__name" aria-live="polite" data-bracket-slider-target="roundName">Čtvrtfinále</span>
+            <span class="bnav__dots" aria-hidden="true"><span class="bnav__dot"></span><span class="bnav__dot"></span><span class="bnav__dot"></span></span>
+        </div>
+        <button type="button" class="bnav__btn" aria-label="Další kolo" aria-controls="pavouk-frame" data-bracket-slider-target="next" data-action="bracket-slider#next">→</button>
+    </div>
+    <div class="bwrap" data-action="touchstart->bracket-slider#touchStart:passive touchend->bracket-slider#touchEnd">
+        <turbo-frame id="bracket" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ refresh_url }}">
+            <div id="pavouk-frame">
+                {{ include('components/_bracket.html.twig', {bracket: brackets.main, type: 'main'}) }}
+                {{ include('components/_bracket.html.twig', {bracket: brackets.losers, type: 'losers'}) }}
+            </div>
+        </turbo-frame>
+    </div>
+</section>

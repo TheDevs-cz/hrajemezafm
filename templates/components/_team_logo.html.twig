@@ -1,0 +1,17 @@
+{#
+    Team logo, or the CSS shield badge when the team has no logo (Seattle Kraken, custom „Jiný tým“ teams).
+
+    team:        {code: string, name: string, logo: ?string, bg: ?string, fg: ?string, ac: ?string}
+                 logo = AssetMapper path (`images/teams/nhl-BOS.png`) or a public URL (`/uploads/…`).
+    size:        'lg' list 44px (default) | 'fx' band 52px | 'md' group page 26px | 'sm' tables 24px
+    decorative:  true when the team name is printed right next to the logo (alt="" / aria-hidden), default false
+#}
+{%- set size = size|default('lg') -%}
+{%- set decorative = decorative|default(false) -%}
+{%- set px = {lg: 44, fx: 52, md: 26, sm: 24}[size] -%}
+{%- if team.logo|default(null) -%}
+    <img class="team-logo team-logo--{{ size }}" src="{{ logo_url(team.logo) }}" alt="{{ decorative ? '' : team.name }}" width="{{ px }}" height="{{ px }}" loading="lazy" decoding="async">
+{%- else -%}
+    <span class="badge badge--{{ size in ['lg', 'fx'] ? 'lg' : 'mini' }}" style="--badge-bg: {{ team.bg|default('#333333') }}; --badge-fg: {{ team.fg|default('#ffffff') }}; --badge-ac: {{ team.ac|default('#888888') }}"
+        {%- if decorative %} aria-hidden="true"{% else %} role="img" aria-label="{{ team.name }}"{% endif %}>{{ team.code }}</span>
+{%- endif -%}

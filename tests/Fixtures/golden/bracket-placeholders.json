@@ -1,0 +1,2712 @@
+{
+  "description": "Bracket participants before they are known. A participant is {id, label}; id null means show the label. Labels: \"<r>. místo (<G>)\" for group slots, \"Vítěz ČF n\", \"Vítěz SF n\", \"Poražený SF n\". Main uses places 1/2, losers (\"los\") places 3/4.",
+  "states": {
+    "notDrawn": {
+      "input": {
+        "players": [
+          {
+            "id": "p16",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": false
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p06",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": false
+          },
+          {
+            "id": "p21",
+            "seed": true
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": true
+          },
+          {
+            "id": "p07",
+            "seed": true
+          },
+          {
+            "id": "p11",
+            "seed": true
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": false
+          },
+          {
+            "id": "p02",
+            "seed": false
+          }
+        ],
+        "groups": null,
+        "groupsClosed": false
+      },
+      "expected": {
+        "groupIds": {
+          "A": [
+            "p21",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "B": [
+            "p24",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "C": [
+            "p07",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "D": [
+            "p11",
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        "standings": {
+          "A": [
+            {
+              "rank": 1,
+              "id": "p21",
+              "slot": 0,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 2,
+              "id": null,
+              "slot": 1,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 3,
+              "id": null,
+              "slot": 2,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 4,
+              "id": null,
+              "slot": 3,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 5,
+              "id": null,
+              "slot": 4,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 6,
+              "id": null,
+              "slot": 5,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            }
+          ],
+          "B": [
+            {
+              "rank": 1,
+              "id": "p24",
+              "slot": 0,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 2,
+              "id": null,
+              "slot": 1,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 3,
+              "id": null,
+              "slot": 2,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 4,
+              "id": null,
+              "slot": 3,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 5,
+              "id": null,
+              "slot": 4,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 6,
+              "id": null,
+              "slot": 5,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            }
+          ],
+          "C": [
+            {
+              "rank": 1,
+              "id": "p07",
+              "slot": 0,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 2,
+              "id": null,
+              "slot": 1,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 3,
+              "id": null,
+              "slot": 2,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 4,
+              "id": null,
+              "slot": 3,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 5,
+              "id": null,
+              "slot": 4,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 6,
+              "id": null,
+              "slot": 5,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            }
+          ],
+          "D": [
+            {
+              "rank": 1,
+              "id": "p11",
+              "slot": 0,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 2,
+              "id": null,
+              "slot": 1,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 3,
+              "id": null,
+              "slot": 2,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 4,
+              "id": null,
+              "slot": 3,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 5,
+              "id": null,
+              "slot": 4,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            },
+            {
+              "rank": 6,
+              "id": null,
+              "slot": 5,
+              "played": 0,
+              "won": 0,
+              "drawn": 0,
+              "lost": 0,
+              "goalsFor": 0,
+              "goalsAgainst": 0,
+              "goalDiff": 0,
+              "points": 0
+            }
+          ]
+        },
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (B)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (D)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (B)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (A)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (C)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          },
+          "los": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (B)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (C)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (D)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (B)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (A)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (C)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále poražených",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    "drawnNotClosed": {
+      "input": {
+        "players": [
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": true
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": false
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": false
+          },
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": true
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p11",
+            "p01",
+            "p08",
+            "p04",
+            "p06",
+            "p24"
+          ],
+          "B": [
+            "p18",
+            "p09",
+            "p17",
+            "p23",
+            "p16",
+            "p03"
+          ],
+          "C": [
+            "p10",
+            "p15",
+            "p07",
+            "p20",
+            "p05",
+            "p22"
+          ],
+          "D": [
+            "p19",
+            "p02",
+            "p14",
+            "p12",
+            "p13",
+            "p21"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 4,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 2
+          },
+          "A2": {
+            "h": 3,
+            "a": 3
+          },
+          "A3": {
+            "h": 2,
+            "a": 0
+          },
+          "A4": {
+            "h": 4,
+            "a": 3
+          },
+          "A5": {
+            "h": 2,
+            "a": 1
+          },
+          "A6": {
+            "h": 3,
+            "a": 1
+          },
+          "A7": {
+            "h": 0,
+            "a": 0
+          },
+          "A8": {
+            "h": 0,
+            "a": 1
+          },
+          "A9": {
+            "h": 3,
+            "a": 3
+          },
+          "A10": {
+            "h": 1,
+            "a": 0
+          },
+          "A11": {
+            "h": 3,
+            "a": 3
+          },
+          "A12": {
+            "h": 3,
+            "a": 3
+          },
+          "A13": {
+            "h": 2,
+            "a": 2
+          },
+          "A14": {
+            "h": 4,
+            "a": 4
+          },
+          "B0": {
+            "h": 1,
+            "a": 0
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 2,
+            "a": 1
+          },
+          "B3": {
+            "h": 0,
+            "a": 1
+          },
+          "B4": {
+            "h": 1,
+            "a": 0
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 2,
+            "a": 1
+          },
+          "B8": {
+            "h": 3,
+            "a": 1
+          },
+          "B9": {
+            "h": 1,
+            "a": 1
+          },
+          "B10": {
+            "h": 0,
+            "a": 0
+          },
+          "B11": {
+            "h": 3,
+            "a": 1
+          },
+          "B12": {
+            "h": 2,
+            "a": 2
+          },
+          "B13": {
+            "h": 0,
+            "a": 2
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 2,
+            "a": 1
+          },
+          "C1": {
+            "h": 4,
+            "a": 4
+          },
+          "C2": {
+            "h": 1,
+            "a": 2
+          },
+          "C3": {
+            "h": 3,
+            "a": 2
+          },
+          "C4": {
+            "h": 3,
+            "a": 2
+          },
+          "C5": {
+            "h": 1,
+            "a": 2
+          },
+          "C6": {
+            "h": 3,
+            "a": 2
+          },
+          "C7": {
+            "h": 1,
+            "a": 1
+          },
+          "C8": {
+            "h": 4,
+            "a": 4
+          },
+          "C9": {
+            "h": 0,
+            "a": 3
+          },
+          "C10": {
+            "h": 3,
+            "a": 3
+          },
+          "C11": {
+            "h": 1,
+            "a": 1
+          },
+          "C12": {
+            "h": 3,
+            "a": 2
+          },
+          "C13": {
+            "h": 3,
+            "a": 0
+          },
+          "C14": {
+            "h": 0,
+            "a": 1
+          },
+          "D0": {
+            "h": 1,
+            "a": 3
+          },
+          "D1": {
+            "h": 0,
+            "a": 0
+          },
+          "D2": {
+            "h": 1,
+            "a": 0
+          },
+          "D3": {
+            "h": 0,
+            "a": 2
+          },
+          "D4": {
+            "h": 2,
+            "a": 0
+          },
+          "D5": {
+            "h": 0,
+            "a": 1
+          },
+          "D6": {
+            "h": 1,
+            "a": 2
+          },
+          "D7": {
+            "h": 0,
+            "a": 3
+          },
+          "D8": {
+            "h": 1,
+            "a": 2
+          },
+          "D9": {
+            "h": 2,
+            "a": 1
+          },
+          "D10": {
+            "h": 2,
+            "a": 2
+          },
+          "D11": {
+            "h": 0,
+            "a": 1
+          },
+          "D12": {
+            "h": 3,
+            "a": 3
+          },
+          "D13": {
+            "h": 0,
+            "a": 0
+          },
+          "D14": {
+            "h": 1,
+            "a": 0
+          }
+        },
+        "groupsClosed": false,
+        "bracketResults": {
+          "main": {},
+          "los": {}
+        }
+      },
+      "expected": {
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (B)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (D)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (B)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (A)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": null,
+                  "label": "1. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "2. místo (C)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          },
+          "los": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (B)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (C)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (D)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (B)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (A)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": null,
+                  "label": "3. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "4. místo (C)"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále poražených",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    "closedNoResults": {
+      "input": {
+        "players": [
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": true
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": false
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": false
+          },
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": true
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p11",
+            "p01",
+            "p08",
+            "p04",
+            "p06",
+            "p24"
+          ],
+          "B": [
+            "p18",
+            "p09",
+            "p17",
+            "p23",
+            "p16",
+            "p03"
+          ],
+          "C": [
+            "p10",
+            "p15",
+            "p07",
+            "p20",
+            "p05",
+            "p22"
+          ],
+          "D": [
+            "p19",
+            "p02",
+            "p14",
+            "p12",
+            "p13",
+            "p21"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 4,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 2
+          },
+          "A2": {
+            "h": 3,
+            "a": 3
+          },
+          "A3": {
+            "h": 2,
+            "a": 0
+          },
+          "A4": {
+            "h": 4,
+            "a": 3
+          },
+          "A5": {
+            "h": 2,
+            "a": 1
+          },
+          "A6": {
+            "h": 3,
+            "a": 1
+          },
+          "A7": {
+            "h": 0,
+            "a": 0
+          },
+          "A8": {
+            "h": 0,
+            "a": 1
+          },
+          "A9": {
+            "h": 3,
+            "a": 3
+          },
+          "A10": {
+            "h": 1,
+            "a": 0
+          },
+          "A11": {
+            "h": 3,
+            "a": 3
+          },
+          "A12": {
+            "h": 3,
+            "a": 3
+          },
+          "A13": {
+            "h": 2,
+            "a": 2
+          },
+          "A14": {
+            "h": 4,
+            "a": 4
+          },
+          "B0": {
+            "h": 1,
+            "a": 0
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 2,
+            "a": 1
+          },
+          "B3": {
+            "h": 0,
+            "a": 1
+          },
+          "B4": {
+            "h": 1,
+            "a": 0
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 2,
+            "a": 1
+          },
+          "B8": {
+            "h": 3,
+            "a": 1
+          },
+          "B9": {
+            "h": 1,
+            "a": 1
+          },
+          "B10": {
+            "h": 0,
+            "a": 0
+          },
+          "B11": {
+            "h": 3,
+            "a": 1
+          },
+          "B12": {
+            "h": 2,
+            "a": 2
+          },
+          "B13": {
+            "h": 0,
+            "a": 2
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 2,
+            "a": 1
+          },
+          "C1": {
+            "h": 4,
+            "a": 4
+          },
+          "C2": {
+            "h": 1,
+            "a": 2
+          },
+          "C3": {
+            "h": 3,
+            "a": 2
+          },
+          "C4": {
+            "h": 3,
+            "a": 2
+          },
+          "C5": {
+            "h": 1,
+            "a": 2
+          },
+          "C6": {
+            "h": 3,
+            "a": 2
+          },
+          "C7": {
+            "h": 1,
+            "a": 1
+          },
+          "C8": {
+            "h": 4,
+            "a": 4
+          },
+          "C9": {
+            "h": 0,
+            "a": 3
+          },
+          "C10": {
+            "h": 3,
+            "a": 3
+          },
+          "C11": {
+            "h": 1,
+            "a": 1
+          },
+          "C12": {
+            "h": 3,
+            "a": 2
+          },
+          "C13": {
+            "h": 3,
+            "a": 0
+          },
+          "C14": {
+            "h": 0,
+            "a": 1
+          },
+          "D0": {
+            "h": 1,
+            "a": 3
+          },
+          "D1": {
+            "h": 0,
+            "a": 0
+          },
+          "D2": {
+            "h": 1,
+            "a": 0
+          },
+          "D3": {
+            "h": 0,
+            "a": 2
+          },
+          "D4": {
+            "h": 2,
+            "a": 0
+          },
+          "D5": {
+            "h": 0,
+            "a": 1
+          },
+          "D6": {
+            "h": 1,
+            "a": 2
+          },
+          "D7": {
+            "h": 0,
+            "a": 3
+          },
+          "D8": {
+            "h": 1,
+            "a": 2
+          },
+          "D9": {
+            "h": 2,
+            "a": 1
+          },
+          "D10": {
+            "h": 2,
+            "a": 2
+          },
+          "D11": {
+            "h": 0,
+            "a": 1
+          },
+          "D12": {
+            "h": 3,
+            "a": 3
+          },
+          "D13": {
+            "h": 0,
+            "a": 0
+          },
+          "D14": {
+            "h": 1,
+            "a": 0
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {},
+          "los": {}
+        }
+      },
+      "expected": {
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p03",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p10",
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": "p16",
+                  "label": "1. místo (B)"
+                },
+                "away": {
+                  "id": "p01",
+                  "label": "2. místo (A)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": "p21",
+                  "label": "1. místo (D)"
+                },
+                "away": {
+                  "id": "p07",
+                  "label": "2. místo (C)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          },
+          "los": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p04",
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": "p18",
+                  "label": "4. místo (B)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p05",
+                  "label": "3. místo (C)"
+                },
+                "away": {
+                  "id": "p02",
+                  "label": "4. místo (D)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": "p17",
+                  "label": "3. místo (B)"
+                },
+                "away": {
+                  "id": "p24",
+                  "label": "4. místo (A)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": "p12",
+                  "label": "3. místo (D)"
+                },
+                "away": {
+                  "id": "p22",
+                  "label": "4. místo (C)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz ČF 3"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále poražených",
+                "home": {
+                  "id": null,
+                  "label": "Vítěz SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": null,
+                  "label": "Poražený SF 1"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    },
+    "closedHalfPlayed": {
+      "input": {
+        "players": [
+          {
+            "id": "p07",
+            "seed": false
+          },
+          {
+            "id": "p04",
+            "seed": false
+          },
+          {
+            "id": "p18",
+            "seed": true
+          },
+          {
+            "id": "p14",
+            "seed": false
+          },
+          {
+            "id": "p01",
+            "seed": false
+          },
+          {
+            "id": "p05",
+            "seed": false
+          },
+          {
+            "id": "p10",
+            "seed": true
+          },
+          {
+            "id": "p21",
+            "seed": false
+          },
+          {
+            "id": "p19",
+            "seed": true
+          },
+          {
+            "id": "p06",
+            "seed": false
+          },
+          {
+            "id": "p24",
+            "seed": false
+          },
+          {
+            "id": "p03",
+            "seed": false
+          },
+          {
+            "id": "p02",
+            "seed": false
+          },
+          {
+            "id": "p08",
+            "seed": false
+          },
+          {
+            "id": "p16",
+            "seed": false
+          },
+          {
+            "id": "p13",
+            "seed": false
+          },
+          {
+            "id": "p12",
+            "seed": false
+          },
+          {
+            "id": "p11",
+            "seed": true
+          },
+          {
+            "id": "p23",
+            "seed": false
+          },
+          {
+            "id": "p20",
+            "seed": false
+          },
+          {
+            "id": "p22",
+            "seed": false
+          },
+          {
+            "id": "p17",
+            "seed": false
+          },
+          {
+            "id": "p15",
+            "seed": false
+          },
+          {
+            "id": "p09",
+            "seed": false
+          }
+        ],
+        "groups": {
+          "A": [
+            "p11",
+            "p01",
+            "p08",
+            "p04",
+            "p06",
+            "p24"
+          ],
+          "B": [
+            "p18",
+            "p09",
+            "p17",
+            "p23",
+            "p16",
+            "p03"
+          ],
+          "C": [
+            "p10",
+            "p15",
+            "p07",
+            "p20",
+            "p05",
+            "p22"
+          ],
+          "D": [
+            "p19",
+            "p02",
+            "p14",
+            "p12",
+            "p13",
+            "p21"
+          ]
+        },
+        "groupResults": {
+          "A0": {
+            "h": 4,
+            "a": 2
+          },
+          "A1": {
+            "h": 4,
+            "a": 2
+          },
+          "A2": {
+            "h": 3,
+            "a": 3
+          },
+          "A3": {
+            "h": 2,
+            "a": 0
+          },
+          "A4": {
+            "h": 4,
+            "a": 3
+          },
+          "A5": {
+            "h": 2,
+            "a": 1
+          },
+          "A6": {
+            "h": 3,
+            "a": 1
+          },
+          "A7": {
+            "h": 0,
+            "a": 0
+          },
+          "A8": {
+            "h": 0,
+            "a": 1
+          },
+          "A9": {
+            "h": 3,
+            "a": 3
+          },
+          "A10": {
+            "h": 1,
+            "a": 0
+          },
+          "A11": {
+            "h": 3,
+            "a": 3
+          },
+          "A12": {
+            "h": 3,
+            "a": 3
+          },
+          "A13": {
+            "h": 2,
+            "a": 2
+          },
+          "A14": {
+            "h": 4,
+            "a": 4
+          },
+          "B0": {
+            "h": 1,
+            "a": 0
+          },
+          "B1": {
+            "h": 4,
+            "a": 4
+          },
+          "B2": {
+            "h": 2,
+            "a": 1
+          },
+          "B3": {
+            "h": 0,
+            "a": 1
+          },
+          "B4": {
+            "h": 1,
+            "a": 0
+          },
+          "B5": {
+            "h": 0,
+            "a": 1
+          },
+          "B6": {
+            "h": 1,
+            "a": 1
+          },
+          "B7": {
+            "h": 2,
+            "a": 1
+          },
+          "B8": {
+            "h": 3,
+            "a": 1
+          },
+          "B9": {
+            "h": 1,
+            "a": 1
+          },
+          "B10": {
+            "h": 0,
+            "a": 0
+          },
+          "B11": {
+            "h": 3,
+            "a": 1
+          },
+          "B12": {
+            "h": 2,
+            "a": 2
+          },
+          "B13": {
+            "h": 0,
+            "a": 2
+          },
+          "B14": {
+            "h": 3,
+            "a": 0
+          },
+          "C0": {
+            "h": 2,
+            "a": 1
+          },
+          "C1": {
+            "h": 4,
+            "a": 4
+          },
+          "C2": {
+            "h": 1,
+            "a": 2
+          },
+          "C3": {
+            "h": 3,
+            "a": 2
+          },
+          "C4": {
+            "h": 3,
+            "a": 2
+          },
+          "C5": {
+            "h": 1,
+            "a": 2
+          },
+          "C6": {
+            "h": 3,
+            "a": 2
+          },
+          "C7": {
+            "h": 1,
+            "a": 1
+          },
+          "C8": {
+            "h": 4,
+            "a": 4
+          },
+          "C9": {
+            "h": 0,
+            "a": 3
+          },
+          "C10": {
+            "h": 3,
+            "a": 3
+          },
+          "C11": {
+            "h": 1,
+            "a": 1
+          },
+          "C12": {
+            "h": 3,
+            "a": 2
+          },
+          "C13": {
+            "h": 3,
+            "a": 0
+          },
+          "C14": {
+            "h": 0,
+            "a": 1
+          },
+          "D0": {
+            "h": 1,
+            "a": 3
+          },
+          "D1": {
+            "h": 0,
+            "a": 0
+          },
+          "D2": {
+            "h": 1,
+            "a": 0
+          },
+          "D3": {
+            "h": 0,
+            "a": 2
+          },
+          "D4": {
+            "h": 2,
+            "a": 0
+          },
+          "D5": {
+            "h": 0,
+            "a": 1
+          },
+          "D6": {
+            "h": 1,
+            "a": 2
+          },
+          "D7": {
+            "h": 0,
+            "a": 3
+          },
+          "D8": {
+            "h": 1,
+            "a": 2
+          },
+          "D9": {
+            "h": 2,
+            "a": 1
+          },
+          "D10": {
+            "h": 2,
+            "a": 2
+          },
+          "D11": {
+            "h": 0,
+            "a": 1
+          },
+          "D12": {
+            "h": 3,
+            "a": 3
+          },
+          "D13": {
+            "h": 0,
+            "a": 0
+          },
+          "D14": {
+            "h": 1,
+            "a": 0
+          }
+        },
+        "groupsClosed": true,
+        "bracketResults": {
+          "main": {
+            "q1": {
+              "h": 2,
+              "a": 1,
+              "w": ""
+            },
+            "q2": {
+              "h": 1,
+              "a": 1,
+              "w": "a"
+            },
+            "q3": {
+              "h": 0,
+              "a": 3,
+              "w": ""
+            },
+            "s1": {
+              "h": 2,
+              "a": 2,
+              "w": "h"
+            }
+          },
+          "los": {
+            "q1": {
+              "h": 2,
+              "a": 1,
+              "w": ""
+            },
+            "q2": {
+              "h": 1,
+              "a": 1,
+              "w": "a"
+            },
+            "q3": {
+              "h": 0,
+              "a": 3,
+              "w": ""
+            },
+            "s1": {
+              "h": 2,
+              "a": 2,
+              "w": "h"
+            }
+          }
+        }
+      },
+      "expected": {
+        "brackets": {
+          "main": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p03",
+                  "label": "2. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 2,
+                  "a": 1,
+                  "w": ""
+                },
+                "winner": "p11",
+                "loser": "p03"
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p10",
+                  "label": "1. místo (C)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 1,
+                  "a": 1,
+                  "w": "a"
+                },
+                "winner": "p14",
+                "loser": "p10"
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": "p16",
+                  "label": "1. místo (B)"
+                },
+                "away": {
+                  "id": "p01",
+                  "label": "2. místo (A)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 0,
+                  "a": 3,
+                  "w": ""
+                },
+                "winner": "p01",
+                "loser": "p16"
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": "p21",
+                  "label": "1. místo (D)"
+                },
+                "away": {
+                  "id": "p07",
+                  "label": "2. místo (C)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 2,
+                  "a": 2,
+                  "w": "h"
+                },
+                "winner": "p11",
+                "loser": "p14"
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": "p01",
+                  "label": "2. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále",
+                "home": {
+                  "id": "p11",
+                  "label": "1. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": "p14",
+                  "label": "2. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          },
+          "los": {
+            "matches": {
+              "q1": {
+                "name": "Čtvrtfinále 1",
+                "home": {
+                  "id": "p04",
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": "p18",
+                  "label": "4. místo (B)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 2,
+                  "a": 1,
+                  "w": ""
+                },
+                "winner": "p04",
+                "loser": "p18"
+              },
+              "q2": {
+                "name": "Čtvrtfinále 2",
+                "home": {
+                  "id": "p05",
+                  "label": "3. místo (C)"
+                },
+                "away": {
+                  "id": "p02",
+                  "label": "4. místo (D)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 1,
+                  "a": 1,
+                  "w": "a"
+                },
+                "winner": "p02",
+                "loser": "p05"
+              },
+              "q3": {
+                "name": "Čtvrtfinále 3",
+                "home": {
+                  "id": "p17",
+                  "label": "3. místo (B)"
+                },
+                "away": {
+                  "id": "p24",
+                  "label": "4. místo (A)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 0,
+                  "a": 3,
+                  "w": ""
+                },
+                "winner": "p24",
+                "loser": "p17"
+              },
+              "q4": {
+                "name": "Čtvrtfinále 4",
+                "home": {
+                  "id": "p12",
+                  "label": "3. místo (D)"
+                },
+                "away": {
+                  "id": "p22",
+                  "label": "4. místo (C)"
+                },
+                "ready": true,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "s1": {
+                "name": "Semifinále 1",
+                "home": {
+                  "id": "p04",
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": "p02",
+                  "label": "4. místo (D)"
+                },
+                "ready": true,
+                "result": {
+                  "h": 2,
+                  "a": 2,
+                  "w": "h"
+                },
+                "winner": "p04",
+                "loser": "p02"
+              },
+              "s2": {
+                "name": "Semifinále 2",
+                "home": {
+                  "id": "p24",
+                  "label": "4. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz ČF 4"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "f": {
+                "name": "Finále poražených",
+                "home": {
+                  "id": "p04",
+                  "label": "3. místo (A)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Vítěz SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              },
+              "t": {
+                "name": "O 3. místo",
+                "home": {
+                  "id": "p02",
+                  "label": "4. místo (D)"
+                },
+                "away": {
+                  "id": null,
+                  "label": "Poražený SF 2"
+                },
+                "ready": false,
+                "result": null,
+                "winner": null,
+                "loser": null
+              }
+            },
+            "champion": null,
+            "thirdPlace": null
+          }
+        }
+      }
+    }
+  }
+}

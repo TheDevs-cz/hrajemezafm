@@ -1,0 +1,70 @@
+{#
+    KONCEPT / DRAFT: privacy notice for the registration, written without legal review.
+    Missing before publication: exact legal names, registered offices and IČO of both organisers, the contact
+    e-mail, the list of processors (hosting, e-mail delivery) and the retention period confirmed by the club's
+    accountant, whether any processor transfers data outside the EU (e.g. error tracking), and how the signed
+    parental consent is handed over. Do not publish as final until the organisers have reviewed it.
+
+    Variables: game 'fifa'|'nhl'
+#}
+{% extends 'public/_subpage_layout.html.twig' %}
+
+{% block title %}Ochrana osobních údajů · Stovky × Polárka eCup{% endblock %}
+
+{% block page_class %}privacy-page{% endblock %}
+
+{% block subpage %}
+    {{ include('public/_subpage_heading.html.twig', {title: 'Ochrana osobních údajů', subtitle: 'Jak zacházíme s údaji z přihlášky na turnaj', toggle: false}) }}
+    <div class="prose">
+        <p>Tady najdeš, jaké osobní údaje při registraci na turnaj Stovky × Polárka eCup sbíráme, proč je potřebujeme, jak dlouho je uchováváme a jaká máš práva. Řídíme se nařízením Evropského parlamentu a Rady (EU) 2016/679 (GDPR) a zákonem č. 110/2019 Sb., o zpracování osobních údajů.</p>
+
+        <h2>Kdo údaje zpracovává</h2>
+        <p>Turnaj společně pořádají fotbalový klub Fotbal FM (FK Frýdek-Místek) a hokejový klub HC Frýdek-Místek. Oba kluby jsou společnými správci osobních údajů. Přesné názvy, sídla a identifikační čísla obou správců doplníme.</p>
+        <p>Kontakt pro otázky k osobním údajům: kontaktní e-mail pořadatele bude doplněn.</p>
+
+        <h2>Jaké údaje zpracováváme</h2>
+        <ul>
+            <li>jméno a příjmení,</li>
+            <li>e-mail a telefon,</li>
+            <li>věk,</li>
+            <li>přezdívku (PSN) a zvolený tým,</li>
+            <li>souhlas se zpracováním osobních údajů a s focením a u hráčů do 18 let potvrzení souhlasu zákonného zástupce,</li>
+            <li>údaje o zaplacení startovného,</li>
+            <li>výsledky tvých zápasů,</li>
+            <li>fotografie a videozáznamy pořízené na akci.</li>
+        </ul>
+
+        <h2>Proč údaje potřebujeme</h2>
+        <ul>
+            <li><strong>Registrace a organizace turnaje</strong>: evidence přihlášek, rezervace týmu, losování skupin, rozpis zápasů a komunikace s tebou (např. pokyny k zaplacení startovného). Právním základem je plnění smlouvy, kterou uzavíráš odesláním přihlášky (čl. 6 odst. 1 písm. b) GDPR).</li>
+            <li><strong>Zveřejnění na webu turnaje</strong>: na webu zobrazujeme jen přezdívku, zvolený tým, případný popisek (např. „A-tým Valcířů“) a výsledky. Jméno, e-mail, telefon ani věk nezveřejňujeme. Zveřejnění tabulek a pavouků je součástí turnaje.</li>
+            <li><strong>Účetnictví</strong>: doklady o zaplacení startovného uchováváme, protože nám to ukládají účetní a daňové předpisy (čl. 6 odst. 1 písm. c) GDPR).</li>
+            <li><strong>Fotografie a video z akce</strong>: na turnaji fotíme a natáčíme. Záběry můžeme použít na webu a sociálních sítích pořadatelů a k propagaci dalších ročníků. Právním základem je tvůj souhlas (čl. 6 odst. 1 písm. a) GDPR), který můžeš kdykoli odvolat.</li>
+        </ul>
+
+        <h2>Hráči mladší 18 let</h2>
+        <p>Hráč mladší 18 let se může přihlásit jen se souhlasem rodiče nebo jiného zákonného zástupce. Vzor souhlasu najdeš na stránce <a href="{{ path('parental_consent', {hra: game}) }}">souhlas zákonného zástupce</a>. Jak souhlas odevzdat, upřesní pořadatel.</p>
+
+        <h2>Jak dlouho údaje uchováváme</h2>
+        <p>Osobní údaje z přihlášky uchováváme do konce daného ročníku turnaje, tedy do vyhlášení výsledků a vyřízení případných reklamací. Potom jméno, e-mail, telefon a věk smažeme. Přezdívka, tým a výsledky zůstávají v historii turnaje. Doklady o platbách uchováváme po dobu, kterou stanoví účetní a daňové předpisy. Fotografie a videa uchováváme, dokud je používáme k propagaci turnaje, nejdéle však do odvolání souhlasu.</p>
+
+        <h2>Kdo k údajům má přístup</h2>
+        <p>K údajům mají přístup jen pověření organizátoři turnaje. Údaje dále zpracovávají poskytovatelé, kteří pro nás zajišťují provoz webu, odesílání e-mailů a sledování technických chyb webu, a to jen v rozsahu nutném pro tyto služby. Seznam těchto zpracovatelů doplníme. Údaje nepoužíváme k automatizovanému rozhodování ani k profilování.</p>
+
+        <h2>Cookies</h2>
+        <p>Web používá jen technicky nezbytné cookies, například pro bezpečné odeslání přihlášky. Analytické ani reklamní cookies nepoužíváme.</p>
+
+        <h2>Tvoje práva</h2>
+        <ul>
+            <li>požadovat přístup ke svým údajům a jejich kopii,</li>
+            <li>požadovat opravu nepřesných údajů,</li>
+            <li>požadovat výmaz údajů, pokud už nejsou potřeba nebo pokud odvoláš souhlas,</li>
+            <li>požadovat omezení zpracování,</li>
+            <li>vznést námitku proti zpracování,</li>
+            <li>požadovat přenesení údajů k jinému správci,</li>
+            <li>kdykoli odvolat souhlas, aniž by tím bylo dotčeno zpracování před jeho odvoláním,</li>
+            <li>podat stížnost u Úřadu pro ochranu osobních údajů (<a href="https://uoou.gov.cz" rel="noopener">uoou.gov.cz</a>).</li>
+        </ul>
+        <p>Svá práva můžeš uplatnit na kontaktním e-mailu pořadatele. Na žádost odpovíme nejpozději do jednoho měsíce.</p>
+    </div>
+{% endblock %}

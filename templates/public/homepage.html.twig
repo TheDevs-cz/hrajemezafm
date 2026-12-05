@@ -1,10 +1,41 @@
+{#
+    Landing page.
+
+    Variables:
+      game                  'fifa'|'nhl'
+      teams                 see public/homepage/_teams.html.twig
+      groups                see public/homepage/_groups.html.twig
+      brackets              see public/homepage/_bracket.html.twig
+      partners              see _partials/_partners.html.twig
+      registration          see public/homepage/_registration.html.twig (+ registration_error, registration_success,
+                            registration_values)
+      refresh_url           URL the auto-refreshed frames reload from (fragment routes later, now the page itself)
+#}
 {% extends 'base.html.twig' %}
 
 {% block title %}Stovky × Polárka eCup{% endblock %}
 
-{% block body %}
-    <main>
-        <h1>Stovky × Polárka eCup</h1>
-        <p>Web turnaje se připravuje.</p>
-    </main>
+{% block meta %}
+    <meta name="description" content="Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5. Zimní edice, sobota 16. 1. 2027. 24 míst v každé soutěži, přihlášky online.">
+{% endblock %}
+
+{% block body_attributes %}data-controller="auto-refresh"{% endblock %}
+
+{% block header %}
+    {{ include('public/homepage/_hero.html.twig') }}
+{% endblock %}
+
+{% block main %}
+    <h1 class="visually-hidden">Stovky × Polárka eCup</h1>
+    {{ include('public/homepage/_how.html.twig') }}
+    {{ include('public/homepage/_teams.html.twig') }}
+    {{ include('public/homepage/_groups.html.twig') }}
+    {{ include('public/homepage/_bracket.html.twig') }}
+    {{ include('public/homepage/_program.html.twig') }}
+    {{ include('public/homepage/_registration.html.twig') }}
+    {{ include('_partials/_partners.html.twig') }}
+{% endblock %}
+
+{% block footer %}
+    {{ include('_partials/_footer.html.twig') }}
 {% endblock %}

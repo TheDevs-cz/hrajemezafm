@@ -1,0 +1,25 @@
+{# Prizes page („O co se hraje“). Variables: game 'fifa'|'nhl' (theme only, content is the same). #}
+{% extends 'public/_subpage_layout.html.twig' %}
+
+{% block title %}O co se hraje · Stovky × Polárka eCup{% endblock %}
+
+{% block page_class %}prizes-page{% endblock %}
+
+{% block subpage %}
+    {{ include('public/_subpage_heading.html.twig', {title: 'O co se hraje', subtitle: 'Ceny pro obě soutěže doplníme'}) }}
+    <ul class="prizes" role="list">
+        {%- for prize in [
+            {big: '1.', mod: 'hi', label: 'Vítěz'},
+            {big: '2.–3.', mod: 'white', label: 'Medailová místa'},
+            {big: '48', mod: 'white', label: 'Každý hráč'},
+            {big: 'VS', mod: 'vs', label: 'Exhibice'},
+        ] %}
+            <li class="prize">
+                <div class="prize__big prize__big--{{ prize.mod }}" aria-hidden="true">{{ prize.big }}</div>
+                <h2 class="prize__label"><span class="visually-hidden">{{ prize.big }} </span>{{ prize.label }}</h2>
+                <p class="prize__text">[Doplnit cenu]</p>
+            </li>
+        {%- endfor %}
+    </ul>
+    {{ include('components/_cta.html.twig', {href: path('homepage', {hra: game}) ~ '#prihlaska', label: 'Registrovat', arrow: '→', class: 'cta--after-prizes'}) }}
+{% endblock %}

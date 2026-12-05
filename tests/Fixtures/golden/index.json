@@ -1,0 +1,408 @@
+{
+  "scenarios": [
+    {
+      "file": "scenario-01.json",
+      "id": "scenario-01",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-02.json",
+      "id": "scenario-02",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-03.json",
+      "id": "scenario-03",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-04.json",
+      "id": "scenario-04",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-05.json",
+      "id": "scenario-05",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-06.json",
+      "id": "scenario-06",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-07.json",
+      "id": "scenario-07",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-08.json",
+      "id": "scenario-08",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-09.json",
+      "id": "scenario-09",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-10.json",
+      "id": "scenario-10",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-11.json",
+      "id": "scenario-11",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-12.json",
+      "id": "scenario-12",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-13.json",
+      "id": "scenario-13",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-14.json",
+      "id": "scenario-14",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full"
+      ]
+    },
+    {
+      "file": "scenario-15.json",
+      "id": "scenario-15",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-16.json",
+      "id": "scenario-16",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-17.json",
+      "id": "scenario-17",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-18.json",
+      "id": "scenario-18",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-19.json",
+      "id": "scenario-19",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-20.json",
+      "id": "scenario-20",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-21.json",
+      "id": "scenario-21",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-22.json",
+      "id": "scenario-22",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-23.json",
+      "id": "scenario-23",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-24.json",
+      "id": "scenario-24",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-25.json",
+      "id": "scenario-25",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-26.json",
+      "id": "scenario-26",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-27.json",
+      "id": "scenario-27",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-28.json",
+      "id": "scenario-28",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-29.json",
+      "id": "scenario-29",
+      "tags": [
+        "groups-complete",
+        "groups-open",
+        "bracket-notClosed",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-30.json",
+      "id": "scenario-30",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-closedEmpty",
+        "crafted-ties",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-31.json",
+      "id": "scenario-31",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-qfOnly"
+      ]
+    },
+    {
+      "file": "scenario-32.json",
+      "id": "scenario-32",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-qfAndS1",
+        "crafted-ties"
+      ]
+    },
+    {
+      "file": "scenario-33.json",
+      "id": "scenario-33",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "draw-heavy"
+      ]
+    },
+    {
+      "file": "scenario-34.json",
+      "id": "scenario-34",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "draw-heavy"
+      ]
+    },
+    {
+      "file": "scenario-35.json",
+      "id": "scenario-35",
+      "tags": [
+        "groups-complete",
+        "groups-closed",
+        "bracket-full",
+        "draw-heavy"
+      ]
+    },
+    {
+      "file": "scenario-36.json",
+      "id": "scenario-36",
+      "tags": [
+        "groups-partial",
+        "groups-open",
+        "bracket-notClosed",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-37.json",
+      "id": "scenario-37",
+      "tags": [
+        "groups-partial",
+        "groups-open",
+        "bracket-notClosed",
+        "slot-tie-3plus"
+      ]
+    },
+    {
+      "file": "scenario-38.json",
+      "id": "scenario-38",
+      "tags": [
+        "groups-partial",
+        "groups-open",
+        "bracket-notClosed"
+      ]
+    },
+    {
+      "file": "scenario-39.json",
+      "id": "scenario-39",
+      "tags": [
+        "groups-partial",
+        "groups-open",
+        "bracket-notClosed"
+      ]
+    },
+    {
+      "file": "scenario-40.json",
+      "id": "scenario-40",
+      "tags": [
+        "groups-partial",
+        "groups-open",
+        "bracket-notClosed"
+      ]
+    }
+  ],
+  "extra": [
+    "downstream-clearing.json",
+    "bracket-placeholders.json",
+    "bracket-quirks.json",
+    "draw-invariants.json"
+  ]
+}

@@ -1,0 +1,68 @@
+{#
+    Group page (/skupina/{letter}).
+
+    game:   'fifa'|'nhl'
+    group: {
+        letter:  'A'|'B'|'C'|'D'
+        drawn:   bool                         groups are drawn (changes the schedule note)
+        rows:    list<row>                    see components/_group_table.html.twig
+        matches: list<{
+            number: int 1..15, round: int 1..5,
+            home: {label: string}, away: {label: string}   nickname, or „Hráč A3“ before the draw
+            result: ?{home: int, away: int}
+        }>
+    }
+    refresh_url: URL the frame reloads from
+#}
+{% extends 'public/_subpage_layout.html.twig' %}
+
+{% set back_anchor = 'skupiny' %}
+
+{% block title %}Skupina {{ group.letter }} – rozlosování · Stovky × Polárka eCup{% endblock %}
+
+{% block body_attributes %}data-controller="auto-refresh"{% endblock %}
+
+{% block page_class %}group-page{% endblock %}
+
+{% block subpage %}
+    {%- set fifa = game != 'nhl' -%}
+    {%- set station_index = {A: 1, B: 2, C: 3, D: 4}[group.letter] -%}
+    {%- set tabs -%}
+        <nav class="group-tabs" aria-label="Skupina">
+            {%- for letter in ['A', 'B', 'C', 'D'] %}
+                <a class="group-tabs__item" href="{{ path('group_detail', {letter: letter|lower, hra: game}) }}"{% if letter == group.letter %} aria-current="page"{% endif %}>{{ letter }}</a>
+            {%- endfor %}
+        </nav>
+    {%- endset -%}
+    {{ include('public/_subpage_heading.html.twig', {title: 'Skupina ' ~ group.letter, subtitle: (fifa ? 'FIFA Cup (FC)' : 'NHL Cup') ~ ' · rozlosování a program zápasů', extra: tabs}) }}
+
+    <turbo-frame id="group-detail" class="frame" target="_top" refresh="morph" data-auto-refresh-target="frame" data-refresh-src="{{ refresh_url }}">
+        <h2 class="subpage__h2">Tabulka</h2>
+        <div class="table-scroll">
+            {{ include('components/_group_table.html.twig', {rows: group.rows, variant: 'detail', caption: 'Tabulka skupiny ' ~ group.letter}) }}
+        </div>
+        <p class="subpage__note">První dva postupují do hlavního pavouka, třetí a čtvrtý do pavouka poražených. Rozhodují body (3 za výhru, 1 za remízu), pak rozdíl skóre a vzájemný zápas.</p>
+
+        <h2 class="subpage__h2 subpage__h2--schedule">Program zápasů</h2>
+        <p class="subpage__note subpage__note--schedule">{{ fifa ? 'Stanice FIFA' : 'Stanice NHL' }} {{ station_index }} · 15 zápasů po {{ fifa ? 15 : 20 }} minutách · {{ group.drawn ? 'každý s každým · výsledky se doplňují průběžně' : 'každý s každým · jména doplníme po losování' }}</p>
+        <div class="rounds">
+            {%- for round in 1..5 %}
+                <section class="round" aria-labelledby="kolo-{{ round }}">
+                    <h3 class="round__name" id="kolo-{{ round }}">{{ round }}. kolo</h3>
+                    <ul class="round__list" role="list">
+                        {%- for match in group.matches|filter(m => m.round == round) %}
+                            <li class="mg">
+                                <span class="mg__no">Zápas {{ match.number }}</span>
+                                <span class="mg__home">{{ match.home.label }}</span>
+                                <span class="mg__score{{ match.result ? '' : ' mg__score--empty' }}">
+                                    {%- if match.result %}{{ match.result.home }} : {{ match.result.away }}{% else %}<span class="visually-hidden">zatím bez výsledku</span><span aria-hidden="true">– : –</span>{% endif -%}
+                                </span>
+                                <span class="mg__away">{{ match.away.label }}</span>
+                            </li>
+                        {%- endfor %}
+                    </ul>
+                </section>
+            {%- endfor %}
+        </div>
+    </turbo-frame>
+{% endblock %}

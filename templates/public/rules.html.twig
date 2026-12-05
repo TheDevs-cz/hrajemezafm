@@ -1,0 +1,35 @@
+{# Rules page. Variables: game 'fifa'|'nhl' #}
+{% extends 'public/_subpage_layout.html.twig' %}
+
+{% block title %}Pravidla turnaje · Stovky × Polárka eCup{% endblock %}
+
+{% block page_class %}rules-page{% endblock %}
+
+{% block subpage %}
+    {%- set fifa = game != 'nhl' -%}
+    {{ include('public/_subpage_heading.html.twig', {title: 'Pravidla', subtitle: (fifa ? 'FIFA Cup (FC)' : 'NHL Cup') ~ ' · zimní edice 2027'}) }}
+    <ol class="rules" role="list">
+        {%- for rule in [
+            ['Formát', 'Čtyři skupiny po šesti hráčích, každý s každým. První dva postupují do hlavního pavouka, třetí a čtvrtý do pavouka poražených, pátý a šestý končí. V pavoucích se hraje na jeden zápas.'],
+            ['Jen jedna hra', 'Přihlásit se můžeš pouze do jedné soutěže: buď do FIFA Cupu (FC), nebo do NHL Cupu. Obě běží současně.'],
+            ['Body a pořadí', '3 body za výhru, 1 za remízu. Při rovnosti rozhoduje rozdíl skóre, pak vzájemný zápas, pak víc vstřelených gólů.'],
+            ['Nastavení zápasu', fifa ? 'Rychlý zápas (Kick-off), poločas 6 minut, aktuální soupisky, bez Ultimate Team. Ostatní nastavení výchozí.' : 'Rychlý zápas (Play Now), třetiny 4 minuty, aktuální soupisky. Ostatní nastavení výchozí.'],
+            ['Remíza v play-off', fifa ? 'Prodloužení a při dalším nerozhodném stavu penalty.' : 'Prodloužení a při dalším nerozhodném stavu samostatné nájezdy.'],
+            [fifa ? 'Klub' : 'Tým', (fifa ? 'Klub' : 'Tým') ~ ' si vybíráš při registraci a během turnaje ho neměníš. Každý může hrát jen jeden hráč.'],
+            ['Ovladač', 'Herní stanice mají ovladače připravené. Můžeš si přinést i vlastní DualSense pro PS5.'],
+            ['Dochvilnost', 'Kdo nenastoupí do 10 minut od plánovaného začátku zápasu, prohrává kontumačně 0:3.'],
+            ['Technické potíže', 'Pauza je povolená jen při odpojení ovladače nebo jiné technické chybě. O dohrání nebo opakování zápasu rozhodne rozhodčí.'],
+            ['Fair play', 'Respekt k soupeři i pořadatelům. Urážky a nesportovní chování můžou vést k vyloučení z turnaje.'],
+            ['Rozhodčí', 'Sporné situace řeší hlavní rozhodčí turnaje. Jeho rozhodnutí je konečné.'],
+        ] %}
+            <li class="rule">
+                <span class="rule__n" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+                <div>
+                    <h2 class="rule__title">{{ rule[0] }}</h2>
+                    <p class="rule__text">{{ rule[1] }}</p>
+                </div>
+            </li>
+        {%- endfor %}
+    </ol>
+    {{ include('components/_cta.html.twig', {href: path('homepage', {hra: game}) ~ '#prihlaska', label: 'Registrovat', arrow: '→', class: 'cta--after-rules'}) }}
+{% endblock %}

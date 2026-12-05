@@ -1,0 +1,61 @@
+{#
+    One bracket (8 players): quarter-finals, semi-finals, final + 3rd place.
+
+    bracket: {matches: {q1|q2|q3|q4|s1|s2|f|t: {
+        key:    string
+        home:   {label: string}   nickname when known, else the placeholder („1. místo (A)“, „Vítěz ČF 1“, „Poražený SF 2“)
+        away:   {label: string}
+        result: ?{home: int, away: int, tieWinner: 'home'|'away'|null}   tieWinner only for a drawn score (OT / penalties)
+    }}}
+    type:  'main' | 'losers'
+
+    Score: „–“ without a result, otherwise the number, plus „ P“ for the side that won a draw on OT/penalties.
+    Desktop: 3 columns with connectors. ≤640px: the columns become slides moved by `--ri` (bracket-slider controller,
+    set on a wrapper outside the auto-refreshed frame).
+#}
+{%- macro side(match, side) -%}
+    {%- set result = match.result -%}
+    <div class="match__line">
+        <span class="match__dot" aria-hidden="true"></span>
+        <span class="match__name">{{ attribute(match, side).label }}</span>
+        <span class="match__score">
+            {%- if result is null -%}
+                <span aria-label="bez výsledku">–</span>
+            {%- else -%}
+                {{ attribute(result, side) }}{% if result.home == result.away and result.tieWinner|default(null) == side %} P{% endif %}
+            {%- endif -%}
+        </span>
+    </div>
+{%- endmacro -%}
+{%- macro match(m) -%}
+    <div class="match">{{ _self.side(m, 'home') }}{{ _self.side(m, 'away') }}</div>
+{%- endmacro -%}
+{%- set m = bracket.matches -%}
+<div class="bk" data-bracket-type="{{ type }}">
+    <div class="bk__col" data-bracket-slider-target="column">
+        <h3 class="bk__label">Čtvrtfinále</h3>
+        <div class="bk__pairs">
+            <div class="bk__pair">{{ _self.match(m.q1) }}{{ _self.match(m.q2) }}<div class="bk__cn" aria-hidden="true"></div></div>
+            <div class="bk__pair">{{ _self.match(m.q3) }}{{ _self.match(m.q4) }}<div class="bk__cn" aria-hidden="true"></div></div>
+        </div>
+    </div>
+    <div class="bk__col" data-bracket-slider-target="column">
+        <h3 class="bk__label">Semifinále</h3>
+        <div class="bk__pairs">
+            <div class="bk__pair">{{ _self.match(m.s1) }}{{ _self.match(m.s2) }}<div class="bk__cn" aria-hidden="true"></div></div>
+        </div>
+    </div>
+    <div class="bk__col" data-bracket-slider-target="column">
+        <h3 class="bk__label">Finále</h3>
+        <div class="bk__finals">
+            <div>
+                <h4 class="bk__final-label{{ type == 'losers' ? ' bk__final-label--losers' }}">{{ type == 'losers' ? 'Finále poražených' : 'Finále' }}</h4>
+                {{ _self.match(m.f) }}
+            </div>
+            <div>
+                <h4 class="bk__final-label bk__final-label--third">O 3. místo</h4>
+                {{ _self.match(m.t) }}
+            </div>
+        </div>
+    </div>
+</div>

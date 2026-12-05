@@ -1,0 +1,20 @@
+{# DRAFT: the club will supply the final text. #}
+{% extends 'emails/_layout.html.twig' %}
+
+{% block title %}Startovné zaplaceno{% endblock %}
+
+{% block body %}
+    <p style="margin:0 0 16px; font-size:20px; font-weight:800;">Hotovo, {{ nickname }}!</p>
+    <p style="margin:0 0 16px;">
+        startovné {{ entryFeeCzk }} Kč nám dorazilo. Tým <strong>{{ teamName }}</strong> je oficiálně tvůj
+        a v soutěži {{ game }} máš jisté místo.
+    </p>
+    <p style="margin:0 0 16px;">
+        Turnaj: {{ editionName }}, {{ eventDate }}{% if venue %}, {{ venue }}{% endif %}.
+        Prezence začíná v 9:00, rozlosování skupin uvidíš na webu.
+    </p>
+    {% if minor %}
+        <p style="margin:0 0 16px;">Nezapomeň podepsaný souhlas rodiče, bez něj tě nemůžeme pustit ke hře.</p>
+    {% endif %}
+    <p style="margin:0;">Těšíme se na tebe!<br>Pořadatelé eCupu</p>
+{% endblock %}

@@ -1,0 +1,34 @@
+{# Shared frame of all e-mails. Inline styles only: e-mail clients ignore <style> blocks and external CSS. #}
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Stovky × Polárka eCup{% endblock %}</title>
+</head>
+<body style="margin:0; padding:0; background:#f2f4f7; font-family:Montserrat, Arial, sans-serif; color:#14213d;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2f4f7;">
+    <tr>
+        <td align="center" style="padding:24px 12px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px; background:#ffffff;">
+                <tr>
+                    <td style="background:#061430; color:#ffffff; padding:20px 28px; font-size:18px; font-weight:800; letter-spacing:.04em;">
+                        Stovky <span style="color:#29b2ec;">×</span> Polárka <span style="color:#29b2ec;">eCup</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:28px; font-size:15px; line-height:1.6;">
+                        {% block body %}{% endblock %}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding:16px 28px; font-size:12px; color:#5b6b82; border-top:1px solid #e3e7ee;">
+                        Fotbal FM × HC Frýdek-Místek
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

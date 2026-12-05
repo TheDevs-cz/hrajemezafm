@@ -1,0 +1,20 @@
+{# „Jak se zapojit“ (#hry). Static. #}
+<section id="hry" class="section container section--how" aria-labelledby="hry-nadpis">
+    <h2 id="hry-nadpis" class="section__title">Jak se zapojit</h2>
+    <p class="section__lead">Zimní edice · sobota 16. 1. 2027 · tři kroky a hraješ</p>
+    <ol class="steps" role="list">
+        {%- for step in [
+            {n: '01', title: 'Vyplň registrační formulář', text: 'Jméno, kontakt a přezdívku na PSN. Hráči do 18 let se souhlasem rodiče.'},
+            {n: '02', title: 'Vyber si hru', text: 'FIFA Cup (FC), nebo NHL Cup. Obě soutěže běží současně, každý hraje jednu.'},
+            {n: '03', title: 'Vyber si tým', text: 'Kluby 4–5★ ve FIFA, všech 32 týmů v NHL. Každý tým může mít jen jeden hráč, tak neváhej.'},
+        ] %}
+            <li class="step">
+                <div class="step__wm" aria-hidden="true">{{ step.n }}</div>
+                <div class="step__n" aria-hidden="true">{{ step.n }}</div>
+                <h3 class="step__title">{{ step.title }}</h3>
+                <p class="step__text">{{ step.text }}</p>
+            </li>
+        {%- endfor %}
+    </ol>
+    {{ include('components/_cta.html.twig', {href: '#prihlaska', label: 'Registrovat', arrow: '↓', class: 'section--how__cta'}) }}
+</section>

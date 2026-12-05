@@ -1,0 +1,16 @@
+{#
+    Landing-page footer: navigation + organisers + privacy link.
+    game: 'fifa'|'nhl'
+#}
+{%- set q = {hra: game} -%}
+<footer class="site-footer">
+    <div class="container-inner">
+        <nav class="nav site-footer__nav" aria-label="Patička">
+            <a href="#hry" class="hi">Hry</a><a href="#kluby">Kluby a týmy</a><a href="#skupiny">Skupiny</a><a href="#pavouk">Pavouk</a><a href="#program">Program</a><a href="{{ path('prizes', q) }}">O co se hraje</a><a href="{{ path('rules', q) }}">Pravidla</a><a href="#prihlaska">Přihláška</a>
+        </nav>
+        <div class="site-footer__bottom">
+            <span class="site-footer__org">Fotbal FM × HC Frýdek-Místek</span>
+            <span><a href="{{ path('privacy', q) }}">Ochrana osobních údajů</a> · 2027</span>
+        </div>
+    </div>
+</footer>
