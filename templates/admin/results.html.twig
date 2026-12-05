@@ -102,7 +102,9 @@
             {% else %}
                 <div class="a-row">
                     <span class="a-ok a-strong">✓ Skupiny jsou uzavřené, hráči jsou nasazení v pavoucích.</span>
-                    {{ ui.post_button(path('admin_groups_reopen', {hra: game}), 'Znovu otevřít skupiny') }}
+                    {% if is_admin %}
+                        {{ ui.post_button(path('admin_groups_reopen', {hra: game}), 'Znovu otevřít skupiny') }}
+                    {% endif %}
                 </div>
             {% endif %}
         </div>

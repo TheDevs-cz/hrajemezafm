@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Functional\Admin;
 
 use Symfony\Component\DomCrawler\Field\FileFormField;
+use App\Command\AnonymizeEdition\AnonymizeEditionCommand;
 use App\Command\RegisterPlayer\RegisterPlayerCommand;
 use App\Command\RegisterPlayer\RegistrationResult;
 use App\Entity\PlayerStatus;
@@ -187,6 +188,46 @@ final class PlayersTest extends AdminWebTestCase
         self::assertResponseStatusCodeSame(404);
         $this->client->request('GET', '/admin/hraci/'.$id.'/upravit?hra=nhl');
         self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testAnonymisedCustomTeamPlayerStaysUsable(): void
+    {
+        $this->signIn();
+        $result = $this->dispatch(new RegisterPlayerCommand(
+            game: Game::Fifa,
+            firstName: 'Tomáš',
+            lastName: 'Novák',
+            email: 'tomas.novak@example.test',
+            phone: null,
+            age: 19,
+            nickname: 'Lipina_07',
+            teamCode: null,
+            customTeam: true,
+            customTeamName: 'Novákovi FC',
+            parentalConsent: false,
+            gdprConsent: true,
+        ));
+        self::assertInstanceOf(RegistrationResult::class, $result);
+        $id = $result->playerId;
+        $this->dispatch(new AnonymizeEditionCommand('zimni-edice-2027'));
+
+        foreach (['/', '/admin', '/admin/export/hraci.csv'] as $url) {
+            $this->client->request('GET', $url);
+            self::assertResponseIsSuccessful($url);
+            self::assertStringNotContainsString('Novák', (string) $this->client->getResponse()->getContent(), $url);
+        }
+        $crawler = $this->get('/admin/hraci/'.$id.'/upravit');
+        self::assertSelectorNotExists('#upravit input[name="email"]');
+        self::assertSelectorTextContains('#upravit .a-note', 'Osobní údaje jsou smazané');
+
+        // The custom team name was wiped too: the organiser types a new one or picks a catalog team.
+        $crawler = $this->press($crawler, 'Uložit změny', ['prezdivka' => 'Lipina']);
+        $this->assertFlash('Napiš název vlastního týmu.', 'error');
+        $this->press($crawler, 'Uložit změny', ['prezdivka' => 'Lipina', 'popisek' => 'Vítěz 2027', 'tym' => 'ARS']);
+        $this->assertFlash('Změny u hráče Lipina jsou uložené.');
+
+        $row = $this->dashboard()->player(Game::Fifa, $id);
+        self::assertSame(['Lipina', 'Vítěz 2027', 'ARS', null, true], [$row->nickname, $row->note, $row->teamCode, $row->email, $row->anonymized]);
     }
 
     public function testCsvExports(): void

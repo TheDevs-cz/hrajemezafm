@@ -94,6 +94,14 @@ jobs:
         run: curl -fsS http://localhost:8080/-/health-check/liveness
       - name: Homepage
         run: curl -fsS -o /dev/null -w '%{http_code}\n' http://localhost:8080/
+      - name: Security headers (.docker/Caddyfile)
+        run: |
+          curl -fsS -o /dev/null -D - http://localhost:8080/ | tee page.txt
+          grep -qi '^x-content-type-options: nosniff' page.txt
+          if grep -qi '^content-security-policy:' page.txt; then echo 'Pages must not be sandboxed.'; exit 1; fi
+          curl -sS -o /dev/null -D - http://localhost:8080/uploads/teams/missing.svg | tee upload.txt
+          grep -qi "^content-security-policy: sandbox; default-src 'none'" upload.txt
+          grep -qi '^x-content-type-options: nosniff' upload.txt
       - name: Logs on failure
         if: failure()
         run: docker compose -f compose.ci.yaml logs --no-color | tail -200

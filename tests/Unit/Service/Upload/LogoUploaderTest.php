@@ -131,6 +131,27 @@ final class LogoUploaderTest extends TestCase
         $this->uploader->store(new \SplFileInfo($source), UploadTarget::Partners);
     }
 
+    public function testRasterOverTheSideLimitIsRejectedBeforeDecoding(): void
+    {
+        $source = $this->workDir.'/in/wide.png';
+        imagepng(imagecreatetruecolor(LogoUploader::MAX_SOURCE_SIDE + 1, 1), $source);
+
+        $this->expectExceptionObject(InvalidLogo::tooManyPixels());
+        $this->expectExceptionMessage('Logo je moc velké, může mít nejvýš 4000 × 4000 px.');
+
+        $this->uploader->store(new \SplFileInfo($source), UploadTarget::Teams);
+    }
+
+    public function testRasterAtTheSideLimitIsAccepted(): void
+    {
+        $source = $this->workDir.'/in/tall.png';
+        imagepng(imagecreatetruecolor(1, LogoUploader::MAX_SOURCE_SIDE), $source);
+
+        $path = $this->uploader->store(new \SplFileInfo($source), UploadTarget::Teams);
+
+        self::assertSame(LogoUploader::MAX_DIMENSION, imagesy($this->storedImage($path)));
+    }
+
     public function testMissingFileIsRejected(): void
     {
         $this->expectExceptionObject(InvalidLogo::unreadable());

@@ -14,7 +14,8 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * A registration in one competition. The player plays either a catalog team or a custom team (name + optional logo).
- * Name, e-mail, phone and age are personal data: only the admin sees them, AnonymizeEdition wipes them.
+ * Name, e-mail, phone and age are personal data: only the admin sees them. AnonymizeEdition wipes them, together
+ * with the note and the custom team.
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'player')]
@@ -184,10 +185,16 @@ class Player implements EntityWithEvents
         $this->status = PlayerStatus::Paid;
         $this->paidAt = $now;
 
+        // SendPaymentConfirmationEmail sets paymentConfirmationSentAt once the e-mail is queued, so a failed attempt
+        // is repeated the next time the player is marked paid.
         if ($notifyPlayer && null === $this->paymentConfirmationSentAt) {
-            $this->paymentConfirmationSentAt = $now;
             $this->recordThat(new PlayerPaymentConfirmed($this->id));
         }
+    }
+
+    public function markPaymentConfirmationSent(\DateTimeImmutable $now): void
+    {
+        $this->paymentConfirmationSentAt = $now;
     }
 
     public function cancelPayment(): void
@@ -217,14 +224,22 @@ class Player implements EntityWithEvents
         ?int $age,
         bool $parentalConsent,
     ): void {
-        $this->nickname = $nickname;
-        $this->note = $note;
+        $this->changePublicProfile($nickname, $note);
         $this->firstName = $firstName;
         $this->lastName = $lastName;
         $this->changeEmail($email);
         $this->phone = $phone;
         $this->age = $age;
         $this->parentalConsent = $parentalConsent;
+    }
+
+    /**
+     * The fields shown on public pages. The only profile change allowed after anonymisation.
+     */
+    public function changePublicProfile(string $nickname, ?string $note): void
+    {
+        $this->nickname = $nickname;
+        $this->note = $note;
     }
 
     public function setSeeded(bool $seeded): void
@@ -243,7 +258,8 @@ class Player implements EntityWithEvents
     }
 
     /**
-     * GDPR: wipes the personal data, keeps nickname, note and team for the tournament history.
+     * GDPR: wipes the personal data and the free texts (note, custom team name and logo). Keeps the nickname and the
+     * catalog team for the tournament history. The logo file is deleted after commit.
      */
     public function anonymize(\DateTimeImmutable $now): void
     {
@@ -251,6 +267,10 @@ class Player implements EntityWithEvents
             return;
         }
 
+        $this->release();
+        $this->note = null;
+        $this->customTeamName = null;
+        $this->customTeamLogo = null;
         $this->firstName = '';
         $this->lastName = '';
         $this->email = null;

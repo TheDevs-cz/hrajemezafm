@@ -7,15 +7,27 @@ namespace App\Service\Upload;
 use App\Exception\InvalidLogo;
 use enshrined\svgSanitize\Sanitizer;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Stores uploaded logos under public/uploads/{partners,teams}. The file type is sniffed from the content,
  * raster images are re-encoded to PNG (which drops any payload hidden in the original) and SVGs are sanitised.
+ *
+ * Files stored during a command are remembered until DispatchDomainEventsMiddleware reports the result: a failed
+ * command deletes them (removeStored), so no file is left without a database row pointing at it.
  */
-final readonly class LogoUploader
+final class LogoUploader implements ResetInterface
 {
+    /** @var list<string> public paths stored since the last forgetStored()/removeStored() */
+    private array $stored = [];
+
     public const int MAX_BYTES = 2 * 1024 * 1024;
     public const int MAX_DIMENSION = 480;
+    /**
+     * Longest side of the original raster image (so at most 16 Mpx), checked before GD decodes it: a small
+     * compressed file can unpack to gigabytes.
+     */
+    public const int MAX_SOURCE_SIDE = 4000;
 
     private const string PUBLIC_PREFIX = 'uploads/';
     private const array RASTER_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -24,7 +36,7 @@ final readonly class LogoUploader
 
     public function __construct(
         #[Autowire('%app.upload_dir%')]
-        private string $uploadDir,
+        private readonly string $uploadDir,
     ) {
     }
 
@@ -60,6 +72,30 @@ final readonly class LogoUploader
         throw InvalidLogo::unsupportedType();
     }
 
+    /**
+     * The command succeeded: the stored files are referenced now.
+     */
+    public function forgetStored(): void
+    {
+        $this->stored = [];
+    }
+
+    /**
+     * The command failed: its rows were rolled back, so its files go too.
+     */
+    public function removeStored(): void
+    {
+        foreach ($this->stored as $publicPath) {
+            $this->remove($publicPath);
+        }
+        $this->stored = [];
+    }
+
+    public function reset(): void
+    {
+        $this->stored = [];
+    }
+
     public function remove(?string $publicPath): void
     {
         if (null === $publicPath) {
@@ -89,6 +125,15 @@ final readonly class LogoUploader
 
     private function reencodeRaster(string $content): string
     {
+        $size = @getimagesizefromstring($content);
+        if (false === $size) {
+            throw InvalidLogo::unreadable();
+        }
+        [$width, $height] = $size;
+        if ($width > self::MAX_SOURCE_SIDE || $height > self::MAX_SOURCE_SIDE) {
+            throw InvalidLogo::tooManyPixels();
+        }
+
         $source = @imagecreatefromstring($content);
         if (false === $source) {
             throw InvalidLogo::unreadable();
@@ -145,6 +190,6 @@ final readonly class LogoUploader
             throw new \RuntimeException(sprintf('Logo cannot be written to "%s".', $directory));
         }
 
-        return self::PUBLIC_PREFIX.$target->value.'/'.$fileName;
+        return $this->stored[] = self::PUBLIC_PREFIX.$target->value.'/'.$fileName;
     }
 }

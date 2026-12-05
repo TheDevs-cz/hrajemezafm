@@ -74,6 +74,7 @@ final class RegistrationTest extends PublicWebTestCase
         yield 'no first name' => [['firstName' => '  '], 'Vyplň jméno a příjmení.'];
         yield 'no last name' => [['lastName' => ''], 'Vyplň jméno a příjmení.'];
         yield 'bad e-mail' => [['email' => 'tomas@example'], 'Zkontroluj e-mail.'];
+        yield 'e-mail the mailer refuses' => [['email' => 'tomas,jan@example.test'], 'Zkontroluj e-mail.'];
         yield 'no nickname' => [['nickname' => ' '], 'Vyplň přezdívku (PSN).'];
         yield 'no team' => [['team' => ''], 'Vyber tým, za který chceš hrát.'];
         yield 'no custom team name' => [['team' => '__jiny', 'customTeamName' => ' '], 'Napiš, za jaký tým chceš hrát.'];
@@ -185,6 +186,36 @@ final class RegistrationTest extends PublicWebTestCase
         self::assertSame(0, $this->playerCount());
         $carried = (string) $crawler->filter('input[name="registration[started_at]"]')->attr('value');
         self::assertMatchesRegularExpression('/^\d+\.[0-9a-f]{64}$/', $carried, 'The re-rendered form carries a valid start time.');
+    }
+
+    public function testExpiredFormIsSentBackWithTheValuesAndAFreshTimer(): void
+    {
+        $timer = $this->service(RegistrationFormTimer::class);
+        $form = $this->form(['started_at' => $timer->issue(new \DateTimeImmutable(sprintf('-%d seconds', RegistrationFormTimer::MAX_SECONDS + 60)))]);
+
+        $crawler = $this->submitAndExpectError($form, 'Formulář vypršel, odešli ho prosím znovu.');
+
+        self::assertSame(0, $this->playerCount());
+        self::assertSame($form['email'], $crawler->filter('input[name="registration[email]"]')->attr('value'));
+        self::assertSame($form['nickname'], $crawler->filter('input[name="registration[nickname]"]')->attr('value'));
+        $fresh = (string) $crawler->filter('input[name="registration[started_at]"]')->attr('value');
+        self::assertNotSame($form['started_at'], $fresh);
+        self::assertFalse($timer->isExpired($fresh));
+
+        // Sending the form again right away goes through: the visitor is not punished for the old tab.
+        $this->submit([...$form, 'started_at' => $fresh]);
+        self::assertResponseStatusCodeSame(303);
+        self::assertSame(1, $this->playerCount());
+    }
+
+    public function testFormJustInsideTheTimeLimitIsAccepted(): void
+    {
+        $timer = $this->service(RegistrationFormTimer::class);
+
+        $this->submit($this->form(['started_at' => $timer->issue(new \DateTimeImmutable(sprintf('-%d seconds', RegistrationFormTimer::MAX_SECONDS - 60)))]));
+
+        self::assertResponseStatusCodeSame(303);
+        self::assertSame(1, $this->playerCount());
     }
 
     public function testRateLimitPerClientIp(): void

@@ -99,7 +99,7 @@ All classes `final readonly` unless stated. 1-based numbers in the public API (g
 | `admin_user` | id, email, password, roles json, created_at, last_login_at? | `ROLE_ADMIN` (správce) ⊃ `ROLE_SCORER` (zapisovatel: results + bracket only). |
 | `audit_log` | id, actor (email string), action, subject_type, subject_id?, payload json, created_at | Written for every admin command. Payload never contains personal data beyond ids/nicknames. |
 | `sessions` | PdoSessionHandler table | Sessions survive deploys. |
-| `messenger_messages` | Doctrine transport | async mail. |
+| `messenger_messages` | Doctrine transport | async mail: queue `default` (the `async` transport) and `failed`. |
 
 Both tables are created by the initial migration and excluded from the ORM schema tooling via
 `doctrine.dbal.schema_filter`, so `doctrine:schema:validate` and `make:migration` ignore them.
@@ -109,16 +109,16 @@ Entity-side enums (`PlayerStatus`, `MatchStage`, `PartnerType`) live in `App\Ent
 | Command | Rules (all under the edition lock) |
 |---|---|
 | `RegisterPlayer` | registration open; spec validation (see brief §2.8, same order + messages); team ∈ game & active; e-mail unique in edition (case-insensitive); competition < 24 players; catalog team free; creates `reserved` player; records `PlayerRegistered` |
-| `MarkPlayerPaid` / `CancelPlayerPayment` | toggles status; `PlayerPaymentConfirmed` only the first time (payment_confirmation_sent_at) |
-| `EditPlayer` | nickname (non-empty), note, first/last name, e-mail (unique), phone, age, parental consent, team (free catalog team of the game or custom name + optional logo), seeded (≤ 4 per competition; not changeable after draw). The team can still change after the draw. |
+| `MarkPlayerPaid` / `CancelPlayerPayment` | toggles status; records `PlayerPaymentConfirmed` while payment_confirmation_sent_at is empty. The e-mail handler sets payment_confirmation_sent_at in the same transaction that queues the mail, so a failed attempt is repeated on the next „Zaplaceno“ |
+| `EditPlayer` | nickname (non-empty), note, first/last name, e-mail (unique, same check as registration), phone, age, parental consent (required under 18, as in registration), team (free catalog team of the game or custom name + optional logo), seeded (≤ 4 per competition; not changeable after draw). The team can still change after the draw. An anonymised player keeps no personal data: only nickname, note, team and seeding change, posted personal fields are ignored. |
 | `DeletePlayer` | refused when the competition is drawn („Hráč už je rozlosovaný. Nejdřív zruš losování, nebo mu jen změň tým.“) |
 | `DrawGroups` / `CancelDraw` | exactly 24 players; draw wipes results, closed state and brackets; cancel wipes slots + all results |
 | `RecordGroupResult` / `DeleteGroupResult` | drawn; groups not closed; scores ≥ 0 |
-| `CloseGroups` / `ReopenGroups` | close needs all 60 results; stores ranking snapshot; both wipe bracket results |
+| `CloseGroups` / `ReopenGroups` | close needs all 60 results; stores ranking snapshot; both wipe bracket results. A scorer may close, only an admin may reopen |
 | `RecordBracketResult` / `DeleteBracketResult` | groups closed; both participants known; tie needs tie winner; clears downstream keys |
 | `AddPartner` / `DeletePartner` | name required; URL without scheme gets `https://` |
 | `SetRegistrationOpen` | admin toggle |
-| `AnonymizeEdition` | GDPR, by edition slug: wipes name, e-mail, phone and age of all players of the edition (keeps nickname/team for history); idempotent, returns the number of players anonymised |
+| `AnonymizeEdition` | GDPR, by edition slug: wipes name, e-mail, phone, age, note and custom team (name and logo file) of all players of the edition, and deletes the `messenger_messages` rows (both queues) whose body contains one of their e-mail addresses. Keeps nickname and catalog team for history; idempotent, returns the number of players anonymised |
 
 Admin commands write `audit_log` (`AuditTrail`: actor = signed-in user's e-mail, `console` from the CLI).
 `DrawGroups` takes the competition's players in registration order and the injected `Random\Randomizer`.
@@ -146,13 +146,31 @@ Public routes (game in query string `?hra=fifa|nhl`, default fifa; theme class `
 | `prizes` | `/o-co-se-hraje` |
 | `privacy` | `/ochrana-osobnich-udaju` |
 | `parental_consent` | `/souhlas-zakonneho-zastupce` (printable consent template) |
-| `registration_submit` | `POST /prihlaska` (PRG back to `homepage` `#prihlaska`) |
+| `registration_submit` | `POST /prihlaska` (PRG back to `homepage` `#prihlaska`, see „Registration endpoint“) |
+| `registration_form` | `GET /prihlaska` redirects to `homepage` `#prihlaska` (reload of a refused form) |
 | `fragment_teams` / `fragment_groups` / `fragment_bracket` / `fragment_group_detail` | `/_fragment/…` Turbo-frame bodies for the 20 s auto-refresh; `Cache-Control: no-store` |
 
 Admin (`/admin`, `?hra=` selects the competition, mobile-first responsive): `admin_players`, `admin_player_edit`,
 `admin_draw`, `admin_results`, `admin_bracket`, `admin_partners`, `admin_settings`, `admin_export_players`,
 `admin_export_results`, `admin_testing` (only when `APP_TEST_TOOLS=1`, never on production). Login `login`
-(`/prihlaseni`), `logout`. Login throttling; CSRF on every POST form.
+(`/prihlaseni`), `logout` (`POST /odhlaseni` from the admin header, stateless CSRF token id `logout`). Login
+throttling; CSRF on every POST form.
+
+### Registration endpoint (`RegistrationController`)
+Anonymous visitors never get a session, so every check works without one. Order of the checks:
+1. Rate limiter `registration` (`config/packages/rate_limiter.yaml`): sliding window, 8 submits per 10 minutes per
+   client IP (players at the venue share one IP). Over the limit: 429 with `Retry-After`.
+2. CSRF: stateless token id `registration` (`csrf_protection.stateless_token_ids`). Symfony accepts a same-origin
+   `Origin`/`Sec-Fetch-Site` header, or the double-submit cookie that `csrf_protection_controller.js` sets. Failure: 403.
+3. Honeypot `registration[website]` (hidden field). When filled, the response is a fake success and nothing is saved.
+4. Signed timer `registration[started_at]` (`RegistrationFormTimer`): `{unix time}.{HMAC-SHA256 with kernel.secret}`,
+   rendered by the server. Younger than 3 s, missing or not ours: refused as „too fast“. Older than 12 h: „Formulář
+   vypršel, odešli ho prosím znovu.“ with a fresh timer that already counts 3 s, so sending again right away works.
+5. `RegisterPlayer` command. A `DomainError` or validation failure re-renders the landing page (422) with the message,
+   the typed values and the original timer.
+
+Success is a 303 redirect to `homepage` with the confirmation text in the query parameter `potvrzeni`, signed by
+`UriSigner` and valid for 15 minutes, so a changed or old link shows nothing.
 
 ## Live data
 Public dynamic sections are Turbo frames reloaded by the Stimulus `auto-refresh` controller every 20 s (+ jitter),
@@ -169,10 +187,15 @@ has Reply-To = the player. Events are dispatched after commit; a failing event h
 back the command. Mails are queued as `SendEmailMessage` on the `async` transport.
 
 ## Uploads
-Logos (partners, custom teams): ≤ 2 MB, content-sniffed PNG/JPEG/WebP/SVG; raster re-encoded (max 480 px) with
-GD; SVG sanitised (`enshrined/svg-sanitize`); random file names under `public/uploads/` (persistent volume, backed up;
-parameter `app.upload_dir`, `var/test-uploads` in tests). Replaced/removed logos are deleted after commit via the
-`LogoReleased` event.
+Logos (partners, custom teams): ≤ 2 MB, content-sniffed PNG/JPEG/WebP/SVG; raster at most 4000 px per side
+(checked before GD decodes it), re-encoded (max 480 px) with GD; SVG sanitised (`enshrined/svg-sanitize`); random
+file names under `public/uploads/` (persistent volume, backed up; parameter `app.upload_dir`, `var/test-uploads` in
+tests). Replaced/removed logos are deleted after commit via the `LogoReleased` event. A logo stored by a command that
+then fails is deleted by `DispatchDomainEventsMiddleware` (the uploader remembers what it stored during the command).
+
+Caddy serves the files directly. `.docker/Caddyfile` (copied over the base image's `/etc/caddy/Caddyfile`) adds
+`X-Content-Type-Options: nosniff` to every response and a sandboxing `Content-Security-Policy` to `/uploads/*`, so an
+SVG opened directly cannot run scripts. HSTS, `X-Frame-Options` and `Referrer-Policy` come from Traefik.
 
 ## Configuration (env)
 `APP_URL`, `DEFAULT_URI`, `DATABASE_URL`, `MAILER_DSN`, `MAILER_FROM_EMAIL`, `MAILER_FROM_NAME`,

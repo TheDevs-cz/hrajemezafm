@@ -12,7 +12,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Messenger\HandleTrait;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-#[AsCommand(name: 'app:gdpr:anonymize-edition', description: 'Wipe personal data (name, e-mail, phone, age) of all players of an edition')]
+#[AsCommand(name: 'app:gdpr:anonymize-edition', description: 'Wipe personal data (name, e-mail, phone, age, note, custom team) of all players of an edition')]
 final class AnonymizeEditionConsoleCommand
 {
     use HandleTrait;

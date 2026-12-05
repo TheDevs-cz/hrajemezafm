@@ -10,6 +10,7 @@ RUN rm -f $PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini
 RUN printf 'post_max_size=4M\nupload_max_filesize=3M\nmax_input_vars=300\nexpose_php=Off\n' > $PHP_INI_DIR/conf.d/99-app-limits.ini
 
 COPY --link --chmod=755 .docker/on-startup.sh /docker-entrypoint.d/
+COPY --link .docker/Caddyfile /etc/caddy/Caddyfile
 
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader

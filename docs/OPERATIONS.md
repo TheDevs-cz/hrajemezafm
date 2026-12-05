@@ -54,10 +54,14 @@ E-mail texts live in `templates/emails/` (drafts until the club supplies final t
 - Test/demo helpers (`app:demo:*`, admin tab „Testování“) only work with `APP_TEST_TOOLS=1`, which is **never** set on
   production.
 - After an edition: export players/results (admin → Hráči → export CSV), then anonymise personal data
-  (admin → Nastavení, or `bin/console app:gdpr:anonymize-edition <edition-slug>`).
+  (admin → Nastavení, or `bin/console app:gdpr:anonymize-edition <edition-slug>`). This wipes name, e-mail, phone,
+  age, note and custom team (name and logo file) of every player, and deletes the queued and failed e-mails
+  (`messenger_messages`) that contain their addresses. Nicknames, catalog teams and results stay.
 - New edition: currently created by a migration/console (no UI yet).
 
 ## Monitoring
 - Container healthcheck + Traefik health check on `/-/health-check/liveness`; blackbox probe of the public URL (reachability
   + TLS) via the `blackbox.url` label: alerts come from the lily Alertmanager.
 - Errors: Sentry project `thedevscz/hrajemezafm` (release = git sha).
+- Logs: JSON on stderr, buffered until an error (`fingers_crossed`). The `deprecation` channel is not logged on
+  production; deprecations show in `var/log/dev.log` locally.

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Command;
 
 use App\Command\AddPartner\AddPartnerCommand;
+use App\Command\AnonymizeEdition\AnonymizeEditionCommand;
 use App\Command\DeletePartner\DeletePartnerCommand;
 use App\Command\DeletePlayer\DeletePlayerCommand;
 use App\Command\EditPlayer\EditPlayerCommand;
@@ -90,6 +91,18 @@ final class LogoLifecycleTest extends IntegrationTestCase
         $this->dispatchCommand($this->edit($playerId, ['customTeam' => false, 'teamCode' => 'RMA']));
 
         self::assertFileDoesNotExist($this->file($logo));
+    }
+
+    public function testAnonymisationDeletesTheCustomTeamLogo(): void
+    {
+        $playerId = $this->tournament()->register(Game::Fifa, 'PSG');
+        $this->dispatchCommand($this->edit($playerId, ['customTeamLogo' => $this->png()]));
+        $logo = $this->logoOf($playerId);
+
+        $this->dispatchCommand(new AnonymizeEditionCommand('zimni-edice-2027'));
+
+        self::assertFileDoesNotExist($this->file($logo));
+        self::assertNull($this->serviceOf(PlayerRepository::class)->get($playerId)->customTeamLogo);
     }
 
     public function testDemoResetDeletesLogosRightAway(): void

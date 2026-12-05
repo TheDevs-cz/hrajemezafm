@@ -55,7 +55,32 @@ final class LoginTest extends WebTestCase
         self::assertNotNull($user?->lastLoginAt);
     }
 
-    private function createAdmin(): void
+    public function testLogoutIsAPostFromTheAdminHeaderWithTheCsrfToken(): void
+    {
+        $client = self::createClient();
+        $client->loginUser($this->createAdmin());
+
+        $crawler = $client->request('GET', '/admin');
+        self::assertResponseIsSuccessful();
+        $form = $crawler->selectButton('Odhlásit')->form();
+        self::assertSame('POST', $form->getMethod());
+        self::assertStringEndsWith('/odhlaseni', $form->getUri());
+
+        // A link or a form on another site does not sign the organiser out.
+        $client->request('GET', '/odhlaseni');
+        self::assertResponseStatusCodeSame(405);
+        $client->request('POST', '/odhlaseni', $form->getPhpValues(), [], ['HTTP_SEC_FETCH_SITE' => 'cross-site']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/admin');
+        self::assertResponseIsSuccessful();
+
+        $client->request('POST', '/odhlaseni', $form->getPhpValues(), [], ['HTTP_SEC_FETCH_SITE' => 'same-origin']);
+        self::assertResponseRedirects('http://localhost/');
+        $client->request('GET', '/admin');
+        self::assertResponseRedirects('http://localhost/prihlaseni');
+    }
+
+    private function createAdmin(): AdminUser
     {
         $container = self::getContainer();
         $user = new AdminUser(Uuid::v7(), 'spravce@example.test', '', [AdminUser::ROLE_ADMIN], new \DateTimeImmutable());
@@ -63,6 +88,8 @@ final class LoginTest extends WebTestCase
         $entityManager = $container->get(EntityManagerInterface::class);
         $entityManager->persist($user);
         $entityManager->flush();
+
+        return $user;
     }
 
     private function submitLogin(KernelBrowser $client, string $email, string $password, ?string $targetPath = null): void

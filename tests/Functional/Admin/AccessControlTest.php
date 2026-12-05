@@ -26,6 +26,7 @@ final class AccessControlTest extends AdminWebTestCase
         yield 'draw tab' => ['GET', '/admin/losovani'];
         yield 'draw' => ['POST', '/admin/losovani'];
         yield 'cancel draw' => ['POST', '/admin/losovani/zrusit'];
+        yield 'reopen groups' => ['POST', '/admin/vysledky/otevrit'];
         yield 'partners tab' => ['GET', '/admin/partneri'];
         yield 'add partner' => ['POST', '/admin/partneri'];
         yield 'settings tab' => ['GET', '/admin/nastaveni'];

@@ -11,6 +11,11 @@ final class InvalidLogo extends DomainError
         return new self('Logo může mít nejvýš 2 MB.');
     }
 
+    public static function tooManyPixels(): self
+    {
+        return new self('Logo je moc velké, může mít nejvýš 4000 × 4000 px.');
+    }
+
     public static function unsupportedType(): self
     {
         return new self('Logo musí být obrázek PNG, JPG, WebP nebo SVG.');

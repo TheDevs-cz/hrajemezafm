@@ -63,13 +63,18 @@ final readonly class EditPlayerHandler
         if ($command->seeded && $this->players->countSeeded($competition, $player) >= GroupDraw::MAX_SEEDS) {
             throw new TooManySeeds();
         }
-        if ('' === $firstName || '' === $lastName) {
-            throw new NameRequired();
-        }
-        PlayerRules::assertValidEmail($email);
-        PlayerRules::assertValidAge($command->age);
-        if ($this->players->isEmailRegistered($edition, Player::canonicalEmail($email), $player)) {
-            throw new EmailAlreadyRegistered();
+        // An anonymised player has no personal data left: only nickname, note, team and seeding can change.
+        $anonymized = null !== $player->anonymizedAt;
+        if (!$anonymized) {
+            if ('' === $firstName || '' === $lastName) {
+                throw new NameRequired();
+            }
+            PlayerRules::assertValidEmail($email);
+            PlayerRules::assertValidAge($command->age);
+            PlayerRules::assertParentalConsent($command->age, $command->parentalConsent);
+            if ($this->players->isEmailRegistered($edition, Player::canonicalEmail($email), $player)) {
+                throw new EmailAlreadyRegistered();
+            }
         }
 
         if ($command->customTeam) {
@@ -80,7 +85,11 @@ final readonly class EditPlayerHandler
             $team = PlayerTeam::catalog($catalogTeam);
         }
 
-        $player->changeProfile($nickname, Text::nullIfBlank($command->note), $firstName, $lastName, $email, Text::nullIfBlank($command->phone), $command->age, $command->parentalConsent);
+        if ($anonymized) {
+            $player->changePublicProfile($nickname, Text::nullIfBlank($command->note));
+        } else {
+            $player->changeProfile($nickname, Text::nullIfBlank($command->note), $firstName, $lastName, $email, Text::nullIfBlank($command->phone), $command->age, $command->parentalConsent);
+        }
         $player->assignTeam($team);
         $player->setSeeded($command->seeded);
 

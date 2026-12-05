@@ -9,10 +9,12 @@ use App\Entity\Player;
 use App\Entity\Team;
 use App\Exception\InvalidAge;
 use App\Exception\InvalidEmail;
+use App\Exception\ParentalConsentRequired;
 use App\Exception\TeamNotInCompetition;
 use App\Exception\TeamTaken;
 use App\Repository\PlayerRepository;
 use App\Repository\TeamRepository;
+use Symfony\Component\Mime\Address;
 
 /**
  * Checks shared by the registration and the admin edit of a player.
@@ -30,9 +32,19 @@ final readonly class PlayerRules
     ) {
     }
 
+    /**
+     * The prototype's pattern, then the check of Symfony Mime: an address the mailer refuses later (e.g. „a,b@x.cz“)
+     * would leave the player registered without the payment e-mail.
+     */
     public static function assertValidEmail(string $email): void
     {
         if (1 !== preg_match(self::EMAIL_PATTERN, $email)) {
+            throw new InvalidEmail();
+        }
+
+        try {
+            new Address($email);
+        } catch (\InvalidArgumentException) {
             throw new InvalidEmail();
         }
     }
@@ -41,6 +53,13 @@ final readonly class PlayerRules
     {
         if (null !== $age && ($age < self::MIN_AGE || $age > self::MAX_AGE)) {
             throw new InvalidAge();
+        }
+    }
+
+    public static function assertParentalConsent(?int $age, bool $parentalConsent): void
+    {
+        if (null !== $age && $age < Player::ADULT_AGE && !$parentalConsent) {
+            throw new ParentalConsentRequired();
         }
     }
 

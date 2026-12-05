@@ -19,7 +19,7 @@ final class DrawTest extends AdminWebTestCase
 
         $this->get('/admin/losovani');
         self::assertSelectorTextSame('.a-draw-note.a-warn', 'Pozor: 8 hráčů ještě nezaplatilo. Losovat jde i tak.');
-        self::assertSelectorTextSame('form button.a-btn', 'Automaticky rozlosovat');
+        self::assertSelectorTextSame('main form button.a-btn', 'Automaticky rozlosovat');
 
         $this->demo()->payAll(Game::Fifa);
         $this->get('/admin/losovani');
@@ -31,7 +31,7 @@ final class DrawTest extends AdminWebTestCase
             $this->get('/admin/losovani');
             self::assertSelectorTextSame('.a-draw-note.a-warn', $note);
             self::assertSelectorTextSame('.a-btn--off', 'Automaticky rozlosovat');
-            self::assertSelectorNotExists('form button.a-btn');
+            self::assertSelectorNotExists('main form button.a-btn');
         }
     }
 

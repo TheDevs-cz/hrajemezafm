@@ -6,6 +6,7 @@ services:
     volumes:
       - .:/app
       - .docker/on-startup.sh:/docker-entrypoint.d/on-startup.sh
+      - .docker/Caddyfile:/etc/caddy/Caddyfile:ro
     environment:
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
       FRANKENPHP_WORKER: "0"

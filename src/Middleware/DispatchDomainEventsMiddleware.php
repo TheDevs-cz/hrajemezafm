@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use App\Event\DomainEventsSubscriber;
+use App\Service\Upload\LogoUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -20,6 +21,7 @@ use Symfony\Component\Messenger\Middleware\StackInterface;
  *
  * When the command fails, its transaction is rolled back and the entity manager is cleared, so the rest
  * of the request (e.g. re-rendering the form with the error) reads the database state, not half-applied changes.
+ * Logo files the command stored are deleted then, because no row points at them.
  */
 final readonly class DispatchDomainEventsMiddleware implements MiddlewareInterface
 {
@@ -29,6 +31,7 @@ final readonly class DispatchDomainEventsMiddleware implements MiddlewareInterfa
         private MessageBusInterface $eventBus,
         private LoggerInterface $logger,
         private EntityManagerInterface $entityManager,
+        private LogoUploader $uploader,
     ) {
     }
 
@@ -39,9 +42,11 @@ final readonly class DispatchDomainEventsMiddleware implements MiddlewareInterfa
         } catch (\Throwable $exception) {
             $this->domainEvents->reset();
             $this->entityManager->clear();
+            $this->uploader->removeStored();
 
             throw $exception;
         }
+        $this->uploader->forgetStored();
 
         // Event handlers can record further events, so keep going until the buffer is empty.
         while ([] !== $events = $this->domainEvents->popBufferedEvents()) {

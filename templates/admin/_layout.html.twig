@@ -45,7 +45,10 @@
                             <a class="a-toggle__item a-toggle__item--{{ value }}" href="{{ path(tab_route, {hra: value}) }}"{% if value == game %} aria-current="true"{% endif %}>{{ label }}</a>
                         {% endfor %}
                     </div>
-                    <a class="a-btn a-btn--ghost a-header__logout" href="{{ path('logout') }}" title="Odhlásit {{ app.user ? app.user.userIdentifier }}">Odhlásit</a>
+                    <form class="a-inline-form" method="post" action="{{ path('logout') }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}" data-controller="csrf-protection" autocomplete="off">
+                        <button type="submit" class="a-btn a-btn--ghost a-header__logout" title="Odhlásit {{ app.user ? app.user.userIdentifier }}">Odhlásit</button>
+                    </form>
                 </div>
             </div>
         </header>

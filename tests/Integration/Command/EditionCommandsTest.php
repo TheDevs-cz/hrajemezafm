@@ -71,6 +71,46 @@ final class EditionCommandsTest extends IntegrationTestCase
         self::assertNull($this->serviceOf(PlayerRepository::class)->get($second)->emailCanonical);
     }
 
+    public function testAnonymisationWipesNotesAndCustomTeams(): void
+    {
+        $playerId = $this->tournament()->register(Game::Fifa, null, ['customTeam' => true, 'customTeamName' => 'Jan Novák FC', 'nickname' => 'Lipina_07']);
+        $this->entityManager()->getConnection()->executeStatement("UPDATE player SET note = 'Brácha Jana Nováka' WHERE id = ?", [$playerId->toRfc4122()]);
+        $this->entityManager()->clear();
+
+        $this->dispatchCommand(new AnonymizeEditionCommand('zimni-edice-2027'));
+
+        $this->entityManager()->clear();
+        $player = $this->serviceOf(PlayerRepository::class)->get($playerId);
+        self::assertSame('Lipina_07', $player->nickname);
+        self::assertNull($player->note);
+        self::assertNull($player->customTeamName);
+        self::assertNull($player->customTeamLogo);
+        self::assertSame('Vlastní tým', $player->teamName());
+    }
+
+    public function testAnonymisationDeletesQueuedAndFailedMailsOfThePlayers(): void
+    {
+        $this->tournament()->register(Game::Fifa, 'PSG', ['email' => 'Jan.Novak@example.test']);
+        $this->tournament()->register(Game::Nhl, 'BOS', ['email' => 'eva_mala@example.test']);
+        $connection = $this->entityManager()->getConnection();
+        $insert = static fn (string $queue, string $body): int => (int) $connection->executeStatement(
+            "INSERT INTO messenger_messages (body, headers, queue_name, created_at, available_at) VALUES (?, '[]', ?, NOW(), NOW())",
+            [$body, $queue],
+        );
+        // Bodies as Messenger's PhpSerializer writes them: addslashes(serialize()), base64 when not valid UTF-8.
+        $insert('default', addslashes(serialize(['to' => 'jan.novak@example.test', 'subject' => 'Tým "PSG"'])));
+        $insert('failed', base64_encode(addslashes(serialize(['to' => 'EVA_MALA@example.test', 'raw' => "\xff"]))));
+        $insert('default', addslashes(serialize(['to' => 'evaxmala@example.test'])));
+        $insert('default', addslashes(serialize(['to' => 'admin@example.test'])));
+
+        $this->dispatchCommand(new AnonymizeEditionCommand('zimni-edice-2027'));
+
+        $left = $connection->fetchFirstColumn('SELECT body FROM messenger_messages ORDER BY id');
+        self::assertCount(2, $left, '„_“ is not a wildcard and other addresses stay.');
+        self::assertStringContainsString('evaxmala@example.test', (string) $left[0]);
+        self::assertStringContainsString('admin@example.test', (string) $left[1]);
+    }
+
     public function testAnonymisingAnUnknownEditionFails(): void
     {
         $this->assertFails(fn () => $this->dispatchCommand(new AnonymizeEditionCommand('neexistuje')), EditionNotFound::class);

@@ -94,7 +94,7 @@ final class ResultsTest extends AdminWebTestCase
         self::assertSame(0, $this->dashboard()->stats(Game::Fifa)->played);
     }
 
-    public function testCloseAndReopenGroups(): void
+    public function testScorerClosesGroupsButCannotReopenThem(): void
     {
         $this->signIn(AdminUser::ROLE_SCORER);
         $this->drawn();
@@ -129,7 +129,18 @@ final class ResultsTest extends AdminWebTestCase
         $this->press($refused, 'Smazat výsledek');
         self::assertSelectorTextSame('.a-flash--error > span', 'Skupiny jsou uzavřené.');
 
+        // Reopening deletes the bracket results: a scorer does not get the button.
+        $this->get('/admin/vysledky');
+        self::assertSelectorNotExists('.a-close-groups form');
+    }
+
+    public function testAdminReopensGroups(): void
+    {
+        $this->signIn();
+        $this->closed();
+
         $this->press($this->get('/admin/vysledky'), 'Znovu otevřít skupiny');
+
         $this->assertFlash('Skupiny jsou znovu otevřené, výsledky pavouků se smazaly.');
         self::assertSelectorExists('.a-close-groups form');
     }

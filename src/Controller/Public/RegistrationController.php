@@ -27,8 +27,9 @@ use Symfony\Component\Uid\Uuid;
 
 /**
  * The public registration form (brief §2.8). Checks, in this order: rate limit per client IP, CSRF (stateless,
- * token id „registration“), honeypot, minimum fill time, then the RegisterPlayer command. Success redirects to the
- * landing page with the success text in a signed, short-lived query parameter, so no visitor ever gets a session.
+ * token id „registration“), honeypot, fill time (signed timer: at least 3 s, at most 12 h), then the RegisterPlayer
+ * command. Success redirects to the landing page with the success text in a signed, short-lived query parameter, so
+ * no visitor ever gets a session.
  * A refused registration re-renders the landing page with the message and the values the visitor typed.
  */
 #[Route('/prihlaska', name: 'registration_submit', methods: ['POST'])]
@@ -43,6 +44,7 @@ final class RegistrationController
     private const string RATE_LIMITED = 'Z tohoto připojení teď přišlo moc přihlášek. Zkus to prosím za pár minut znovu.';
     private const string CSRF_FAILED = 'Formulář se nepodařilo ověřit. Odešli ho prosím znovu.';
     private const string TOO_FAST = 'Přihláška odešla moc rychle. Zkontroluj údaje a odešli ji prosím znovu.';
+    private const string EXPIRED = 'Formulář vypršel, odešli ho prosím znovu.';
     private const string SAVE_FAILED = 'Přihlášku se nepodařilo uložit, zkus to prosím znovu.';
 
     public function __construct(
@@ -89,6 +91,9 @@ final class RegistrationController
             return $this->redirectToSuccess($game, $this->fakeConfirmation($game, $form));
         }
 
+        if ($this->timer->isExpired($form['started_at'])) {
+            return $refuse(self::EXPIRED);
+        }
         if (!$this->timer->isHumanPaced($form['started_at'])) {
             return $refuse(self::TOO_FAST);
         }

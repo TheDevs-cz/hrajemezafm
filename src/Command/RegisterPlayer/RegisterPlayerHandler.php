@@ -14,7 +14,6 @@ use App\Exception\EmailAlreadyRegistered;
 use App\Exception\GdprConsentRequired;
 use App\Exception\NameRequired;
 use App\Exception\NicknameRequired;
-use App\Exception\ParentalConsentRequired;
 use App\Exception\TeamRequired;
 use App\Repository\CompetitionRepository;
 use App\Repository\EditionRepository;
@@ -63,9 +62,7 @@ final readonly class RegisterPlayerHandler
             throw CustomTeamNameRequired::forRegistration();
         }
         PlayerRules::assertValidAge($command->age);
-        if (null !== $command->age && $command->age < Player::ADULT_AGE && !$command->parentalConsent) {
-            throw new ParentalConsentRequired();
-        }
+        PlayerRules::assertParentalConsent($command->age, $command->parentalConsent);
         if (!$command->gdprConsent) {
             throw new GdprConsentRequired();
         }

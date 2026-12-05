@@ -32,6 +32,7 @@ security:
             logout:
                 path: logout
                 target: homepage
+                enable_csrf: true
 
     # Only the first matching rule is applied. Controllers check ROLE_ADMIN where a scorer must not go.
     access_control:

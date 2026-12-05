@@ -1,0 +1,32 @@
+# The Caddyfile of ghcr.io/thedevs-cz/php:8.5 (/etc/caddy/Caddyfile) plus the security headers of the app.
+# The base file has no hook for site directives, so the Dockerfile replaces it with this copy.
+# HSTS, X-Frame-Options and Referrer-Policy come from the production edge (Traefik).
+{
+    servers {
+        trusted_proxies static private_ranges
+        max_header_size 128kb
+        protocols h1 h2 h2c h3
+        enable_full_duplex
+    }
+
+    log {
+        format console
+    }
+
+    frankenphp {
+        {$FRANKENPHP_CONFIG}
+    }
+
+    {$CADDY_GLOBAL_OPTIONS}
+}
+
+{$SERVER_NAME::80} {
+    root * /app/public
+    encode zstd gzip
+
+    header X-Content-Type-Options nosniff
+    # Uploaded logos (SVG included) open as a sandboxed document without scripts, even if the sanitiser missed one.
+    header /uploads/* Content-Security-Policy "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'"
+
+    php_server
+}

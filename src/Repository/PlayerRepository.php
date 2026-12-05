@@ -9,6 +9,7 @@ use App\Entity\Edition;
 use App\Entity\Player;
 use App\Entity\Team;
 use App\Exception\PlayerNotFound;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -35,6 +36,17 @@ final readonly class PlayerRepository
     }
 
     /**
+     * Reloads the player with a row lock (SELECT … FOR UPDATE). Needs an open transaction.
+     */
+    public function getForUpdate(Uuid $id): Player
+    {
+        $player = $this->get($id);
+        $this->entityManager->refresh($player, LockMode::PESSIMISTIC_WRITE);
+
+        return $player;
+    }
+
+    /**
      * A player of the given edition (admin commands only touch the active edition).
      */
     public function getInEdition(Edition $edition, Uuid $id): Player
@@ -54,8 +66,8 @@ final readonly class PlayerRepository
             ->from(Player::class, 'p')
             ->leftJoin('p.team', 't')
             ->where('p.competition = :competition')
-            ->orderBy('p.createdAt', 'ASC')
-            ->addOrderBy('p.id', 'ASC')
+            ->orderBy('p.createdAt', \SortDirection::Ascending)
+            ->addOrderBy('p.id', \SortDirection::Ascending)
             ->setParameter('competition', $competition->id)
             ->getQuery()
             ->getResult();

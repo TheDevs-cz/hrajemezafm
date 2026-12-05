@@ -38,17 +38,21 @@
         </div>
     </div>
 
-    <fieldset class="a-fieldset">
-        <legend class="a-label">Osobní údaje (vidí jen správci)</legend>
-        <div class="a-grid">
-            <label class="a-label">Jméno<input class="a-input" type="text" name="jmeno" value="{{ f.jmeno ?? '' }}" maxlength="80" autocomplete="off"></label>
-            <label class="a-label">Příjmení<input class="a-input" type="text" name="prijmeni" value="{{ f.prijmeni ?? '' }}" maxlength="80" autocomplete="off"></label>
-            <label class="a-label">E-mail<input class="a-input" type="email" name="email" value="{{ f.email ?? '' }}" maxlength="180" autocomplete="off"></label>
-            <label class="a-label">Telefon<input class="a-input" type="tel" name="telefon" value="{{ f.telefon ?? '' }}" maxlength="40" autocomplete="off"></label>
-            <label class="a-label">Věk<input class="a-input" type="number" name="vek" value="{{ f.vek ?? '' }}" min="6" max="120" inputmode="numeric"></label>
-            <label class="a-check a-check--field"><input type="checkbox" name="souhlas_rodice" value="1"{% if (f.souhlas_rodice ?? null) is not null %} checked{% endif %}> Souhlas rodiče (hráči do 18 let)</label>
-        </div>
-    </fieldset>
+    {% if p.anonymized %}
+        <p class="a-note">Osobní údaje jsou smazané (anonymizace). Měnit jde jen přezdívka, popisek a tým.</p>
+    {% else %}
+        <fieldset class="a-fieldset">
+            <legend class="a-label">Osobní údaje (vidí jen správci)</legend>
+            <div class="a-grid">
+                <label class="a-label">Jméno<input class="a-input" type="text" name="jmeno" value="{{ f.jmeno ?? '' }}" maxlength="80" autocomplete="off"></label>
+                <label class="a-label">Příjmení<input class="a-input" type="text" name="prijmeni" value="{{ f.prijmeni ?? '' }}" maxlength="80" autocomplete="off"></label>
+                <label class="a-label">E-mail<input class="a-input" type="email" name="email" value="{{ f.email ?? '' }}" maxlength="180" autocomplete="off"></label>
+                <label class="a-label">Telefon<input class="a-input" type="tel" name="telefon" value="{{ f.telefon ?? '' }}" maxlength="40" autocomplete="off"></label>
+                <label class="a-label">Věk<input class="a-input" type="number" name="vek" value="{{ f.vek ?? '' }}" min="6" max="120" inputmode="numeric"></label>
+                <label class="a-check a-check--field"><input type="checkbox" name="souhlas_rodice" value="1"{% if (f.souhlas_rodice ?? null) is not null %} checked{% endif %}> Souhlas rodiče (hráči do 18 let)</label>
+            </div>
+        </fieldset>
+    {% endif %}
 
     <div class="a-actions">
         <label class="a-btn a-btn--ghost a-seed-toggle{{ drawn ? ' is-disabled' }}">
