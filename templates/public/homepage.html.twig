@@ -7,16 +7,22 @@
       partners              App\Query\View\PartnerList, see _partials/_partners.html.twig
       registration          see public/homepage/_registration.html.twig (+ registration_error, registration_success,
                             registration_values)
+      faq                   FAQ items (App\Controller\Seo\TournamentFacts::faq), see public/homepage/_faq.html.twig
+      structured_data       JSON-LD graph (event, organisers, FAQ), already escaped for <script>
     The teams, group tables and brackets are auto-refreshed frames (public/frames/*), reloaded from the fragment_* routes.
 #}
 {% extends 'base.html.twig' %}
 
 {%- set event_date = overview.edition.eventDate|format_date(pattern: 'EEEE d. M. y', locale: 'cs', timezone: false) -%}
+{#- The same tournament for both games: ?hra= only switches the theme and the data view. -#}
+{%- set canonical_path = path('homepage') -%}
 
 {% block title %}Stovky × Polárka eCup · turnaj ve FIFA a NHL na PS5{% endblock %}
 
-{% block meta %}
-    <meta name="description" content="Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5. Zimní edice, {{ event_date }}. 24 míst v každé soutěži, startovné {{ overview.edition.entryFeeCzk }} Kč, přihlášky online.">
+{% block description %}Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5. Zimní edice, {{ event_date }}. 24 míst v každé soutěži, startovné {{ overview.edition.entryFeeCzk }} Kč, přihlášky online.{% endblock %}
+
+{% block structured_data %}
+    <script type="application/ld+json">{{ structured_data|raw }}</script>
 {% endblock %}
 
 {% block body_attributes %}data-controller="auto-refresh"{% endblock %}
@@ -26,13 +32,14 @@
 {% endblock %}
 
 {% block main %}
-    <h1 class="visually-hidden">Stovky × Polárka eCup</h1>
+    <h1 class="visually-hidden">Stovky × Polárka eCup: turnaj ve FIFA (EA SPORTS FC) a NHL na PS5</h1>
     {{ include('public/homepage/_how.html.twig') }}
     {{ include('public/frames/_teams.html.twig') }}
     {{ include('public/homepage/_groups.html.twig') }}
     {{ include('public/homepage/_bracket.html.twig') }}
     {{ include('public/homepage/_program.html.twig') }}
     {{ include('public/homepage/_registration.html.twig') }}
+    {{ include('public/homepage/_faq.html.twig') }}
     {{ include('_partials/_partners.html.twig') }}
 {% endblock %}
 

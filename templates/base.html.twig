@@ -1,8 +1,15 @@
 {#
     Layout of every page (public, admin, login).
     Variables (all optional):
-      game         'fifa'|'nhl'  theme of the page; falls back to `?hra=` of the request (current_game()).
-    Blocks: title, meta, header (before <main>), main, footer (after <main>), body_attributes, main_attributes.
+      game            'fifa'|'nhl'  theme of the page; falls back to `?hra=` of the request (current_game()).
+      canonical_path  absolute path of the indexable page without `?hra=` (e.g. path('rules')). Set → canonical link,
+                      hreflang and Open Graph / Twitter tags (absolute URLs from DEFAULT_URI, see App\Controller\Seo).
+                      Pages that must not be indexed leave it unset.
+      robots          content of <meta name="robots"> (e.g. 'noindex'); the X-Robots-Tag header comes from
+                      App\Controller\Seo\RobotsHeaderListener.
+    Blocks: title, description (meta + og:description, plain text on one line), meta (extra head tags),
+    structured_data (JSON-LD <script>s), header (before <main>), main, footer (after <main>), body_attributes,
+    main_attributes.
     Overriding `body` replaces the skip link, the <main> landmark and the page wrapper (admin/security layouts may do so).
 #}
 {%- set game = game|default(current_game()) -%}
@@ -12,12 +19,43 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Stovky × Polárka eCup{% endblock %}</title>
+        {%- if block('description') is defined %}
+        <meta name="description" content="{{ block('description') }}">
+        {%- endif %}
+        {%- if robots is defined %}
+        <meta name="robots" content="{{ robots }}">
+        {%- endif %}
+        {%- if canonical_path is defined %}
+        {%- set canonical = site_url(canonical_path) %}
+        <link rel="canonical" href="{{ canonical }}">
+        <link rel="alternate" hreflang="cs" href="{{ canonical }}">
+        <link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Stovky × Polárka eCup">
+        <meta property="og:locale" content="cs_CZ">
+        <meta property="og:url" content="{{ canonical }}">
+        <meta property="og:title" content="{{ block('title') }}">
+        {%- if block('description') is defined %}
+        <meta property="og:description" content="{{ block('description') }}">
+        {%- endif %}
+        <meta property="og:image" content="{{ og_image_url() }}">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Stovky × Polárka eCup: turnaj ve FIFA (FC) a NHL na PS5">
+        <meta name="twitter:card" content="summary_large_image">
+        {%- endif %}
         {% block meta %}{% endblock %}
         <meta name="theme-color" content="{{ game == 'nhl' ? '#000000' : '#030c1f' }}">
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23030c1f%22/><text x=%2216%22 y=%2223%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22900%22 font-size=%2219%22 fill=%22%2329b2ec%22>×</text></svg>">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/manifest.json">
         <link rel="preload" href="{{ asset('fonts/montserrat-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
         <link rel="preload" href="{{ asset('fonts/montserrat-latin-ext.woff2') }}" as="font" type="font/woff2" crossorigin>
         {% block stylesheets %}{% endblock %}
+
+        {% block structured_data %}{% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}

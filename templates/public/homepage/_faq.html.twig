@@ -1,0 +1,21 @@
+{#
+    „Časté otázky“ (#otazky), between the registration form and the partners. The same plain-text answers are in
+    the FAQPage JSON-LD of the landing page, so keep the texts in App\Controller\Seo\TournamentFacts::faq.
+
+    game:  'fifa'|'nhl'
+    faq:   list<{question, answer, link: {route, label}|null}>
+#}
+<section id="otazky" class="section container section--faq" aria-labelledby="otazky-nadpis">
+    <h2 id="otazky-nadpis" class="section__title">Časté otázky</h2>
+    <p class="section__lead">Startovné, termín, věk a další, co potřebuješ vědět před přihláškou</p>
+    <ul class="faq" role="list">
+        {%- for item in faq %}
+            <li class="faq__item">
+                <h3 class="faq__q">{{ item.question }}</h3>
+                <p class="faq__a">{{ item.answer }}
+                    {%- if item.link %} <a class="lead-link" href="{{ path(item.link.route, {hra: game}) }}">{{ item.link.label }} <span aria-hidden="true">→</span></a>{% endif -%}
+                </p>
+            </li>
+        {%- endfor %}
+    </ul>
+</section>

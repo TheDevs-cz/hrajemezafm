@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller\Public;
 
+use App\Controller\Seo\StructuredData;
+use App\Controller\Seo\TournamentFacts;
 use App\Query\PublicTournamentQuery;
 use App\Tournament\Game;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,6 +21,8 @@ final readonly class LandingPage
         private PublicTournamentQuery $query,
         private Environment $twig,
         private RegistrationFormTimer $timer,
+        private TournamentFacts $facts,
+        private StructuredData $structuredData,
     ) {
     }
 
@@ -37,6 +41,7 @@ final readonly class LandingPage
         $other = Game::Fifa === $game ? Game::Nhl : Game::Fifa;
         // The form switches the game in the browser, so it needs the free teams and capacity of both games.
         $otherOverview = $this->query->overview($other);
+        $faq = $this->facts->faq($overview->edition);
 
         $response = new Response($this->twig->render('public/homepage.html.twig', [
             'game' => $game->value,
@@ -57,6 +62,12 @@ final readonly class LandingPage
             'registration_error' => $error,
             'registration_success' => $success,
             'registration_values' => $values,
+            'faq' => $faq,
+            // Built from both games in a fixed order, so / and /?hra=nhl carry the same structured data.
+            'structured_data' => $this->structuredData->landingPage($overview->edition, [
+                $game->value => $overview->playerCount,
+                $other->value => $otherOverview->playerCount,
+            ], $faq),
         ]), $status);
 
         if (null !== $success) {

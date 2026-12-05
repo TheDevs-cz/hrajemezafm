@@ -1,4 +1,4 @@
-{# Programme (#program). event_date (set by homepage.html.twig), overview.edition.venue (null = not decided yet). #}
+{# Programme (#program), items from App\Controller\Seo\TournamentFacts::programme (also the event times in JSON-LD). event_date (set by homepage.html.twig), overview.edition.venue (null = not decided yet). #}
 <section id="program" class="section section--program" aria-labelledby="program-nadpis">
     <div class="container">
         <h2 id="program-nadpis" class="section__title">Program dne</h2>
@@ -8,20 +8,12 @@
         <div class="timeline">
             <div class="timeline__line" aria-hidden="true"></div>
             <ol class="timeline__list" role="list">
-                {%- for item in [
-                    ['9:00', 'registrace', 'prezence a focení hráčů'],
-                    ['9:30', 'zahájení', 'představení skupin'],
-                    ['9:45', 'skupiny', '6 hráčů, každý s každým'],
-                    ['14:45', 'exhibice', 'Valcíři vs Rysi na plátně'],
-                    ['15:15', 'play-off', 'hlavní pavouk i pavouk poražených'],
-                    ['17:00', 'finále', 'FIFA i NHL na plátně'],
-                    ['17:45', 'vyhlášení', 'ceny a společné foto'],
-                ] %}
+                {%- for item in tournament_programme() %}
                     <li class="timeline__item">
                         <span class="timeline__marker" aria-hidden="true"><span class="{{ loop.index == 4 ? 'timeline__ring' : 'timeline__dot' }}"></span></span>
-                        <span class="timeline__time">{{ item[0] }}</span>
-                        <span class="timeline__title">{{ item[1] }}</span>
-                        <span class="timeline__note">{{ item[2] }}</span>
+                        <span class="timeline__time">{{ item.time }}</span>
+                        <span class="timeline__title">{{ item.title }}</span>
+                        <span class="timeline__note">{{ item.note }}</span>
                     </li>
                 {%- endfor %}
             </ol>

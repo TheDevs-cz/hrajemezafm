@@ -9,10 +9,14 @@
 #}
 {% extends 'public/_subpage_layout.html.twig' %}
 
+{% set canonical_path = path('privacy') %}
+
 {% block title %}Ochrana osobních údajů · Stovky × Polárka eCup{% endblock %}
 
-{% block meta %}
-    <meta name="description" content="Jak Stovky × Polárka eCup zachází s osobními údaji z přihlášky: co sbíráme, proč, jak dlouho a jaká máš práva.">
+{% block description %}Jak Stovky × Polárka eCup zachází s osobními údaji z přihlášky: co sbíráme, proč, jak dlouho a jaká máš práva.{% endblock %}
+
+{% block structured_data %}
+    <script type="application/ld+json">{{ breadcrumb_json_ld([{name: 'Ochrana osobních údajů', path: canonical_path}]) }}</script>
 {% endblock %}
 
 {% block page_class %}privacy-page{% endblock %}

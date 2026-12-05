@@ -1,10 +1,14 @@
 {# Prizes page („O co se hraje“). Variables: game 'fifa'|'nhl' (theme only, content is the same). #}
 {% extends 'public/_subpage_layout.html.twig' %}
 
+{% set canonical_path = path('prizes') %}
+
 {% block title %}O co se hraje · Stovky × Polárka eCup{% endblock %}
 
-{% block meta %}
-    <meta name="description" content="O co se hraje na Stovky × Polárka eCup: ceny pro vítěze FIFA Cupu a NHL Cupu, medailová místa a exhibice Valcíři vs Rysi.">
+{% block description %}O co se hraje na Stovky × Polárka eCup: ceny pro vítěze FIFA Cupu a NHL Cupu, medailová místa a exhibice Valcíři vs Rysi.{% endblock %}
+
+{% block structured_data %}
+    <script type="application/ld+json">{{ breadcrumb_json_ld([{name: 'O co se hraje', path: canonical_path}]) }}</script>
 {% endblock %}
 
 {% block page_class %}prizes-page{% endblock %}

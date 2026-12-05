@@ -1,0 +1,61 @@
+{#- /llms.txt (Markdown, not HTML-escaped: .txt template). Variables: see App\Controller\Seo\LlmsTxtController. -#}
+# Stovky × Polárka eCup
+
+> E-sportový turnaj ve FIFA (EA SPORTS FC) a NHL na PlayStation 5, který pořádají Fotbal FM (FK Frýdek-Místek) a HC Frýdek-Místek. {{ edition.name }}: {{ event_date }}. Startovné {{ edition.entryFeeCzk }} Kč včetně vstupenky, {{ capacity }} hráčů v každé ze dvou soutěží, přihláška online na {{ urls.home }}#prihlaska.
+
+## Základní informace
+
+- Termín: {{ event_date }}, {{ programme|first.time }}–{{ programme|last.time }} (časy jsou orientační). Při velkém zájmu se hraje dva dny: v sobotu skupiny, v neděli play-off, exhibice a finále.
+- Místo: {{ venue }}
+- Pořadatelé: Fotbal FM (FK Frýdek-Místek) a HC Frýdek-Místek.
+- Soutěže: FIFA Cup (EA SPORTS FC) a NHL Cup, obě na PS5. Běží současně, každý hráč se může přihlásit jen do jedné.
+- Kapacita: {{ capacity }} hráčů v každé soutěži, celkem {{ 2 * capacity }}.
+- Startovné: {{ edition.entryFeeCzk }} Kč včetně vstupenky. Pokyny k platbě přijdou e-mailem po přihlášení. Do zaplacení je tým v rezervaci, oficiálně je hráč zapsaný po zaplacení.
+- Věk: hráči mladší 18 let potřebují souhlas rodiče (zákonného zástupce). Vzor souhlasu: {{ urls.consent }}
+- Týmy: ve FIFA Cupu 24 klubů s hodnocením 5 a 4,5 hvězdičky, v NHL Cupu všech 32 týmů NHL. Každý tým může mít jen jeden hráč; v přihlášce jde zvolit i jiný tým.
+- Přihláška: formulář na {{ urls.home }}#prihlaska (hra, jméno a příjmení, e-mail, přezdívka na PSN, tým; telefon a věk nepovinně, souhlas se zpracováním osobních údajů a s focením).
+- Stav přihlášek: {{ edition.registrationOpen ? 'otevřené' : 'uzavřené' }}. FIFA Cup: {{ players.fifa }} z {{ capacity }} míst obsazeno, NHL Cup: {{ players.nhl }} z {{ capacity }} míst obsazeno.
+
+## Formát
+
+- Čtyři skupiny po šesti hráčích, každý s každým (15 zápasů ve skupině, 60 v soutěži).
+- 3 body za výhru, 1 za remízu.
+- 1. a 2. místo ze skupiny postupuje do hlavního pavouka, 3. a 4. místo do pavouka poražených, 5. a 6. končí.
+- Oba pavouky: čtvrtfinále, semifinále, finále a zápas o 3. místo, vše na jeden zápas. Při remíze prodloužení a penalty (FIFA) nebo samostatné nájezdy (NHL).
+
+## Program dne (orientační)
+
+{% for item in programme -%}
+- {{ item.time }} {{ item.title }}: {{ item.note }}
+{% endfor %}
+
+## Pravidla (FIFA Cup)
+
+{% for rule in rules.fifa -%}
+{{ loop.index }}. {{ rule.title }}: {{ rule.text }}
+{% endfor %}
+
+## Pravidla NHL Cupu (odlišnosti)
+
+{% for rule in rules.nhl|filter((rule, i) => rule.text != rules.fifa[i].text) -%}
+- {{ rule.title }}: {{ rule.text }}
+{% endfor %}
+
+## Časté otázky
+
+{% for item in faq -%}
+### {{ item.question }}
+
+{{ item.answer }}
+
+{% endfor -%}
+## Stránky
+
+- [Turnaj a přihláška]({{ urls.home }}): přehled, kluby a týmy, tabulky skupin, pavouky, program a registrační formulář
+- [Pravidla turnaje]({{ urls.rules }}): 11 pravidel pro FIFA Cup, varianta pro NHL Cup na {{ urls.rules_nhl }}
+- [O co se hraje]({{ urls.prizes }}): ceny pro obě soutěže
+{% for letter, url in urls.groups -%}
+- [Skupina {{ letter }}]({{ url }}): tabulka a rozpis 15 zápasů (FIFA Cup; NHL Cup s ?hra=nhl)
+{% endfor -%}
+- [Ochrana osobních údajů]({{ urls.privacy }})
+- [Vzor souhlasu zákonného zástupce]({{ urls.consent }})
