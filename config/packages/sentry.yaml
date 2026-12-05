@@ -1,0 +1,27 @@
+# Error tracking (production only; the bundle is registered for prod in config/bundles.php).
+# DSN comes from Infisical; release = git sha (SENTRY_RELEASE is set in the Dockerfile from APP_VERSION).
+when@prod:
+    sentry:
+        dsn: '%env(SENTRY_DSN)%'
+        register_error_listener: true
+        register_error_handler: true
+        options:
+            environment: '%env(default:sentry_default_environment:SENTRY_ENVIRONMENT)%'
+            # Players include minors: never send IPs, cookies or request bodies.
+            send_default_pii: false
+            max_request_body_size: 'none'
+            ignore_exceptions:
+                - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+                - Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException
+                - Symfony\Component\Security\Core\Exception\AccessDeniedException
+                - Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException
+            in_app_include: ['%kernel.project_dir%/src']
+            in_app_exclude: ['%kernel.cache_dir%', '%kernel.project_dir%/vendor']
+            traces_sample_rate: 0
+            attach_stacktrace: true
+        messenger:
+            enabled: true
+            capture_soft_fails: true
+
+    parameters:
+        sentry_default_environment: prod
