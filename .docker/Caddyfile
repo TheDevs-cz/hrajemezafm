@@ -24,6 +24,9 @@
     root * /app/public
     encode zstd gzip
 
+    # Browser caching of static files, shipped by the base image (a glob: an older local base image without it still starts).
+    import /etc/caddy/static-cache*.caddy
+
     header X-Content-Type-Options nosniff
     # Uploaded logos (SVG included) open as a sandboxed document without scripts, even if the sanitiser missed one.
     header /uploads/* Content-Security-Policy "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'"
