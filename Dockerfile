@@ -5,7 +5,10 @@ ENV APP_ENV="prod" \
     PHP_OPCACHE_VALIDATE_TIMESTAMPS=0 \
     FRANKENPHP_WORKER=1
 
-RUN rm -f $PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini
+# No xdebug in production. The base image has renamed this ini before, so match any
+# prefix and fail the build if the extension is still loaded.
+RUN rm $PHP_INI_DIR/conf.d/*php-ext-xdebug.ini \
+    && ! php -m | grep -qi xdebug
 # Logos are capped at 2 MB by the app; the PHP limits are the outer ring.
 RUN printf 'post_max_size=4M\nupload_max_filesize=3M\nmax_input_vars=300\nexpose_php=Off\n' > $PHP_INI_DIR/conf.d/99-app-limits.ini
 
